@@ -775,8 +775,6 @@ namespace MyCity.Data
     }
 
     [Serializable]
-
-    [Serializable]
     public sealed class MayorRequestRecord
     {
         public string Id;
