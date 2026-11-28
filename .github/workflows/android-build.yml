@@ -38,7 +38,7 @@ jobs:
         with:
           targetPlatform: Android
           unityVersion: 6000.3.29f1
-          containerRegistryImageVersion: 4.0.0
+          containerRegistryImageVersion: 4
           buildMethod: MyCityAndroidBuild.PerformBuild
           allowDirtyBuild: true
 
