@@ -2695,8 +2695,7 @@ public class MyCityBootstrap : MonoBehaviour
         GUI.Label(new Rect(x + 16, y + 117, w - 32, 22), "Учтённые расходы бизнеса: " + businessCosts.ToString("N0") + " ₽");
         GUI.Label(new Rect(x + 16, y + 143, w - 32, 22), "Результат бизнеса: " + operatingResult.ToString("N0") + " ₽");
         GUI.Label(new Rect(x + 16, y + 169, w - 32, 22), "Выплачено зарплат: " + payroll.ToString("N0") + " ₽");
-        GUI.Label(new Rect(x + 16, y + 198, w - 32, 36), "Показатели накопительные. Казна города и кассы предприятий
-разделены и не складываются в один баланс.");
+        GUI.Label(new Rect(x + 16, y + 198, w - 32, 36), "Показатели накопительные. Казна города и кассы предприятий\nразделены и не складываются в один баланс.");
         if (GUI.Button(new Rect(x + 16, y + h - 31, 150, 24), "Финансовый журнал")) showFinanceLedger = true;
         if (GUI.Button(new Rect(x + w - 112, y + h - 31, 96, 24), "Закрыть")) showFinancePanel = false;
     }
