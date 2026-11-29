@@ -756,6 +756,7 @@ namespace MyCity.Data
         public int SharePercent;
     }
 
+    [Serializable]
     public sealed class SectorRecord
     {
         public int X;
@@ -773,8 +774,6 @@ namespace MyCity.Data
         public int EndX;
         public int EndZ;
     }
-
-    [Serializable]
 
     [Serializable]
     public sealed class MayorRequestRecord
@@ -867,6 +866,7 @@ namespace MyCity.Data
         public string Status;
     }
 
+    [Serializable]
     public sealed class CitySaveData
     {
         public int SchemaVersion = 1;

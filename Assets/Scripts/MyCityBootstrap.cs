@@ -1024,7 +1024,7 @@ public class MyCityBootstrap : MonoBehaviour
             else { name="Многофункциональный небоскрёб"; cost=250000; capacity=80; floors=50f; footprint=new Vector3(16,1,16); facade=materials["glass"]; }
         }
         int staffCapacity=0;
-        bool warehouseBuilding = tool == Tool.Warehouse || (restoreRecord != null && (restoreRecord.DefinitionId == "Складской комплекс" || restoreRecord.DefinitionId == "Оптовая база" || restoreRecord.DefinitionId == "Промышленный склад" || restoreRecord.DefinitionId == "Топливное хранилище"));
+        bool warehouseBuilding = tool == Tool.Warehouse || (restoreRecord != null && (restoreRecord.DefinitionId == "Распределительный центр" || restoreRecord.DefinitionId == "Складской комплекс" || restoreRecord.DefinitionId == "Оптовая база" || restoreRecord.DefinitionId == "Промышленный склад" || restoreRecord.DefinitionId == "Топливное хранилище"));
         string warehouseTypeId = "distribution"; int warehouseCapacity = 10000; int warehouseDocks = 3;
         if (warehouseBuilding)
         {
@@ -1643,7 +1643,7 @@ public class MyCityBootstrap : MonoBehaviour
                 else if (n == "Мебельный магазин") tool = Tool.Furniture;
                 else if (n == "Магазин косметики") tool = Tool.Cosmetics;
                 else if (n == "Книжный магазин") tool = Tool.Books;
-                else if (n == "Складской комплекс") tool = Tool.Warehouse;
+                else if (n == "Складской комплекс" || n == "Распределительный центр" || n == "Оптовая база" || n == "Промышленный склад" || n == "Топливное хранилище") tool = Tool.Warehouse;
                 else tool = Tool.House;
                 float x = record.PositionX != 0f || record.GridX == 0 ? record.PositionX : record.GridX * 2f;
                 float z = record.PositionZ != 0f || record.GridZ == 0 ? record.PositionZ : record.GridZ * 2f;
@@ -1749,7 +1749,7 @@ public class MyCityBootstrap : MonoBehaviour
         SectorRecord sector = new SectorRecord { X = 0, Z = 0, IsDiscovered = true };
         CitySaveData data = new CitySaveData
         {
-            SchemaVersion = 21,
+            SchemaVersion = CitySaveService.CurrentSchemaVersion,
             RandomSeed = 173,
             CityId = "my-city-local",
             CityName = "My City",
@@ -2695,8 +2695,7 @@ public class MyCityBootstrap : MonoBehaviour
         GUI.Label(new Rect(x + 16, y + 117, w - 32, 22), "Учтённые расходы бизнеса: " + businessCosts.ToString("N0") + " ₽");
         GUI.Label(new Rect(x + 16, y + 143, w - 32, 22), "Результат бизнеса: " + operatingResult.ToString("N0") + " ₽");
         GUI.Label(new Rect(x + 16, y + 169, w - 32, 22), "Выплачено зарплат: " + payroll.ToString("N0") + " ₽");
-        GUI.Label(new Rect(x + 16, y + 198, w - 32, 36), "Показатели накопительные. Казна города и кассы предприятий
-разделены и не складываются в один баланс.");
+        GUI.Label(new Rect(x + 16, y + 198, w - 32, 36), "Показатели накопительные. Казна города и кассы предприятий\nразделены и не складываются в один баланс.");
         if (GUI.Button(new Rect(x + 16, y + h - 31, 150, 24), "Финансовый журнал")) showFinanceLedger = true;
         if (GUI.Button(new Rect(x + w - 112, y + h - 31, 96, 24), "Закрыть")) showFinancePanel = false;
     }

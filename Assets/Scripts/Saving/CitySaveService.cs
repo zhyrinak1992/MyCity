@@ -9,6 +9,7 @@ namespace MyCity.Saving
 {
     public static class CitySaveService
     {
+        public const int CurrentSchemaVersion = 21;
         private const string SaveFileName = "mycity-save.json";
 
         public static string SavePath { get { return Path.Combine(Application.persistentDataPath, SaveFileName); } }
@@ -62,7 +63,7 @@ namespace MyCity.Saving
                 {
                     string json = File.ReadAllText(candidate, Encoding.UTF8);
                     CitySaveData parsed = JsonUtility.FromJson<CitySaveData>(json);
-                    if (parsed == null || (parsed.SchemaVersion < 1 || parsed.SchemaVersion > 19))
+                    if (parsed == null || (parsed.SchemaVersion < 1 || parsed.SchemaVersion > CurrentSchemaVersion))
                     {
                         lastError = "Версия или структура файла не поддерживается: " + Path.GetFileName(candidate);
                         continue;

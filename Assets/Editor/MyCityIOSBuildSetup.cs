@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 
 public static class MyCityIOSBuildSetup
