@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "original_sheets": 259,
+  "result_sheets": 260,
+  "unchanged_original_zip_parts": 284,
+  "original_sha256": "cca08ee8cda7cf278c2a979cd2460457c63bd36bd87e5cc43c408fd05fb32490",
+  "result_sha256": "b496c205b5317599b8af5358714953d9ad4da11d4bc9147142f425dbad6a9731",
+  "result_git_blob": "3631255e76bdc8c2dc88c5eb3afc73b401eacd6a"
+}
