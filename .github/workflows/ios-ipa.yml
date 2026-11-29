@@ -1,0 +1,30 @@
+name: MyCity iOS IPA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Locate Unity with iOS support
+        run: |
+          UNITY="/Applications/Unity/Hub/Editor/6000.3.29f1/Unity.app/Contents/MacOS/Unity"
+          test -x "$UNITY" || { echo "Unity 6000.3.29f1 with iOS support must be provisioned on the runner"; exit 1; }
+          echo "UNITY=$UNITY" >> "$GITHUB_ENV"
+      - name: Export Xcode project
+        run: |
+          "$UNITY" -batchmode -nographics -quit -projectPath "$GITHUB_WORKSPACE" -buildTarget iOS -executeMethod MyCityIOSBuildSetup.BuildForCI -logFile -
+      - name: Build unsigned device app
+        run: |
+          xcodebuild -project Build/iOS/MyCity_Xcode/Unity-iPhone.xcodeproj -scheme Unity-iPhone -configuration Release -sdk iphoneos -derivedDataPath "$RUNNER_TEMP/mycity" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          mkdir -p Payload
+          cp -R "$RUNNER_TEMP/mycity/Build/Products/Release-iphoneos/"*.app Payload/
+          ditto -c -k --keepParent Payload MyCity.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyCity-iOS
+          path: MyCity.ipa
+          if-no-files-found: error

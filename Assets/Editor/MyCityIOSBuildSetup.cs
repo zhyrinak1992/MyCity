@@ -40,7 +40,21 @@ public static class MyCityIOSBuildSetup
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
         Debug.Log("My City: базовая сцена и настройки iOS подготовлены. Следующий шаг — Build Profiles > iOS или облачная сборка.");
-        EditorUtility.DisplayDialog("My City — iOS", "Подготовка завершена. Создана стартовая сцена и выставлены базовые настройки iPhone.\n\nЭто ещё не IPA: для IPA нужен Xcode на Mac или облачная macOS-сборка.", "Понятно");
+        if (!Application.isBatchMode) EditorUtility.DisplayDialog("My City — iOS", "Подготовка завершена. Создана стартовая сцена и выставлены базовые настройки iPhone.\n\nЭто ещё не IPA: для IPA нужен Xcode на Mac или облачная macOS-сборка.", "Понятно");
+    }
+
+    public static void BuildForCI()
+    {
+        PrepareProject();
+        var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+        {
+            scenes = new[] { ScenePath },
+            locationPathName = "Build/iOS/MyCity_Xcode",
+            target = BuildTarget.iOS,
+            options = BuildOptions.None
+        });
+        if (report.summary.result != BuildResult.Succeeded)
+            throw new System.Exception("iOS build failed: " + report.summary.result);
     }
 
     [MenuItem("My City/iOS/2 - Export Xcode project")]
