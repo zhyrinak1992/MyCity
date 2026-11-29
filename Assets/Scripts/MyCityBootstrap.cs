@@ -1116,6 +1116,8 @@ public class MyCityBootstrap : MonoBehaviour
         Vector3 doorLocal = new Vector3(localFacing.x * footprint.x * .5f, .9f, localFacing.z * footprint.z * .5f);
         b.EntranceLocal = new Vector3(doorLocal.x, .15f, doorLocal.z);
         Cube("Building entrance", doorLocal, new Vector3(1.05f, 1.8f, .08f), materials["wood"], root.transform);
+        if (tool == Tool.House || tool == Tool.Cottage || tool == Tool.Apartment)
+            MyCityBuildingVisual.TryAttach(root.transform, name, footprint, h, b.EntranceLocal);
         RebuildPedestrianNetwork();
         if(warehouseBuilding && warehouseStorageSystem != null){
             string warehouseId = "warehouse-" + b.Id;
