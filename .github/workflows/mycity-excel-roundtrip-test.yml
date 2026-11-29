@@ -1,7 +1,7 @@
 name: MyCity Excel round-trip test
 on:
   pull_request:
-    types: [opened]
+    types: [opened, synchronize]
     branches: [test/excel-actions-base]
 permissions:
   contents: write
@@ -19,7 +19,7 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          import zipfile, hashlib, json
+          import zipfile, hashlib, json, copy
           import xml.etree.ElementTree as ET
           src=Path('Documentation/MyCity_TZ.xlsx')
           dst=Path('Documentation/MyCity_TZ_roundtrip_test.xlsx')
@@ -51,7 +51,7 @@ jobs:
               payload=f'<worksheet xmlns="{m}"><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>TEST ONLY - no approved requirements changed</t></is></c></row></sheetData></worksheet>'.encode()
               with zipfile.ZipFile(dst,'w',compression=zipfile.ZIP_DEFLATED) as b:
                   for info in a.infolist():
-                      b.writestr(info,replacements.get(info.filename,a.read(info)))
+                      b.writestr(copy.copy(info),replacements.get(info.filename,a.read(info)))
                   b.writestr(new,payload)
               with zipfile.ZipFile(dst) as b:
                   assert b.testzip() is None
