@@ -697,8 +697,15 @@ public class MyCityBootstrap : MonoBehaviour
         if(Input.GetKeyDown(KeyCode.M))tool=Tool.Morgue; if(Input.GetKeyDown(KeyCode.C))tool=Tool.Cemetery;
         if(Input.GetKeyDown(KeyCode.R))quarterTurns=(quarterTurns+1)%4; if(Input.GetKeyDown(KeyCode.X))tool=Tool.Demolish;
         if(Input.GetKeyDown(KeyCode.Escape))tool=Tool.House;
-        if(Input.GetMouseButtonDown(0)&&!PointerOverUI())HandleWorldClick(Input.mousePosition);
-        if(Input.touchCount==1&&Input.GetTouch(0).phase==TouchPhase.Began)HandleWorldClick(Input.GetTouch(0).position);
+        if (Input.touchCount > 0)
+        {
+            if (Input.touchCount == 1)
+            {
+                Touch touch = Input.GetTouch(0);
+                if (touch.phase == TouchPhase.Began && !PointerOverUI(touch.position)) HandleWorldClick(touch.position);
+            }
+        }
+        else if (Input.GetMouseButtonDown(0) && !PointerOverUI(Input.mousePosition)) HandleWorldClick(Input.mousePosition);
         UpdateResidents();
     }
 
@@ -806,7 +813,7 @@ public class MyCityBootstrap : MonoBehaviour
         agent.RouteTarget = destination;
     }
     private Vector3 RandomStreetPoint(){int lane=UnityEngine.Random.Range(-3,4)*14; if(UnityEngine.Random.value>.5f)return new Vector3(lane+UnityEngine.Random.Range(-2.4f,2.4f),.65f,UnityEngine.Random.Range(-80,80));return new Vector3(UnityEngine.Random.Range(-80,80),.65f,lane+UnityEngine.Random.Range(-2.4f,2.4f));}
-    private bool PointerOverUI(){Vector2 p=new Vector2(Input.mousePosition.x,Screen.height-Input.mousePosition.y);return p.x<340&&p.y<760||p.x>Screen.width-260&&p.y<600||p.y>Screen.height-65;}
+    private bool PointerOverUI(Vector2 screenPosition){Vector2 p=new Vector2(screenPosition.x,Screen.height-screenPosition.y);return (p.x<340&&p.y<776)||(p.x>Screen.width-260&&p.y<600)||p.y>Screen.height-76;}
     private void HandleWorldClick(Vector2 screen)
     {
         Ray ray=cam.ScreenPointToRay(screen); if(!Physics.Raycast(ray,out RaycastHit hit,1000))return;
