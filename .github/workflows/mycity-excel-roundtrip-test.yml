@@ -1,0 +1,81 @@
+name: MyCity Excel round-trip test
+on:
+  pull_request:
+    types: [opened]
+    branches: [test/excel-actions-base]
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'test/excel-upload-20261129'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: test/excel-upload-20261129
+      - name: Modify a full copy and verify original parts
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile, hashlib, json
+          import xml.etree.ElementTree as ET
+          src=Path('Documentation/MyCity_TZ.xlsx')
+          dst=Path('Documentation/MyCity_TZ_roundtrip_test.xlsx')
+          original=src.read_bytes()
+          m='http://schemas.openxmlformats.org/spreadsheetml/2006/main'
+          r='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+          p='http://schemas.openxmlformats.org/package/2006/relationships'
+          ct='http://schemas.openxmlformats.org/package/2006/content-types'
+          new='xl/worksheets/mycityRoundtripTest.xml'
+          rid='rIdMyCityRoundtripTest'
+          names=['xl/workbook.xml','xl/_rels/workbook.xml.rels','[Content_Types].xml']
+          def insert(data,end,fragment):
+              assert data.count(end)==1, end
+              return data.replace(end,fragment+end)
+          with zipfile.ZipFile(src) as a:
+              assert a.testzip() is None
+              assert new not in a.namelist()
+              wb=ET.fromstring(a.read(names[0]))
+              sheets=wb.find('{'+m+'}sheets')
+              old=[(s.get('name'),s.get('sheetId'),s.get('{'+r+'}id')) for s in sheets]
+              assert old and all(s[0]!='GitHub roundtrip TEST' and s[2]!=rid for s in old)
+              sid=max(int(s[1]) for s in old)+1
+              assert all(x.get('Id')!=rid for x in ET.fromstring(a.read(names[1])))
+              replacements={
+                  names[0]:insert(a.read(names[0]),b'</x:sheets>',f'<x:sheet name="GitHub roundtrip TEST" sheetId="{sid}" r:id="{rid}" xmlns:r="{r}" />'.encode()),
+                  names[1]:insert(a.read(names[1]),b'</Relationships>',f'<Relationship Type="{r}/worksheet" Target="/{new}" Id="{rid}" />'.encode()),
+                  names[2]:insert(a.read(names[2]),b'</Types>',f'<Override PartName="/{new}" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml" />'.encode())
+              }
+              payload=f'<worksheet xmlns="{m}"><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>TEST ONLY - no approved requirements changed</t></is></c></row></sheetData></worksheet>'.encode()
+              with zipfile.ZipFile(dst,'w',compression=zipfile.ZIP_DEFLATED) as b:
+                  for info in a.infolist():
+                      b.writestr(info,replacements.get(info.filename,a.read(info)))
+                  b.writestr(new,payload)
+              with zipfile.ZipFile(dst) as b:
+                  assert b.testzip() is None
+                  assert set(b.namelist())==set(a.namelist())|{new}
+                  assert all(b.read(x)==a.read(x) for x in a.namelist() if x not in names)
+                  for x in names:
+                      assert b.read(x)==replacements[x]
+                      ET.fromstring(b.read(x))
+                  newsheets=ET.fromstring(b.read(names[0])).find('{'+m+'}sheets')
+                  after=[(s.get('name'),s.get('sheetId'),s.get('{'+r+'}id')) for s in newsheets]
+                  assert after[:-1]==old and after[-1]==('GitHub roundtrip TEST',str(sid),rid)
+                  assert b.read(new)==payload
+                  ET.fromstring(b.read(new))
+              unchanged=len(a.namelist())-len(names)
+          assert src.read_bytes()==original
+          report={'status':'PASS','original_sheets':len(old),'result_sheets':len(after),'unchanged_original_zip_parts':unchanged,'original_sha256':hashlib.sha256(original).hexdigest(),'result_sha256':hashlib.sha256(dst.read_bytes()).hexdigest(),'result_git_blob':hashlib.sha1(b'blob '+str(dst.stat().st_size).encode()+b'\0'+dst.read_bytes()).hexdigest()}
+          Path('Documentation/MyCity_TZ_roundtrip_test_report.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          PY
+      - name: Save verified test copy only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- Documentation/MyCity_TZ_roundtrip_test.xlsx Documentation/MyCity_TZ_roundtrip_test_report.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Save verified full workbook round-trip test"
+          git push origin HEAD:refs/heads/test/excel-upload-20261129
