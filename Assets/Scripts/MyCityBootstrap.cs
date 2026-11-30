@@ -800,6 +800,7 @@ public class MyCityBootstrap : MonoBehaviour
             distance=Mathf.Clamp(distance-Input.mouseScrollDelta.y*Mathf.Max(.35f,distance*.085f),3,220);
         if(Input.GetKeyDown(KeyCode.F) && selected!=null && selected.Root!=null)
         {
+            if(!highRiseInteriorMode) SetCityCameraMode(CityCameraMode.Orbit);
             target=selected.Root.transform.position+Vector3.up*selected.VisualHeight*.45f;
             distance=Mathf.Clamp(Mathf.Max(selected.Footprint.x,selected.Footprint.z)*2f,6f,45f);
         }
@@ -931,7 +932,13 @@ public class MyCityBootstrap : MonoBehaviour
         agent.RouteTarget = destination;
     }
     private Vector3 RandomStreetPoint(){int lane=UnityEngine.Random.Range(-3,4)*14; if(UnityEngine.Random.value>.5f)return new Vector3(lane+UnityEngine.Random.Range(-2.4f,2.4f),.65f,UnityEngine.Random.Range(-80,80));return new Vector3(UnityEngine.Random.Range(-80,80),.65f,lane+UnityEngine.Random.Range(-2.4f,2.4f));}
-    private bool PointerOverUI(Vector2 screenPosition){Vector2 p=new Vector2(screenPosition.x,Screen.height-screenPosition.y);return (p.x>=12&&p.x<=338&&(p.y>=12&&p.y<=118||p.y>=126&&p.y<=126+(constructionCatalogOpen?Mathf.Max(40f,Mathf.Min(650f,Screen.height-210f)):38f)))||(p.x>Screen.width-260&&p.y<600)||p.y>Screen.height-76;}
+    private bool PointerOverUI(Vector2 screenPosition)
+    {
+        Vector2 p=new Vector2(screenPosition.x,Screen.height-screenPosition.y);
+        foreach(Rect rect in visiblePanelBounds) if(rect.Contains(p))return true;
+        return (p.x>=12&&p.x<=338&&(p.y>=12&&p.y<=118||p.y>=126&&p.y<=126+(constructionCatalogOpen?Mathf.Max(40f,Mathf.Min(650f,Screen.height-210f)):38f))) ||
+            (p.x>Screen.width-260&&p.y<600)||p.y>Screen.height-76;
+    }
     private void HandleWorldClick(Vector2 screen)
     {
         Ray ray=cam.ScreenPointToRay(screen); if(!Physics.Raycast(ray,out RaycastHit hit,1000))return;
@@ -1380,7 +1387,7 @@ public class MyCityBootstrap : MonoBehaviour
     {
         if (selected == null || !selected.IsHighRise || selected.HighRiseFloors == null) return;
         float x = 350f, y = 12f, width = 285f;
-        GUI.Box(new Rect(x, y, width, showHighRiseFloorPlan ? 350f : 158f), "Высотное здание");
+        PanelBox(new Rect(x, y, width, showHighRiseFloorPlan ? 350f : 158f), "Высотное здание");
         GUI.Label(new Rect(x + 12f, y + 28f, width - 24f, 22f), selected.Name + " · уровень " + selected.Level + "/15");
         HighRiseElevatorController elevatorStatus;
         int waitingElevatorRequests = highRiseElevators.TryGetValue(selected.Id, out elevatorStatus) && elevatorStatus != null ? elevatorStatus.WaitingRequests : 0;
@@ -2101,28 +2108,42 @@ public class MyCityBootstrap : MonoBehaviour
         for(int x=Mathf.Max(0,x0);x<Mathf.Min(48,x1);x++) pixels[y*48+x]=color;
     }
 
-    private void OnGUI()
+    private bool showResidentWorkPanel;
+    private Vector2 residentWorkScroll;
+    // Keep actual screen-space panel bounds from the most recent repaint.
+    // Scroll-view contents use local coordinates and must NOT register separate bounds.
+    private readonly List<Rect> visiblePanelBounds = new List<Rect>(24);
+    private void PanelBox(Rect rect,string title)
     {
-        GUI.skin.box.fontSize=15;GUI.skin.button.fontSize=13;GUI.skin.label.fontSize=14;
-        GUI.Box(new Rect(12,12,306,106),"");GUI.Label(new Rect(26,22,280,26),"MY CITY   |   Городской симулятор");
-        if (droneThreatSystem != null) GUI.Label(new Rect(26, 98, 280, 20), droneThreatSystem.IsAlertActive ? "⚠ ОПАСНОСТЬ БПЛА · " + droneThreatSystem.ActiveAlertMinutes + " мин." : "Гражданская безопасность: контроль угроз");GUI.Label(new Rect(26,50,280,22),"Бюджет: "+money.ToString("N0")+" ₽");int minuteOfDay = gameClock != null ? gameClock.MinuteOfDay : 480; int dayNumber = gameClock != null ? gameClock.Day : 1;
-        GUI.Label(new Rect(26,76,280,22),"День "+dayNumber+"   "+(minuteOfDay/60).ToString("00")+":"+(minuteOfDay%60).ToString("00")+"   Жителей: "+residents.FindAll(r => r != null && r.Record != null && !r.Record.IsDeceased).Count);
-        DrawConstructionCatalog();
-        GUI.Box(new Rect(Screen.width-252,202,240,Mathf.Min(350, 90 + Mathf.Min(8,residents.Count)*29)), "Жители и работа");
-        int visibleResidents = Mathf.Min(8, residents.Count);
+        if(Event.current.type==EventType.Repaint) visiblePanelBounds.Add(rect);
+        GUI.Box(rect,title);
+    }
+    private void DrawResidentWorkPanel()
+    {
+        if(!showResidentWorkPanel)return;
+        float w=Mathf.Min(380f,Screen.width-32f), h=Mathf.Min(460f,Screen.height-32f);
+        float x=(Screen.width-w)*.5f,y=(Screen.height-h)*.5f;
+        PanelBox(new Rect(x,y,w,h), "Жители и работа");
+        if(GUI.Button(new Rect(x+w-90,y+6,82,24),"Закрыть")) { showResidentWorkPanel=false;return; }
+        float listHeight=Mathf.Max(40f,h-142f);
+        residentWorkScroll=GUI.BeginScrollView(new Rect(x+10,y+38,w-20,listHeight),residentWorkScroll,new Rect(0,0,w-42,residents.Count*29f));
+        int visibleResidents = residents.Count;
         for (int i = 0; i < visibleResidents; i++)
         {
             ResidentAgent resident = residents[i];
+            if(resident==null) continue;
             string marker = selectedResidentIndex == i ? " ✓" : "";
             string job = resident.Record != null && resident.Record.IsDeceased ? "умер" : (string.IsNullOrEmpty(resident.WorkplaceBuildingId) ? "без работы" : "работает");
-            if (GUI.Button(new Rect(Screen.width-242, 230+i*29, 220, 25), resident.Name + " · " + job + marker))
+            if (GUI.Button(new Rect(0, i*29, w-46, 25), resident.Name + " · " + job + marker))
                 selectedResidentIndex = i;
         }
+        GUI.EndScrollView();
+        float footer=y+listHeight+46f;
         WorkplaceRecord selectedEmployer = selected != null ? FindWorkplaceRecord(selected.Id) : null;
         bool canAssign = selectedResidentIndex >= 0 && selectedResidentIndex < residents.Count &&
-            selectedEmployer != null && workScheduleSystem != null && residents[selectedResidentIndex].Record != null && !residents[selectedResidentIndex].Record.IsDeceased;
+            selectedEmployer != null && workScheduleSystem != null && residents[selectedResidentIndex]!=null && residents[selectedResidentIndex].Record != null && !residents[selectedResidentIndex].Record.IsDeceased;
         GUI.enabled = canAssign;
-        if (GUI.Button(new Rect(Screen.width-242, 230+visibleResidents*29, 220, 28), "Назначить к выбранному работодателю"))
+        if (GUI.Button(new Rect(x+12, footer, w-24, 28), "Назначить к выбранному работодателю"))
         {
             ResidentAgent worker = residents[selectedResidentIndex];
             bool highRiseEmployer = !selectedEmployer.IsRetailBusiness;
@@ -2140,8 +2161,18 @@ public class MyCityBootstrap : MonoBehaviour
             else status = "Не удалось назначить: проверьте выбранного жителя, работодателя и свободное место.";
         }
         GUI.enabled = true;
-        GUI.Label(new Rect(Screen.width-242, 238+visibleResidents*29, 220, 38),
+        GUI.Label(new Rect(x+12, footer+32, w-24, 38),
             selectedEmployer != null ? "Выбран работодатель: " + selected.Name : "Сначала выберите магазин или офисную высотку.");
+    }
+
+    private void OnGUI()
+    {
+        if(Event.current.type==EventType.Repaint) visiblePanelBounds.Clear();
+        GUI.skin.box.fontSize=15;GUI.skin.button.fontSize=13;GUI.skin.label.fontSize=14;
+        GUI.Box(new Rect(12,12,306,106),"");GUI.Label(new Rect(26,22,280,26),"MY CITY   |   Городской симулятор");
+        if (droneThreatSystem != null) GUI.Label(new Rect(26, 98, 280, 20), droneThreatSystem.IsAlertActive ? "⚠ ОПАСНОСТЬ БПЛА · " + droneThreatSystem.ActiveAlertMinutes + " мин." : "Гражданская безопасность: контроль угроз");GUI.Label(new Rect(26,50,280,22),"Бюджет: "+money.ToString("N0")+" ₽");int minuteOfDay = gameClock != null ? gameClock.MinuteOfDay : 480; int dayNumber = gameClock != null ? gameClock.Day : 1;
+        GUI.Label(new Rect(26,76,280,22),"День "+dayNumber+"   "+(minuteOfDay/60).ToString("00")+":"+(minuteOfDay%60).ToString("00")+"   Жителей: "+residents.FindAll(r => r != null && r.Record != null && !r.Record.IsDeceased).Count);
+        DrawConstructionCatalog();
         if (GUI.Button(new Rect(Screen.width-238, 470, 214, 26), showLifeCyclePanel ? "Закрыть жизненный цикл" : "Смерть · морги · кладбища")) showLifeCyclePanel = !showLifeCyclePanel;
         DrawLifeCyclePanel();
         DrawFamilyPanel();
@@ -2159,7 +2190,7 @@ public class MyCityBootstrap : MonoBehaviour
         DrawCityFinancePanel();
         DrawCityFinanceLedgerPanel();
         DrawMayorOfficePanel();
-        GUI.Box(new Rect(Screen.width-252,12,240,178),"Город и время");
+        PanelBox(new Rect(Screen.width-252,12,240,178),"Город и время");
         if (GUI.Button(new Rect(Screen.width-238, 438, 214, 26), showFamilyPanel ? "Закрыть семью" : "Семья · родственные связи")) showFamilyPanel = !showFamilyPanel;
         if (GUI.Button(new Rect(Screen.width-238, 184, 214, 26), showFinancePanel ? "Закрыть финансы" : "Финансы города")) showFinancePanel = !showFinancePanel;
         if (GUI.Button(new Rect(Screen.width-238, 246, 214, 26), showAirTrafficPanel ? "Закрыть табло рейсов" : "Авиация · табло рейсов")) showAirTrafficPanel = !showAirTrafficPanel;
@@ -2170,8 +2201,15 @@ public class MyCityBootstrap : MonoBehaviour
         if (GUI.Button(new Rect(Screen.width-238, 406, 214, 26), showAirportPassengerPanel ? "Закрыть обслуживание" : "Пассажиры · аэропорт")) { showAirportPassengerPanel = !showAirportPassengerPanel; if(showAirportPassengerPanel) { showInternationalAirportPanel=false; showInternationalFleetPanel=false; showAirlineEconomyPanel=false; } }
         if (GUI.Button(new Rect(Screen.width-238, 216, 214, 26), showMayorOffice ? "Закрыть приёмную" : "Приёмная мэра · " + (mayorOfficeSystem != null ? mayorOfficeSystem.PendingCount : 0))) showMayorOffice = !showMayorOffice;
         if (GUI.Button(new Rect(Screen.width-238, 158, 214, 25), showWarehouseDispatcher ? "Закрыть диспетчерскую" : "Грузовая диспетчерская")) showWarehouseDispatcher = !showWarehouseDispatcher;if(GUI.Button(new Rect(Screen.width-238,43,104,28),(gameClock!=null&&gameClock.IsPaused)?"Продолжить":"Пауза")){if(gameClock!=null)gameClock.SetPaused(!gameClock.IsPaused);}if(GUI.Button(new Rect(Screen.width-126,43,102,28),"Сохранить"))SaveCity();if(GUI.Button(new Rect(Screen.width-238,78,104,28),"Скорость 1×")){if(gameClock!=null)gameClock.SetSpeed(1f);}if(GUI.Button(new Rect(Screen.width-126,78,102,28),"Скорость 3×")){if(gameClock!=null)gameClock.SetSpeed(3f);}if(GUI.Button(new Rect(Screen.width-238,113,214,28),"Повернуть здание  R"))quarterTurns=(quarterTurns+1)%4;GUI.Label(new Rect(Screen.width-238,151,220,24),"Угол: "+(quarterTurns*90)+"°");
+        if(GUI.Button(new Rect(Screen.width-238,502,214,26),showResidentWorkPanel?"Закрыть жителей":"Жители и работа"))
+            showResidentWorkPanel=!showResidentWorkPanel;
+        if(GUI.Button(new Rect(Screen.width-238,534,104,26),"Сверху T"))SetCityCameraMode(CityCameraMode.Top);
+        if(GUI.Button(new Rect(Screen.width-126,534,102,26),"Обзор V"))SetCityCameraMode(CityCameraMode.Orbit);
+        if(GUI.Button(new Rect(Screen.width-238,566,104,26),"Прогулка P"))SetCityCameraMode(CityCameraMode.Walk);
+        if(GUI.Button(new Rect(Screen.width-126,566,102,26),"Житель G"))SetCityCameraMode(CityCameraMode.Follow);
+        DrawResidentWorkPanel();
         GUI.Box(new Rect(12,Screen.height-76,Mathf.Min(Screen.width-24,850),62),"");GUI.Label(new Rect(24,Screen.height-67,Mathf.Min(Screen.width-50,820),48),status);
-        if(showHelp){GUI.Box(new Rect(330,12,310,132),"Управление камерой");GUI.Label(new Rect(344,42,286,94),"WASD — перемещение\nПравая кнопка мыши — обзор\nКолесо — приближение / отдаление\nR — поворот, 0 — дорога, X — снос\nT — сверху, G — житель, P — прогулка, V — общий вид");}
+        if(showHelp){PanelBox(new Rect(330,12,310,132),"Управление камерой");GUI.Label(new Rect(344,42,286,94),"WASD — перемещение\nПравая кнопка мыши — обзор\nКолесо — приближение / отдаление\nR — поворот, 0 — дорога, X — снос\nT — сверху, G — житель, P — прогулка, V — общий вид");}
     }
 
 
@@ -2183,7 +2221,7 @@ public class MyCityBootstrap : MonoBehaviour
         float height = Mathf.Min(500f, Screen.height - 32f);
         float x = (Screen.width - width) * .5f;
         float y = (Screen.height - height) * .5f;
-        GUI.Box(new Rect(x, y, width, height), "ЖИЗНЕННЫЙ ЦИКЛ ЖИТЕЛЕЙ");
+        PanelBox(new Rect(x, y, width, height), "ЖИЗНЕННЫЙ ЦИКЛ ЖИТЕЛЕЙ");
         if (GUI.Button(new Rect(x + width - 94f, y + 8f, 82f, 26f), "Закрыть")) { showLifeCyclePanel = false; return; }
         if (lifeCycleSystem == null) return;
         GUI.Label(new Rect(x + 18f, y + 42f, width - 36f, 24f), "Умерло: " + lifeCycleSystem.DeceasedCount + "   В морге: " + lifeCycleSystem.InMorgueCount + "   Захоронено: " + lifeCycleSystem.BuriedCount);
@@ -2212,7 +2250,7 @@ public class MyCityBootstrap : MonoBehaviour
         float height = Mathf.Min(560f, Screen.height - 32f);
         float x = (Screen.width - width) * 0.5f;
         float y = (Screen.height - height) * 0.5f;
-        GUI.Box(new Rect(x, y, width, height), "СЕМЬЯ И РОДСТВЕННЫЕ СВЯЗИ");
+        PanelBox(new Rect(x, y, width, height), "СЕМЬЯ И РОДСТВЕННЫЕ СВЯЗИ");
         if (GUI.Button(new Rect(x + width - 94f, y + 8f, 82f, 26f), "Закрыть"))
         { showFamilyPanel = false; return; }
         if (residents.Count == 0)
@@ -2382,7 +2420,7 @@ public class MyCityBootstrap : MonoBehaviour
         if (!showAirTrafficPanel || airTransportSystem == null) return;
         float x = Mathf.Max(350f, Screen.width - 520f);
         float y = 286f;
-        GUI.Box(new Rect(x, y, 500f, 260f), "АЭРОПОРТ · ОПЕРАЦИОННОЕ ТАБЛО РЕЙСОВ");
+        PanelBox(new Rect(x, y, 500f, 260f), "АЭРОПОРТ · ОПЕРАЦИОННОЕ ТАБЛО РЕЙСОВ");
         GUI.Label(new Rect(x+14,y+30,470,22), "Рейсов сегодня: "+airTransportSystem.ScheduledToday+"   В полёте: "+airTransportSystem.ActiveFlights+"   План пассажиров: "+airTransportSystem.PlannedPassengers);
         IList<FlightOperation> flights = airTransportSystem.Flights;
         for (int i=0;i<flights.Count;i++)
@@ -2400,7 +2438,7 @@ public class MyCityBootstrap : MonoBehaviour
         if (!showPassengerNetworkPanel || passengerTransportNetworkSystem == null) return;
         float x = Mathf.Max(350f, Screen.width - 540f);
         float y = 560f;
-        GUI.Box(new Rect(x, y, 520f, 250f), "ПАССАЖИРСКАЯ СЕТЬ · УЗЛЫ И ПЕРЕСАДКИ");
+        PanelBox(new Rect(x, y, 520f, 250f), "ПАССАЖИРСКАЯ СЕТЬ · УЗЛЫ И ПЕРЕСАДКИ");
         GUI.Label(new Rect(x+12, y+28, 496, 22), "Пассажиропоток: " + passengerTransportNetworkSystem.TotalPassengersPerHour + "/ч   Перегружено узлов: " + passengerTransportNetworkSystem.OverloadedNodes);
         IList<PassengerTransportNode> nodes = passengerTransportNetworkSystem.Nodes;
         for (int i=0; i<nodes.Count; i++)
@@ -2421,7 +2459,7 @@ public class MyCityBootstrap : MonoBehaviour
         float x = 18f;
         float y = 190f;
         float w = Mathf.Min(560f, Screen.width - 36f);
-        GUI.Box(new Rect(x, y, w, 520f), "МЕЖДУНАРОДНЫЙ АЭРОПОРТ · СЕТЬ НАПРАВЛЕНИЙ");
+        PanelBox(new Rect(x, y, w, 520f), "МЕЖДУНАРОДНЫЙ АЭРОПОРТ · СЕТЬ НАПРАВЛЕНИЙ");
         GUI.Label(new Rect(x+12, y+28, w-24, 22), "Открыто маршрутов: " + internationalAirportNetworkSystem.OpenRouteCount +
             " / " + internationalAirportNetworkSystem.Destinations.Count + "   Плановый спрос: " + internationalAirportNetworkSystem.TotalDailyDemand + " пасс./день");
         internationalAirportScroll = GUI.BeginScrollView(new Rect(x+10,y+54,w-20,450), internationalAirportScroll,
@@ -2453,7 +2491,7 @@ public class MyCityBootstrap : MonoBehaviour
         float y = 190f;
         float w = Mathf.Min(630f, Screen.width - x - 18f);
         if (w < 400f) { x = 18f; w = Mathf.Min(630f, Screen.width - 36f); }
-        GUI.Box(new Rect(x,y,w,540f), "АВИАКОМПАНИЯ · ПАРК И МЕЖДУНАРОДНОЕ РАСПИСАНИЕ");
+        PanelBox(new Rect(x,y,w,540f), "АВИАКОМПАНИЯ · ПАРК И МЕЖДУНАРОДНОЕ РАСПИСАНИЕ");
         GUI.Label(new Rect(x+12,y+28,w-24,22), "Самолётов: "+internationalAirlineFleetSystem.Aircraft.Count+
             " · занято: "+internationalAirlineFleetSystem.AssignedAircraftCount+
             " · рейсов сегодня: "+internationalAirlineFleetSystem.ScheduledToday);
@@ -2506,7 +2544,7 @@ public class MyCityBootstrap : MonoBehaviour
         if (!showAirlineEconomyPanel || airlineEconomySystem == null || internationalAirlineFleetSystem == null || internationalAirportNetworkSystem == null) return;
         float x = Mathf.Max(300f, Screen.width - 650f); float y = 190f; float w = Mathf.Min(630f, Screen.width - x - 18f);
         if (w < 400f) { x = 18f; w = Mathf.Min(630f, Screen.width - 36f); }
-        GUI.Box(new Rect(x,y,w,540f), "АВИАКОМПАНИЯ · ТАРИФЫ И ФИНАНСОВЫЙ РЕЗУЛЬТАТ");
+        PanelBox(new Rect(x,y,w,540f), "АВИАКОМПАНИЯ · ТАРИФЫ И ФИНАНСОВЫЙ РЕЗУЛЬТАТ");
         GUI.Label(new Rect(x+12,y+28,w-24,22), "Выручка: "+airlineEconomySystem.TotalRevenue.ToString("N0")+" ₽ · расходы: "+airlineEconomySystem.TotalCosts.ToString("N0")+" ₽ · результат: "+airlineEconomySystem.NetResult.ToString("N0")+" ₽");
         float height = internationalAirportNetworkSystem.Destinations.Count*52f + internationalAirlineFleetSystem.Flights.Count*48f + 100f;
         airlineEconomyScroll = GUI.BeginScrollView(new Rect(x+10,y+54,w-20,470),airlineEconomyScroll,new Rect(0,0,w-44,height));
@@ -2545,7 +2583,7 @@ public class MyCityBootstrap : MonoBehaviour
         if (!showAirportPassengerPanel || airportPassengerServiceSystem == null) return;
         float x = Mathf.Max(300f, Screen.width - 650f); float y = 190f; float w = Mathf.Min(630f, Screen.width - x - 18f);
         if (w < 400f) { x = 18f; w = Mathf.Min(630f, Screen.width - 36f); }
-        GUI.Box(new Rect(x,y,w,610f), "АЭРОПОРТ · ПАССАЖИРСКОЕ ОБСЛУЖИВАНИЕ");
+        PanelBox(new Rect(x,y,w,610f), "АЭРОПОРТ · ПАССАЖИРСКОЕ ОБСЛУЖИВАНИЕ");
         GUI.Label(new Rect(x+12,y+28,w-24,22), "Активные рейсы: "+airportPassengerServiceSystem.ActiveFlights+" · зарегистрировано: "+airportPassengerServiceSystem.TotalCheckedIn+" · багаж: "+airportPassengerServiceSystem.TotalBaggage+" · на борту: "+airportPassengerServiceSystem.TotalBoarded);
         airportPassengerScroll = GUI.BeginScrollView(new Rect(x+10,y+54,w-20,470),airportPassengerScroll,new Rect(0,0,w-44,Mathf.Max(500,airportPassengerServiceSystem.Records.Count*92+airportIndividualPassengerSystem.Passengers.Count*24+100)));
         float row=0;
@@ -2752,7 +2790,7 @@ public class MyCityBootstrap : MonoBehaviour
         if (!showMayorOffice || mayorOfficeSystem == null) return;
         float w = Mathf.Min(720f, Screen.width - 24f), h = Mathf.Min(590f, Screen.height - 24f);
         float x = Mathf.Max(12f, (Screen.width-w)*0.5f), y = Mathf.Max(12f, (Screen.height-h)*0.5f);
-        GUI.Box(new Rect(x,y,w,h), "Приёмная мэра · обращения и решения");
+        PanelBox(new Rect(x,y,w,h), "Приёмная мэра · обращения и решения");
         GUI.Label(new Rect(x+16,y+28,w-32,22), "Поддержка жителей: " + mayorOfficeSystem.ApprovalScore + "/100 · Ожидают решения: " + mayorOfficeSystem.PendingCount);
         if (mayorOfficeSystem.Reports.Count > 0) { MayorDailyReportRecord report = mayorOfficeSystem.Reports[mayorOfficeSystem.Reports.Count - 1]; GUI.Label(new Rect(x+16,y+49,w-32,20), "Последний отчёт · день " + report.Day + ": " + report.Summary + " Расходы: " + report.MoneySpent.ToString("N0") + " ₽"); }
         GUI.Label(new Rect(x+16,y+72,w-32,18), "Объект будущего ремонта:");
@@ -2838,7 +2876,7 @@ public class MyCityBootstrap : MonoBehaviour
         float h = Mathf.Min(520f, Screen.height - 28f);
         float x = Mathf.Max(14f, (Screen.width - w) * 0.5f);
         float y = Mathf.Max(14f, (Screen.height - h) * 0.5f);
-        GUI.Box(new Rect(x, y, w, h), "Финансовый журнал города");
+        PanelBox(new Rect(x, y, w, h), "Финансовый журнал города");
         int currentDay = gameClock != null ? gameClock.Day : 1;
         financeLedgerCurrentDayOnly = GUI.Toggle(new Rect(x + 16, y + 30, 190, 22), financeLedgerCurrentDayOnly, "Только текущий игровой день");
         List<FinanceLedgerLine> lines = new List<FinanceLedgerLine>();
@@ -2908,7 +2946,7 @@ public class MyCityBootstrap : MonoBehaviour
         float h = 252f;
         float x = Mathf.Max(14f, (Screen.width - w) * 0.5f);
         float y = Mathf.Max(14f, (Screen.height - h) * 0.5f);
-        GUI.Box(new Rect(x, y, w, h), "Финансы города");
+        PanelBox(new Rect(x, y, w, h), "Финансы города");
         long businessRevenue = economySystem != null ? economySystem.TotalBusinessRevenue : 0;
         long businessCosts = economySystem != null ? economySystem.TotalBusinessCosts : 0;
         long payroll = economySystem != null ? economySystem.TotalPaid : 0;
@@ -2933,7 +2971,7 @@ public class MyCityBootstrap : MonoBehaviour
         WarehouseRecord warehouse = warehouseRecords.Find(r => r != null && r.BuildingId == selected.Id);
         if (warehouse == null) return;
         float x = 350f, y = 126f, w = 370f, h = Mathf.Min(330f, Screen.height - 220f);
-        GUI.Box(new Rect(x, y, w, h), "Складской комплекс");
+        PanelBox(new Rect(x, y, w, h), "Складской комплекс");
         GUI.Label(new Rect(x + 12, y + 28, w - 24, 22), warehouse.DisplayName);
         GUI.Label(new Rect(x + 12, y + 52, w - 24, 22), "Заполнено: " + warehouseStorageSystem.GetTotalStock(warehouse.Id) + " / " + warehouse.CapacityUnits + " ед.");
         GUI.Label(new Rect(x + 12, y + 76, w - 24, 22), "Свободно: " + warehouseStorageSystem.GetFreeCapacity(warehouse.Id) + " ед. · Доков: " + warehouse.DockCount);
@@ -2960,7 +2998,7 @@ public class MyCityBootstrap : MonoBehaviour
     {
         if (selected == null || !selected.Workplace || productionChainSystem == null || supplyLogisticsSystem == null) return;
         float x = 350f, y = 126f, w = 370f, h = Mathf.Min(1000f, Screen.height - 140f);
-        GUI.Box(new Rect(x, y, w, h), "Производство и грузовая логистика");
+        PanelBox(new Rect(x, y, w, h), "Производство и грузовая логистика");
         ProductionSiteRecord site = FindProductionSiteForBuilding(selected.Id);
         if (site == null)
         {
@@ -3255,14 +3293,14 @@ public class MyCityBootstrap : MonoBehaviour
         warehouses.RemoveAll(w => w == null);
         if (warehouses.Count < 2)
         {
-            GUI.Box(new Rect(740, 126, 360, 150), "Грузовая диспетчерская");
+            PanelBox(new Rect(740, 126, 360, 150), "Грузовая диспетчерская");
             GUI.Label(new Rect(754, 158, 330, 52), "Для межскладских перевозок постройте минимум два склада. Сейчас зарегистрировано: " + warehouses.Count + ".");
             return;
         }
         dispatcherSourceIndex = Mathf.Clamp(dispatcherSourceIndex, 0, warehouses.Count - 1);
         dispatcherDestinationIndex = Mathf.Clamp(dispatcherDestinationIndex, 0, warehouses.Count - 1);
         float x = Mathf.Min(740f, Screen.width - 372f), y = 205f, w = 360f, h = 340f;
-        GUI.Box(new Rect(x, y, w, h), "Межскладская диспетчерская");
+        PanelBox(new Rect(x, y, w, h), "Межскладская диспетчерская");
         GUI.Label(new Rect(x + 12, y + 28, 100, 22), "Отправитель:");
         if (GUI.Button(new Rect(x + 112, y + 27, 236, 25), warehouses[dispatcherSourceIndex].DisplayName + "  ◀▶"))
             dispatcherSourceIndex = (dispatcherSourceIndex + 1) % warehouses.Count;
@@ -3316,7 +3354,7 @@ public class MyCityBootstrap : MonoBehaviour
         float panelHeight = Mathf.Min(430f, Mathf.Max(270f, Screen.height * 0.52f));
         float x = Screen.width - panelWidth - 12f;
         float y = Screen.height - panelHeight - 88f;
-        GUI.Box(new Rect(x, y, panelWidth, panelHeight), "Карточка торгового объекта");
+        PanelBox(new Rect(x, y, panelWidth, panelHeight), "Карточка торгового объекта");
         GUI.Label(new Rect(x + 12, y + 25, panelWidth - 24, 22), store.DisplayName + " · " + store.StoreTypeId);
         GUI.Label(new Rect(x + 12, y + 47, panelWidth - 24, 20), "Касса: " + store.OperatingBalance.ToString("N0") + " ₽   Персонал: " + store.StaffCount + "/" + store.StaffCapacity);
         GUI.Label(new Rect(x + 12, y + 67, panelWidth - 24, 20), "Сегодня: " + store.LastDailyRevenue.ToString("N0") + " ₽   Продано: " + store.LastDailyUnitsSold + " ед.");
