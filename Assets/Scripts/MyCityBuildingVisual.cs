@@ -18,7 +18,7 @@ public sealed class MyCityBuildingVisual : MonoBehaviour
             default: return false;
         }
         var prefab = Resources.Load<GameObject>("MyCity/BuildingVisuals/" + key);
-        if (prefab == null) { AddPrototypeArchitecture(root, key, footprint, height); AddFacadeDetails(root, key, footprint, height, entrance); return false; }
+        if (prefab == null) { AddPrototypeArchitecture(root, key, footprint, height); AddFacadeDetails(root, key, footprint, height, entrance); ApplyResidentialSurfaces(root, key); return false; }
         // Only explicitly authored compatible prefabs may replace exterior renderers.
         var metadata = prefab.GetComponent<MyCityBuildingVisual>();
         if (metadata == null || (metadata.expectedFootprint - footprint).sqrMagnitude > .01f ||
@@ -122,6 +122,56 @@ public sealed class MyCityBuildingVisual : MonoBehaviour
         part.transform.localScale = scale;
         part.AddComponent<MeshFilter>().sharedMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
         part.AddComponent<MeshRenderer>().sharedMaterial = material;
+    }
+
+    // Shared procedural textures; per-renderer overrides leave city-wide materials intact.
+    private static Texture2D brickTexture, plasterTexture, tileTexture;
+    private static void ApplyResidentialSurfaces(Transform root, string key)
+    {
+        if (brickTexture == null) brickTexture = MakeSurface(0);
+        if (plasterTexture == null) plasterTexture = MakeSurface(1);
+        if (tileTexture == null) tileTexture = MakeSurface(2);
+        foreach (var renderer in root.GetComponentsInChildren<Renderer>(true))
+        {
+            string part = renderer.gameObject.name;
+            Texture2D texture = null;
+            if (part == "Facade") texture = key == "House" ? brickTexture : plasterTexture;
+            if (part == "Roof" || part == "Architectural roof mesh") texture = tileTexture;
+            if (texture == null || renderer.sharedMaterial == null) continue;
+            var block = new MaterialPropertyBlock();
+            renderer.GetPropertyBlock(block);
+            if (renderer.sharedMaterial.HasProperty("_BaseMap")) block.SetTexture("_BaseMap", texture);
+            if (renderer.sharedMaterial.HasProperty("_MainTex")) block.SetTexture("_MainTex", texture);
+            renderer.SetPropertyBlock(block);
+        }
+    }
+
+    private static Texture2D MakeSurface(int kind)
+    {
+        const int n = 128;
+        var texture = new Texture2D(n,n,TextureFormat.RGBA32,true);
+        texture.name = "MyCity residential surface " + kind;
+        texture.wrapMode = TextureWrapMode.Repeat;
+        texture.filterMode = FilterMode.Trilinear;
+        var pixels = new Color32[n*n];
+        for (int y=0;y<n;y++)
+        for (int x=0;x<n;x++)
+        {
+            int noise = ((x*73 ^ y*151 ^ x*y*17) & 31);
+            int row = y/16;
+            int shifted = (x + (row%2)*16)%32;
+            int shade;
+            if (kind == 0)
+                shade = y%16<2 || shifted<2 ? 150 : 220+noise;
+            else if (kind == 2)
+                shade = y%16<2 || shifted<1 ? 125 : 185+noise+(y%16)*2;
+            else shade = 224+noise;
+            byte v = (byte)Mathf.Clamp(shade,0,255);
+            pixels[y*n+x] = new Color32(v,v,v,255);
+        }
+        texture.SetPixels32(pixels);
+        texture.Apply(true,true);
+        return texture;
     }
 
     private Mesh ownedMesh;
