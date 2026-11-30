@@ -472,6 +472,17 @@ public class MyCityBootstrap : MonoBehaviour
         MyCity.Building.HighRiseDistrictGenerator.Create(new Vector3(49f, 0f, -49f));
         Cube("Pocket_Park",new Vector3(49,.09f,49),new Vector3(18,.18f,18),materials["park"]);
         for(int i=0;i<8;i++) AddTree(new Vector3(43+(i%4)*4,0,43+(i/4)*8));
+        // Landscape paths stay inside the existing park footprint.
+        StreetDetail("Park path north-south",new Vector3(49,.195f,49),new Vector3(1.35f,.03f,15f),materials["sidewalk"]);
+        StreetDetail("Park path east-west",new Vector3(49,.197f,49),new Vector3(15f,.03f,1.35f),materials["sidewalk"]);
+        for(int i=0;i<4;i++)
+        {
+            float x=42.5f+i*4.3f;
+            StreetDetail("Park planting bed",new Vector3(x,.202f,56),new Vector3(1.8f,.045f,.8f),materials["wood"]);
+            var shrub=Sphere("Park shrub",new Vector3(x,.55f,56),new Vector3(1.3f,.65f,.7f),materials["leaf"]);
+            var collider=shrub.GetComponent<Collider>();
+            if(collider!=null){collider.enabled=false;Destroy(collider);}
+        }
         CreateStreetFurniture();
         CreateMetroInfrastructure();
         CreateAirportInfrastructure();
@@ -693,7 +704,21 @@ public class MyCityBootstrap : MonoBehaviour
     }
 
     private void AddTree(Vector3 p)
-    { GameObject trunk=GameObject.CreatePrimitive(PrimitiveType.Cylinder); trunk.name="Tree trunk"; trunk.transform.position=p+Vector3.up*.8f; trunk.transform.localScale=new Vector3(.25f,.8f,.25f); trunk.GetComponent<Renderer>().sharedMaterial=materials["wood"]; Sphere("Tree crown",p+Vector3.up*2.1f,new Vector3(2.2f,2.5f,2.2f),materials["leaf"]); }
+    {
+        GameObject trunk=GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        trunk.name="Tree trunk"; trunk.transform.position=p+Vector3.up*.85f;
+        trunk.transform.localScale=new Vector3(.19f,.85f,.19f);
+        trunk.GetComponent<Renderer>().sharedMaterial=materials["wood"];
+        // Fixed offsets do not consume the simulation random sequence.
+        float variation=.85f+.25f*Mathf.Abs(Mathf.Sin(p.x*.37f+p.z*.61f));
+        Vector3[] offsets={new Vector3(0,2.65f,0),new Vector3(-.57f,2.12f,.15f),new Vector3(.53f,2.16f,-.26f),new Vector3(.12f,2.05f,.56f)};
+        for(int i=0;i<offsets.Length;i++)
+        {
+            var crown=Sphere("Tree crown",p+offsets[i]*variation,new Vector3(1.55f,1.7f,1.55f)*variation,materials["leaf"]);
+            var collider=crown.GetComponent<Collider>();
+            if(collider!=null){collider.enabled=false;Destroy(collider);}
+        }
+    }
     private void CreateCamera()
     {
         GameObject c=new GameObject("Main Camera"); cam=c.AddComponent<Camera>(); c.tag="MainCamera"; c.AddComponent<AudioListener>(); cam.fieldOfView=52; cam.nearClipPlane=.1f; cam.farClipPlane=900; UpdateCamera();
@@ -708,7 +733,14 @@ public class MyCityBootstrap : MonoBehaviour
         if(Input.GetKey(KeyCode.W)||Input.GetKey(KeyCode.UpArrow))target+=f*move; if(Input.GetKey(KeyCode.S)||Input.GetKey(KeyCode.DownArrow))target-=f*move;
         if(Input.GetKey(KeyCode.A)||Input.GetKey(KeyCode.LeftArrow))target-=r*move; if(Input.GetKey(KeyCode.D)||Input.GetKey(KeyCode.RightArrow))target+=r*move;
         if(Input.GetMouseButton(1)){yaw+=Input.GetAxis("Mouse X")*3.4f;pitch=Mathf.Clamp(pitch-Input.GetAxis("Mouse Y")*2.4f,18,78);}
-        distance=Mathf.Clamp(distance-Input.mouseScrollDelta.y*Mathf.Max(.35f,distance*.085f),3,220); UpdateCamera();
+        if(!PointerOverUI(Input.mousePosition))
+            distance=Mathf.Clamp(distance-Input.mouseScrollDelta.y*Mathf.Max(.35f,distance*.085f),3,220);
+        if(Input.GetKeyDown(KeyCode.F) && selected!=null && selected.Root!=null)
+        {
+            target=selected.Root.transform.position+Vector3.up*selected.VisualHeight*.45f;
+            distance=Mathf.Clamp(Mathf.Max(selected.Footprint.x,selected.Footprint.z)*2f,6f,45f);
+        }
+        UpdateCamera();
         if(Input.GetKeyDown(KeyCode.Alpha1))tool=Tool.House; if(Input.GetKeyDown(KeyCode.Alpha2))tool=Tool.Cottage; if(Input.GetKeyDown(KeyCode.Alpha3))tool=Tool.Apartment; if(Input.GetKeyDown(KeyCode.Alpha4))tool=Tool.Grocery; if(Input.GetKeyDown(KeyCode.Alpha5))tool=Tool.Electronics; if(Input.GetKeyDown(KeyCode.Alpha6))tool=Tool.Clothing; if(Input.GetKeyDown(KeyCode.Alpha7))tool=Tool.Furniture; if(Input.GetKeyDown(KeyCode.Alpha8))tool=Tool.Cosmetics; if(Input.GetKeyDown(KeyCode.Alpha9))tool=Tool.Books; if(Input.GetKeyDown(KeyCode.Alpha0)){tool=Tool.Road;pendingRoadStart=null;} if(Input.GetKeyDown(KeyCode.B))tool=Tool.Warehouse; if(Input.GetKeyDown(KeyCode.H))tool=Tool.HighRise;
         if(Input.GetKeyDown(KeyCode.M))tool=Tool.Morgue; if(Input.GetKeyDown(KeyCode.C))tool=Tool.Cemetery;
         if(Input.GetKeyDown(KeyCode.R))quarterTurns=(quarterTurns+1)%4; if(Input.GetKeyDown(KeyCode.X))tool=Tool.Demolish;
