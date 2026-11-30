@@ -103,6 +103,15 @@ public sealed class MyCityBuildingVisual : MonoBehaviour
             p.y -= d.y*.5f;
             if (front) p.z -= .07f; else p.x += .07f;
             Detail(group, "Window sill", p, front ? new Vector3(d.x+.16f,.10f,.20f) : new Vector3(.20f,.10f,d.z+.16f), trim);
+            Vector3 center = child.localPosition + (front ? Vector3.back : Vector3.right)*.04f;
+            Vector3 horizontal = front ? Vector3.right : Vector3.forward;
+            float width = front ? d.x : d.z;
+            for (int sign=-1;sign<=1;sign+=2)
+            {
+                Detail(group, "Window jamb", center+horizontal*sign*width*.5f, new Vector3(.07f,d.y+.08f,.07f), trim);
+                Detail(group, "Window lintel", center+Vector3.up*sign*d.y*.5f, front ? new Vector3(width+.08f,.07f,.07f) : new Vector3(.07f,.07f,width+.08f), trim);
+            }
+            Detail(group, "Window mullion", center, new Vector3(.045f,d.y,.045f), trim);
         }
         // Canopy faces the existing simulation entrance; no new collider or doorway.
         bool sideDoor = Mathf.Abs(entrance.x) > Mathf.Abs(entrance.z);
