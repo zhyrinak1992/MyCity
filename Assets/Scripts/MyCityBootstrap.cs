@@ -829,7 +829,7 @@ public class MyCityBootstrap : MonoBehaviour
         agent.RouteTarget = destination;
     }
     private Vector3 RandomStreetPoint(){int lane=UnityEngine.Random.Range(-3,4)*14; if(UnityEngine.Random.value>.5f)return new Vector3(lane+UnityEngine.Random.Range(-2.4f,2.4f),.65f,UnityEngine.Random.Range(-80,80));return new Vector3(UnityEngine.Random.Range(-80,80),.65f,lane+UnityEngine.Random.Range(-2.4f,2.4f));}
-    private bool PointerOverUI(Vector2 screenPosition){Vector2 p=new Vector2(screenPosition.x,Screen.height-screenPosition.y);return (p.x<340&&p.y<776)||(p.x>Screen.width-260&&p.y<600)||p.y>Screen.height-76;}
+    private bool PointerOverUI(Vector2 screenPosition){Vector2 p=new Vector2(screenPosition.x,Screen.height-screenPosition.y);return (p.x>=12&&p.x<=338&&(p.y>=12&&p.y<=118||p.y>=126&&p.y<=126+(constructionCatalogOpen?Mathf.Max(40f,Mathf.Min(650f,Screen.height-210f)):38f)))||(p.x>Screen.width-260&&p.y<600)||p.y>Screen.height-76;}
     private void HandleWorldClick(Vector2 screen)
     {
         Ray ray=cam.ScreenPointToRay(screen); if(!Physics.Raycast(ray,out RaycastHit hit,1000))return;
@@ -1891,23 +1891,119 @@ public class MyCityBootstrap : MonoBehaviour
             status = "Ошибка сохранения: " + error;
     }
 
+    // Construction catalog: all original tools, prices, keyboard shortcuts and subtypes remain.
+    private bool constructionCatalogOpen = true;
+    private int constructionCategory;
+    private Vector2 constructionScroll;
+    private static readonly string[] constructionCategories = { "Жильё", "Торговля", "Город" };
+    private static readonly string[] constructionLabels = {
+        "1  Жилой дом · 24 000 ₽", "2  Коттедж · 38 000 ₽", "3  Многоквартирный · 98 000 ₽",
+        "4  Продуктовый · 31 000 ₽", "5  Техника · 52 000 ₽", "6  Одежда и обувь · 39 000 ₽",
+        "7  Мебель · 47 000 ₽", "8  Косметика и химия · 36 000 ₽", "9  Книжный · 34 000 ₽",
+        "0  Дорога · от 5 000 ₽/отрезок", "X  Снос здания / дороги", "B  Выбрать складской тип",
+        "H  Высотные здания", "M  Морг · 95 000 ₽", "C  Кладбище · 125 000 ₽"
+    };
+    private static readonly Tool[] constructionTools = {
+        Tool.House,Tool.Cottage,Tool.Apartment,Tool.Grocery,Tool.Electronics,Tool.Clothing,Tool.Furniture,
+        Tool.Cosmetics,Tool.Books,Tool.Road,Tool.Demolish,Tool.Warehouse,Tool.HighRise,Tool.Morgue,Tool.Cemetery
+    };
+    private static readonly string[] catalogHighRises = {"Офисная башня · 180 000 ₽","Жилая башня · 220 000 ₽","Многофункциональная · 250 000 ₽"};
+    private static readonly string[] catalogWarehouses = {"Распределительный · 85 000 ₽","Оптовая база · 110 000 ₽","Промышленный · 145 000 ₽","Топливное хранилище · 190 000 ₽"};
+    private readonly Dictionary<int,Texture2D> constructionIcons = new Dictionary<int,Texture2D>();
+
+    private void DrawConstructionCatalog()
+    {
+        float height = Mathf.Max(40f, Mathf.Min(650f, Screen.height-210f));
+        GUI.Box(new Rect(12,126,326,constructionCatalogOpen?height:38),"");
+        if(GUI.Button(new Rect(22,132,306,26),constructionCatalogOpen?"Строительство  ▾":"Строительство  ▸"))
+            constructionCatalogOpen=!constructionCatalogOpen;
+        if(!constructionCatalogOpen || height<90f) return;
+        int previous=constructionCategory;
+        constructionCategory=GUI.Toolbar(new Rect(22,164,306,28),constructionCategory,constructionCategories);
+        if(previous!=constructionCategory) constructionScroll=Vector2.zero;
+        int first=constructionCategory==0?0:constructionCategory==1?3:9;
+        int last=constructionCategory==0?3:constructionCategory==1?9:15;
+        string[] variants=tool==Tool.HighRise?catalogHighRises:tool==Tool.Warehouse?catalogWarehouses:null;
+        float rows=(last-first)*56f;
+        float extra=variants==null?0:variants.Length*28f+24f;
+        constructionScroll=GUI.BeginScrollView(new Rect(22,200,306,Mathf.Max(12f,height-82f)),constructionScroll,new Rect(0,0,284,rows+extra));
+        for(int i=first;i<last;i++)
+        {
+            float y=(i-first)*56f;
+            if(GUI.Button(new Rect(0,y,280,52),""))
+            {
+                tool=constructionTools[i];
+                if(tool==Tool.Road) pendingRoadStart=null;
+            }
+            Texture2D icon;
+            if(!constructionIcons.TryGetValue(i,out icon) || icon==null)
+            {
+                icon=CreateConstructionIcon(i);
+                constructionIcons[i]=icon;
+            }
+            GUI.DrawTexture(new Rect(5,y+3,46,46),icon,ScaleMode.ScaleToFit,true);
+            GUI.Label(new Rect(57,y+8,218,36),constructionLabels[i]+(tool==constructionTools[i]?" ✓":""));
+        }
+        if(variants!=null)
+        {
+            GUI.Label(new Rect(4,rows,274,22),"Тип объекта");
+            for(int i=0;i<variants.Length;i++)
+                if(GUI.Button(new Rect(4,rows+24+i*28,272,25),variants[i]+((tool==Tool.HighRise?selectedHighRiseType:selectedWarehouseType)==i?" ✓":"")))
+                {
+                    if(tool==Tool.HighRise) selectedHighRiseType=i; else selectedWarehouseType=i;
+                }
+        }
+        GUI.EndScrollView();
+    }
+
+    // Small original schematic icons, not screenshots or final catalog art.
+    private static Texture2D CreateConstructionIcon(int index)
+    {
+        const int n=48;
+        Color32[] pixels=new Color32[n*n];
+        for(int p=0;p<pixels.Length;p++) pixels[p]=new Color32(38,51,59,255);
+        Color32[] colors={new Color32(192,134,94,255),new Color32(218,198,154,255),new Color32(157,181,185,255),new Color32(118,166,135,255),new Color32(112,154,190,255),new Color32(184,139,168,255)};
+        Color32 face=colors[index%colors.Length];
+        if(index==9 || index==10)
+        {
+            IconRect(pixels,5,16,43,32,new Color32(93,101,110,255));
+            for(int x=7;x<43;x+=9) IconRect(pixels,x,23,x+5,25,new Color32(240,219,153,255));
+            if(index==10) for(int x=9;x<39;x++){IconRect(pixels,x,x-1,x+2,x+2,new Color32(235,107,94,255));IconRect(pixels,x,47-x,x+2,49-x,new Color32(235,107,94,255));}
+        }
+        else
+        {
+            int top=index==12?40:index==2?35:25;
+            IconRect(pixels,7,5,41,9,new Color32(102,143,105,255));
+            IconRect(pixels,11,9,37,top,face);
+            IconRect(pixels,32,9,37,top,new Color32((byte)(face.r*.72f),(byte)(face.g*.72f),(byte)(face.b*.72f),255));
+            if(index<2)
+            {
+                for(int y=top;y<top+12;y++){int d=y-top;IconRect(pixels,8+d,y,40-d,y+1,new Color32(98,86,79,255));}
+            }
+            else IconRect(pixels,9,top,39,top+3,new Color32(88,103,114,255));
+            Color32 glass=new Color32(66,108,135,255);
+            for(int y=15;y+4<top;y+=8) for(int x=14;x<32;x+=7) IconRect(pixels,x,y,x+4,y+4,glass);
+            IconRect(pixels,21,9,27,17,new Color32(83,68,58,255));
+        }
+        var image=new Texture2D(n,n,TextureFormat.RGBA32,false);
+        image.name="MyCity catalog icon "+index;
+        image.filterMode=FilterMode.Bilinear;
+        image.SetPixels32(pixels);image.Apply(false,true);
+        return image;
+    }
+    private static void IconRect(Color32[] pixels,int x0,int y0,int x1,int y1,Color32 color)
+    {
+        for(int y=Mathf.Max(0,y0);y<Mathf.Min(48,y1);y++)
+        for(int x=Mathf.Max(0,x0);x<Mathf.Min(48,x1);x++) pixels[y*48+x]=color;
+    }
+
     private void OnGUI()
     {
         GUI.skin.box.fontSize=15;GUI.skin.button.fontSize=13;GUI.skin.label.fontSize=14;
         GUI.Box(new Rect(12,12,306,106),"");GUI.Label(new Rect(26,22,280,26),"MY CITY   |   Городской симулятор");
         if (droneThreatSystem != null) GUI.Label(new Rect(26, 98, 280, 20), droneThreatSystem.IsAlertActive ? "⚠ ОПАСНОСТЬ БПЛА · " + droneThreatSystem.ActiveAlertMinutes + " мин." : "Гражданская безопасность: контроль угроз");GUI.Label(new Rect(26,50,280,22),"Бюджет: "+money.ToString("N0")+" ₽");int minuteOfDay = gameClock != null ? gameClock.MinuteOfDay : 480; int dayNumber = gameClock != null ? gameClock.Day : 1;
         GUI.Label(new Rect(26,76,280,22),"День "+dayNumber+"   "+(minuteOfDay/60).ToString("00")+":"+(minuteOfDay%60).ToString("00")+"   Жителей: "+residents.FindAll(r => r != null && r.Record != null && !r.Record.IsDeceased).Count);
-        GUI.Box(new Rect(12,126,326,650),"Строительство");string[] labels={"1  Жилой дом  ·  24 000 ₽","2  Коттедж  ·  38 000 ₽","3  Многоквартирный  ·  98 000 ₽","4  Продуктовый  ·  31 000 ₽","5  Техника  ·  52 000 ₽","6  Одежда и обувь  ·  39 000 ₽","7  Мебель  ·  47 000 ₽","8  Косметика и химия  ·  36 000 ₽","9  Книжный  ·  34 000 ₽","0  Дорога  ·  от 5 000 ₽/отрезок","X  Снос здания / дороги","B  Выбрать складской тип","H  Высотные здания","M  Морг · 95 000 ₽","C  Кладбище · 125 000 ₽"};Tool[] tools={Tool.House,Tool.Cottage,Tool.Apartment,Tool.Grocery,Tool.Electronics,Tool.Clothing,Tool.Furniture,Tool.Cosmetics,Tool.Books,Tool.Road,Tool.Demolish,Tool.Warehouse,Tool.HighRise,Tool.Morgue,Tool.Cemetery};for(int i=0;i<tools.Length;i++){if(GUI.Button(new Rect(25,158+i*30,300,26),labels[i]+(tool==tools[i]?"   ✓":""))){tool=tools[i];if(tool==Tool.Road)pendingRoadStart=null;}}
-        if (tool == Tool.HighRise)
-        {
-            string[] highRiseTypes = { "Офисная башня · 180 000 ₽", "Жилая башня · 220 000 ₽", "Многофункциональная · 250 000 ₽" };
-            for (int i=0;i<highRiseTypes.Length;i++) if (GUI.Button(new Rect(25, 620+i*24, 300, 22), highRiseTypes[i] + (selectedHighRiseType==i ? " ✓" : ""))) selectedHighRiseType=i;
-        }
-        if (tool == Tool.Warehouse)
-        {
-            string[] types = { "Распределительный · 85 000 ₽", "Оптовая база · 110 000 ₽", "Промышленный · 145 000 ₽", "Топливное хранилище · 190 000 ₽" };
-            for (int i=0;i<types.Length;i++) if (GUI.Button(new Rect(25, 620+i*24, 300, 22), types[i] + (selectedWarehouseType==i ? " ✓" : ""))) selectedWarehouseType=i;
-        }
+        DrawConstructionCatalog();
         GUI.Box(new Rect(Screen.width-252,202,240,Mathf.Min(350, 90 + Mathf.Min(8,residents.Count)*29)), "Жители и работа");
         int visibleResidents = Mathf.Min(8, residents.Count);
         for (int i = 0; i < visibleResidents; i++)
