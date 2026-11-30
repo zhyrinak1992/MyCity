@@ -112,6 +112,18 @@ public sealed class MyCityBuildingVisual : MonoBehaviour
                 Detail(group, "Window lintel", center+Vector3.up*sign*d.y*.5f, front ? new Vector3(width+.08f,.07f,.07f) : new Vector3(.07f,.07f,width+.08f), trim);
             }
             Detail(group, "Window mullion", center, new Vector3(.045f,d.y,.045f), trim);
+            // Shallow decorative balconies, only on upper apartment floors.
+            if (key == "Apartment" && front && child.localPosition.y > 2.5f)
+            {
+                Vector3 deck = child.localPosition + new Vector3(0,-d.y*.5f-.18f,-.35f);
+                Detail(group, "Balcony slab", deck, new Vector3(width+.30f,.16f,.72f), wall);
+                Vector3 rail = deck + new Vector3(0,.42f,-.32f);
+                Detail(group, "Balcony handrail", rail+Vector3.up*.25f, new Vector3(width+.30f,.07f,.07f), trim);
+                for (int post=0;post<4;post++)
+                    Detail(group, "Balcony railing", rail+Vector3.right*((post/3f-.5f)*(width+.22f)), new Vector3(.045f,.58f,.045f), trim);
+                for (int side=-1;side<=1;side+=2)
+                    Detail(group, "Balcony side rail", deck+new Vector3(side*(width+.22f)*.5f,.67f,0), new Vector3(.06f,.06f,.72f), trim);
+            }
         }
         // Canopy faces the existing simulation entrance; no new collider or doorway.
         bool sideDoor = Mathf.Abs(entrance.x) > Mathf.Abs(entrance.z);
