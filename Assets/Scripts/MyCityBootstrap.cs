@@ -455,7 +455,15 @@ public class MyCityBootstrap : MonoBehaviour
             Cube("Sidewalk_NS_B",new Vector3(q+4.1f,.04f,0),new Vector3(1.1f,.08f,190),materials["sidewalk"]);
             Cube("Sidewalk_EW_A",new Vector3(0,.04f,q-4.1f),new Vector3(190,.08f,1.1f),materials["sidewalk"]);
             Cube("Sidewalk_EW_B",new Vector3(0,.04f,q+4.1f),new Vector3(190,.08f,1.1f),materials["sidewalk"]);
-            for(int m=-6;m<=6;m++) { float z=m*14f; if(Mathf.Abs(z)>2) Cube("LaneDash",new Vector3(q,.057f,z),new Vector3(.12f,.015f,3.4f),materials["line"]); }
+            for(int m=-6;m<6;m++) {
+                float along=m*14f+7f;
+                StreetDetail("Lane dash NS",new Vector3(q,.059f,along),new Vector3(.12f,.012f,2.4f),materials["line"]);
+                StreetDetail("Lane dash EW",new Vector3(along,.059f,q),new Vector3(2.4f,.012f,.12f),materials["line"]);
+                for(int side=-1;side<=1;side+=2) {
+                    StreetDetail("Curb NS",new Vector3(q+side*3.58f,.075f,along),new Vector3(.16f,.15f,6.8f),materials["sidewalk"]);
+                    StreetDetail("Curb EW",new Vector3(along,.075f,q+side*3.58f),new Vector3(6.8f,.15f,.16f),materials["sidewalk"]);
+                }
+            }
         }
         RebuildPedestrianNetwork();
         // Small landscaped public square at the edge of the first district.
@@ -468,7 +476,7 @@ public class MyCityBootstrap : MonoBehaviour
         CreateMetroInfrastructure();
         CreateAirportInfrastructure();
         RenderSettings.ambientLight=new Color(.66f,.70f,.76f); RenderSettings.fog=true; RenderSettings.fogColor=new Color(.68f,.73f,.78f); RenderSettings.fogDensity=.0015f;
-        Light sun=new GameObject("Sun | Daylight").AddComponent<Light>(); sun.type=LightType.Directional; sun.intensity=1.15f; sun.transform.rotation=Quaternion.Euler(48,-32,0);
+        Light sun=new GameObject("Sun | Daylight").AddComponent<Light>(); sun.type=LightType.Directional; sun.intensity=1.15f; sun.color=new Color(1f,.94f,.84f); sun.shadows=LightShadows.Soft; sun.shadowStrength=.72f; sun.transform.rotation=Quaternion.Euler(48,-32,0); RenderSettings.sun=sun;
     }
     private void CreateDistrictVisuals()
     {
@@ -624,6 +632,13 @@ public class MyCityBootstrap : MonoBehaviour
             Sphere(prefix + "_LandingGear_" + gear, center + new Vector3(1.8f, -.85f, gear * 1.4f), new Vector3(.42f, .42f, .42f), materials["metroDark"]);
     }
 
+    private void StreetDetail(string name, Vector3 position, Vector3 scale, Material material)
+    {
+        var detail=Cube(name,position,scale,material);
+        var collider=detail.GetComponent<Collider>();
+        if(collider!=null) { collider.enabled=false; Destroy(collider); }
+    }
+
     private void CreateStreetFurniture()
     {
         // Street furniture is decorative only: it does not alter road or pedestrian graph topology.
@@ -663,9 +678,10 @@ public class MyCityBootstrap : MonoBehaviour
 
         // A modest zebra crossing at the central intersection.
         for (int i = -3; i <= 3; i++)
+        for (int side=-1;side<=1;side+=2)
         {
-            Cube("Crosswalk | central", new Vector3(i*.82f,.065f,4.65f), new Vector3(.42f,.025f,2.1f), materials["white"]);
-            Cube("Crosswalk | central", new Vector3(4.65f,.065f,i*.82f), new Vector3(2.1f,.025f,.42f), materials["white"]);
+            StreetDetail("Crosswalk | central", new Vector3(i*.82f,.065f,side*4.65f), new Vector3(.42f,.025f,2.1f), materials["white"]);
+            StreetDetail("Crosswalk | central", new Vector3(side*4.65f,.065f,i*.82f), new Vector3(2.1f,.025f,.42f), materials["white"]);
         }
     }
 
@@ -680,7 +696,7 @@ public class MyCityBootstrap : MonoBehaviour
     { GameObject trunk=GameObject.CreatePrimitive(PrimitiveType.Cylinder); trunk.name="Tree trunk"; trunk.transform.position=p+Vector3.up*.8f; trunk.transform.localScale=new Vector3(.25f,.8f,.25f); trunk.GetComponent<Renderer>().sharedMaterial=materials["wood"]; Sphere("Tree crown",p+Vector3.up*2.1f,new Vector3(2.2f,2.5f,2.2f),materials["leaf"]); }
     private void CreateCamera()
     {
-        GameObject c=new GameObject("Main Camera"); cam=c.AddComponent<Camera>(); c.tag="MainCamera"; c.AddComponent<AudioListener>(); cam.fieldOfView=52; cam.farClipPlane=900; UpdateCamera();
+        GameObject c=new GameObject("Main Camera"); cam=c.AddComponent<Camera>(); c.tag="MainCamera"; c.AddComponent<AudioListener>(); cam.fieldOfView=52; cam.nearClipPlane=.1f; cam.farClipPlane=900; UpdateCamera();
     }
     private void UpdateCamera()
     { if(cam==null)return; Quaternion r=Quaternion.Euler(pitch,yaw,0); cam.transform.position=target+r*new Vector3(0,0,-distance); cam.transform.rotation=r; }
@@ -692,7 +708,7 @@ public class MyCityBootstrap : MonoBehaviour
         if(Input.GetKey(KeyCode.W)||Input.GetKey(KeyCode.UpArrow))target+=f*move; if(Input.GetKey(KeyCode.S)||Input.GetKey(KeyCode.DownArrow))target-=f*move;
         if(Input.GetKey(KeyCode.A)||Input.GetKey(KeyCode.LeftArrow))target-=r*move; if(Input.GetKey(KeyCode.D)||Input.GetKey(KeyCode.RightArrow))target+=r*move;
         if(Input.GetMouseButton(1)){yaw+=Input.GetAxis("Mouse X")*3.4f;pitch=Mathf.Clamp(pitch-Input.GetAxis("Mouse Y")*2.4f,18,78);}
-        distance=Mathf.Clamp(distance-Input.mouseScrollDelta.y*2.5f,12,125); UpdateCamera();
+        distance=Mathf.Clamp(distance-Input.mouseScrollDelta.y*Mathf.Max(.35f,distance*.085f),3,220); UpdateCamera();
         if(Input.GetKeyDown(KeyCode.Alpha1))tool=Tool.House; if(Input.GetKeyDown(KeyCode.Alpha2))tool=Tool.Cottage; if(Input.GetKeyDown(KeyCode.Alpha3))tool=Tool.Apartment; if(Input.GetKeyDown(KeyCode.Alpha4))tool=Tool.Grocery; if(Input.GetKeyDown(KeyCode.Alpha5))tool=Tool.Electronics; if(Input.GetKeyDown(KeyCode.Alpha6))tool=Tool.Clothing; if(Input.GetKeyDown(KeyCode.Alpha7))tool=Tool.Furniture; if(Input.GetKeyDown(KeyCode.Alpha8))tool=Tool.Cosmetics; if(Input.GetKeyDown(KeyCode.Alpha9))tool=Tool.Books; if(Input.GetKeyDown(KeyCode.Alpha0)){tool=Tool.Road;pendingRoadStart=null;} if(Input.GetKeyDown(KeyCode.B))tool=Tool.Warehouse; if(Input.GetKeyDown(KeyCode.H))tool=Tool.HighRise;
         if(Input.GetKeyDown(KeyCode.M))tool=Tool.Morgue; if(Input.GetKeyDown(KeyCode.C))tool=Tool.Cemetery;
         if(Input.GetKeyDown(KeyCode.R))quarterTurns=(quarterTurns+1)%4; if(Input.GetKeyDown(KeyCode.X))tool=Tool.Demolish;
