@@ -18,6 +18,11 @@ public class MyCityBootstrap : MonoBehaviour
     private Camera cam;
     private Vector3 target = Vector3.zero;
     private float yaw = 42f, pitch = 48f, distance = 48f;
+    private enum CityCameraMode { Orbit, Top, Walk, Follow }
+    private CityCameraMode cityCameraMode;
+    private ResidentAgent followedResident;
+    private Vector3 cameraWalkPosition;
+    private float cameraWalkPitch;
     private int quarterTurns;
     private int selectedWarehouseType;
     private int selectedHighRiseType;
@@ -724,11 +729,69 @@ public class MyCityBootstrap : MonoBehaviour
         GameObject c=new GameObject("Main Camera"); cam=c.AddComponent<Camera>(); c.tag="MainCamera"; c.AddComponent<AudioListener>(); cam.fieldOfView=52; cam.nearClipPlane=.1f; cam.farClipPlane=900; UpdateCamera();
     }
     private void UpdateCamera()
-    { if(cam==null)return; Quaternion r=Quaternion.Euler(pitch,yaw,0); cam.transform.position=target+r*new Vector3(0,0,-distance); cam.transform.rotation=r; }
+    {
+        if(cam==null)return;
+        if(!highRiseInteriorMode && cityCameraMode==CityCameraMode.Walk)
+        {
+            cam.transform.SetPositionAndRotation(cameraWalkPosition,Quaternion.Euler(cameraWalkPitch,yaw,0));
+            return;
+        }
+        float viewPitch=!highRiseInteriorMode && cityCameraMode==CityCameraMode.Top?89f:pitch;
+        Quaternion r=Quaternion.Euler(viewPitch,yaw,0);
+        cam.transform.SetPositionAndRotation(target+r*new Vector3(0,0,-distance),r);
+    }
+    private void SetCityCameraMode(CityCameraMode mode)
+    {
+        if(highRiseInteriorMode)return;
+        if(mode==CityCameraMode.Follow)
+        {
+            if(selectedResidentIndex<0 || selectedResidentIndex>=residents.Count ||
+                residents[selectedResidentIndex]==null || residents[selectedResidentIndex].Body==null ||
+                (residents[selectedResidentIndex].Record!=null && residents[selectedResidentIndex].Record.IsDeceased))
+            { status="Выберите живого жителя для наблюдения.";return; }
+            followedResident=residents[selectedResidentIndex];
+            distance=8f; pitch=32f;
+        }
+        else followedResident=null;
+        if(mode==CityCameraMode.Walk)
+        {
+            cameraWalkPosition=new Vector3(target.x,1.65f,target.z);
+            cameraWalkPitch=0;
+        }
+        cityCameraMode=mode;
+        status=mode==CityCameraMode.Walk?"Камера наблюдателя: WASD, правая кнопка мыши; V — общий вид.":mode==CityCameraMode.Top?"Вид сверху":mode==CityCameraMode.Follow?"Наблюдение за жителем":"Свободная камера";
+    }
 
     private void Update()
     {
         if(cam==null)return;
+        if(!highRiseInteriorMode)
+        {
+            if(Input.GetKeyDown(KeyCode.T)) SetCityCameraMode(CityCameraMode.Top);
+            if(Input.GetKeyDown(KeyCode.G)) SetCityCameraMode(CityCameraMode.Follow);
+            if(Input.GetKeyDown(KeyCode.P)) SetCityCameraMode(CityCameraMode.Walk);
+            if(Input.GetKeyDown(KeyCode.V)) SetCityCameraMode(CityCameraMode.Orbit);
+        }
+        if(!highRiseInteriorMode && cityCameraMode==CityCameraMode.Walk)
+        {
+            Vector3 forward=Quaternion.Euler(0,yaw,0)*Vector3.forward;
+            Vector3 right=Quaternion.Euler(0,yaw,0)*Vector3.right;
+            Vector3 movement=Vector3.zero;
+            if(Input.GetKey(KeyCode.W)||Input.GetKey(KeyCode.UpArrow))movement+=forward;
+            if(Input.GetKey(KeyCode.S)||Input.GetKey(KeyCode.DownArrow))movement-=forward;
+            if(Input.GetKey(KeyCode.A)||Input.GetKey(KeyCode.LeftArrow))movement-=right;
+            if(Input.GetKey(KeyCode.D)||Input.GetKey(KeyCode.RightArrow))movement+=right;
+            cameraWalkPosition+=movement.normalized*4f*Time.unscaledDeltaTime;
+            cameraWalkPosition.x=Mathf.Clamp(cameraWalkPosition.x,-90f,90f);
+            cameraWalkPosition.z=Mathf.Clamp(cameraWalkPosition.z,-90f,90f);
+            if(Input.GetMouseButton(1) && !PointerOverUI(Input.mousePosition))
+            {
+                yaw+=Input.GetAxis("Mouse X")*3.4f;
+                cameraWalkPitch=Mathf.Clamp(cameraWalkPitch-Input.GetAxis("Mouse Y")*2.4f,-70f,70f);
+            }
+            UpdateResidents(); UpdateCamera();
+            return; // observation mode never places or demolishes buildings
+        }
         float move=18f*Time.deltaTime*Mathf.Max(1,distance/30f); Vector3 f=Quaternion.Euler(0,yaw,0)*Vector3.forward, r=Quaternion.Euler(0,yaw,0)*Vector3.right;
         if(Input.GetKey(KeyCode.W)||Input.GetKey(KeyCode.UpArrow))target+=f*move; if(Input.GetKey(KeyCode.S)||Input.GetKey(KeyCode.DownArrow))target-=f*move;
         if(Input.GetKey(KeyCode.A)||Input.GetKey(KeyCode.LeftArrow))target-=r*move; if(Input.GetKey(KeyCode.D)||Input.GetKey(KeyCode.RightArrow))target+=r*move;
@@ -739,6 +802,13 @@ public class MyCityBootstrap : MonoBehaviour
         {
             target=selected.Root.transform.position+Vector3.up*selected.VisualHeight*.45f;
             distance=Mathf.Clamp(Mathf.Max(selected.Footprint.x,selected.Footprint.z)*2f,6f,45f);
+        }
+        if(!highRiseInteriorMode && cityCameraMode==CityCameraMode.Follow)
+        {
+            if(followedResident==null || followedResident.Body==null || !residents.Contains(followedResident) ||
+                (followedResident.Record!=null && followedResident.Record.IsDeceased))
+                SetCityCameraMode(CityCameraMode.Orbit);
+            else target=followedResident.Body.transform.position+Vector3.up;
         }
         UpdateCamera();
         if(Input.GetKeyDown(KeyCode.Alpha1))tool=Tool.House; if(Input.GetKeyDown(KeyCode.Alpha2))tool=Tool.Cottage; if(Input.GetKeyDown(KeyCode.Alpha3))tool=Tool.Apartment; if(Input.GetKeyDown(KeyCode.Alpha4))tool=Tool.Grocery; if(Input.GetKeyDown(KeyCode.Alpha5))tool=Tool.Electronics; if(Input.GetKeyDown(KeyCode.Alpha6))tool=Tool.Clothing; if(Input.GetKeyDown(KeyCode.Alpha7))tool=Tool.Furniture; if(Input.GetKeyDown(KeyCode.Alpha8))tool=Tool.Cosmetics; if(Input.GetKeyDown(KeyCode.Alpha9))tool=Tool.Books; if(Input.GetKeyDown(KeyCode.Alpha0)){tool=Tool.Road;pendingRoadStart=null;} if(Input.GetKeyDown(KeyCode.B))tool=Tool.Warehouse; if(Input.GetKeyDown(KeyCode.H))tool=Tool.HighRise;
@@ -1288,6 +1358,7 @@ public class MyCityBootstrap : MonoBehaviour
         if (enabled == highRiseInteriorMode) return;
         if (enabled)
         {
+            SetCityCameraMode(CityCameraMode.Orbit);
             savedCameraTarget = target; savedCameraDistance = distance; savedCameraPitch = pitch;
             foreach (Renderer renderer in selected.ExteriorRenderers) if (renderer != null && (selected.InteriorRoot == null || !renderer.transform.IsChildOf(selected.InteriorRoot.transform))) renderer.enabled = false;
             foreach (Renderer renderer in selected.InteriorRenderers) if (renderer != null) renderer.enabled = true;
@@ -1955,7 +2026,8 @@ public class MyCityBootstrap : MonoBehaviour
         if(previous!=constructionCategory) constructionScroll=Vector2.zero;
         int first=constructionCategory==0?0:constructionCategory==1?3:9;
         int last=constructionCategory==0?3:constructionCategory==1?9:15;
-        string[] variants=tool==Tool.HighRise?catalogHighRises:tool==Tool.Warehouse?catalogWarehouses:null;
+        Tool variantTool=tool;
+        string[] variants=constructionCategory!=2?null:variantTool==Tool.HighRise?catalogHighRises:variantTool==Tool.Warehouse?catalogWarehouses:null;
         float rows=(last-first)*56f;
         float extra=variants==null?0:variants.Length*28f+24f;
         constructionScroll=GUI.BeginScrollView(new Rect(22,200,306,Mathf.Max(12f,height-82f)),constructionScroll,new Rect(0,0,284,rows+extra));
@@ -1976,13 +2048,13 @@ public class MyCityBootstrap : MonoBehaviour
             GUI.DrawTexture(new Rect(5,y+3,46,46),icon,ScaleMode.ScaleToFit,true);
             GUI.Label(new Rect(57,y+8,218,36),constructionLabels[i]+(tool==constructionTools[i]?" ✓":""));
         }
-        if(variants!=null)
+        if(variants!=null && tool==variantTool)
         {
             GUI.Label(new Rect(4,rows,274,22),"Тип объекта");
             for(int i=0;i<variants.Length;i++)
-                if(GUI.Button(new Rect(4,rows+24+i*28,272,25),variants[i]+((tool==Tool.HighRise?selectedHighRiseType:selectedWarehouseType)==i?" ✓":"")))
+                if(GUI.Button(new Rect(4,rows+24+i*28,272,25),variants[i]+((variantTool==Tool.HighRise?selectedHighRiseType:selectedWarehouseType)==i?" ✓":"")))
                 {
-                    if(tool==Tool.HighRise) selectedHighRiseType=i; else selectedWarehouseType=i;
+                    if(variantTool==Tool.HighRise) selectedHighRiseType=i; else if(variantTool==Tool.Warehouse) selectedWarehouseType=i;
                 }
         }
         GUI.EndScrollView();
@@ -2099,7 +2171,7 @@ public class MyCityBootstrap : MonoBehaviour
         if (GUI.Button(new Rect(Screen.width-238, 216, 214, 26), showMayorOffice ? "Закрыть приёмную" : "Приёмная мэра · " + (mayorOfficeSystem != null ? mayorOfficeSystem.PendingCount : 0))) showMayorOffice = !showMayorOffice;
         if (GUI.Button(new Rect(Screen.width-238, 158, 214, 25), showWarehouseDispatcher ? "Закрыть диспетчерскую" : "Грузовая диспетчерская")) showWarehouseDispatcher = !showWarehouseDispatcher;if(GUI.Button(new Rect(Screen.width-238,43,104,28),(gameClock!=null&&gameClock.IsPaused)?"Продолжить":"Пауза")){if(gameClock!=null)gameClock.SetPaused(!gameClock.IsPaused);}if(GUI.Button(new Rect(Screen.width-126,43,102,28),"Сохранить"))SaveCity();if(GUI.Button(new Rect(Screen.width-238,78,104,28),"Скорость 1×")){if(gameClock!=null)gameClock.SetSpeed(1f);}if(GUI.Button(new Rect(Screen.width-126,78,102,28),"Скорость 3×")){if(gameClock!=null)gameClock.SetSpeed(3f);}if(GUI.Button(new Rect(Screen.width-238,113,214,28),"Повернуть здание  R"))quarterTurns=(quarterTurns+1)%4;GUI.Label(new Rect(Screen.width-238,151,220,24),"Угол: "+(quarterTurns*90)+"°");
         GUI.Box(new Rect(12,Screen.height-76,Mathf.Min(Screen.width-24,850),62),"");GUI.Label(new Rect(24,Screen.height-67,Mathf.Min(Screen.width-50,820),48),status);
-        if(showHelp){GUI.Box(new Rect(330,12,310,110),"Управление камерой");GUI.Label(new Rect(344,42,286,72),"WASD — перемещение\nПравая кнопка мыши — обзор\nКолесо — приближение / отдаление\nR — поворот здания, 5 — дорога (2 клика), X — снос");}
+        if(showHelp){GUI.Box(new Rect(330,12,310,132),"Управление камерой");GUI.Label(new Rect(344,42,286,94),"WASD — перемещение\nПравая кнопка мыши — обзор\nКолесо — приближение / отдаление\nR — поворот, 0 — дорога, X — снос\nT — сверху, G — житель, P — прогулка, V — общий вид");}
     }
 
 
