@@ -1,0 +1,92 @@
+name: Build riverside web preview
+on:
+  push:
+    branches: ['preview/cc0-art-test']
+    paths: ['Preview/**', '.github/workflows/cc0-web-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mycity-preview-site
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify CC0 assets
+        run: |
+          mkdir -p site/models site/textures site/engine
+          cp Preview/index.html site/index.html
+          python - <<'PY'
+          import hashlib,json,pathlib,urllib.request,time,struct
+          root=pathlib.Path('site')
+          records=[]
+          def read(url):
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'MyCity-Preview/1.0'}),timeout=45) as r:
+                          data=r.read(30*1024*1024+1)
+                          if len(data)>30*1024*1024: raise ValueError('Asset exceeds web size limit')
+                          return data
+                  except Exception:
+                      if attempt==2: raise
+                      time.sleep(2)
+          def save(data,path,url,license='CC0'):
+              dest=root/path
+              dest.write_bytes(data)
+              records.append({'file':path,'source':url,'license':license,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+          for name,slug,version,lod in [('house','village-house',2,0),('cottage','red-cottage',2,0),('timber','timber-frame-house',1,0),('tree','plane-tree',1,1),('orchard','apple-tree',1,1),('car','family-sedan',1,1)]:
+              url=f'https://tevy.dev/models/{slug}/v{version}/lod{lod}.glb'
+              b=read(url)
+              if b[:4]!=b'glTF' or struct.unpack_from('<I',b,8)[0]!=len(b): raise ValueError('Invalid GLB: '+url)
+              save(b,'models/'+name+'.glb',url)
+          for name,slug in [('grass','grass_path_3'),('asphalt','asphalt_02'),('stone','patterned_paving')]:
+              url='https://api.polyhaven.com/files/'+slug
+              info=json.loads(read(url))
+              keys={k.lower():k for k in info}
+              for suffix,key in [('color','diffuse'),('normal','nor_gl')]:
+                  entry=info[keys[key]]['1k']['jpg']
+                  b=read(entry['url'])
+                  if len(b)!=entry.get('size',len(b)): raise ValueError('Size mismatch '+slug)
+                  if entry.get('md5') and hashlib.md5(b).hexdigest()!=entry['md5']: raise ValueError('Hash mismatch '+slug)
+                  if b[:2]!=b'\xff\xd8': raise ValueError('Invalid JPG')
+                  save(b,'textures/'+name+'-'+suffix+'.jpg',entry['url'])
+          (root/'sources.json').write_text(json.dumps(records,indent=2))
+          print(json.dumps(records,indent=2))
+          PY
+      - name: Bundle browser 3D engine
+        run: |
+          npm install --no-audit --no-fund --save-exact three@0.180.0 esbuild@0.25.12
+          cp node_modules/three/examples/jsm/libs/basis/basis_transcoder.js site/engine/
+          cp node_modules/three/examples/jsm/libs/basis/basis_transcoder.wasm site/engine/
+          cp node_modules/three/LICENSE site/engine/LICENSE-three.txt
+          cat > engine.mjs <<'EOF'
+          import * as THREE from 'three';
+          import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+          import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+          import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+          import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+          export { THREE, OrbitControls, GLTFLoader, KTX2Loader, MeshoptDecoder };
+          EOF
+          ./node_modules/.bin/esbuild engine.mjs --bundle --format=iife --global-name=MyCityEngine --outfile=site/engine/mycity-engine.js --minify
+          touch site/.nojekyll
+          du -sh site
+      - name: Upload web preview package
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyCity-Web-Preview
+          path: site/
+          include-hidden-files: true
+          retention-days: 7
+      - name: Publish site files to separate preview branch
+        run: |
+          git config user.name "MyCity Preview Bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p docs
+          cp -a site/. docs/
+          git add docs
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Build riverside WebGL preview assets and site"
+          git push origin HEAD:preview/cc0-art-test
