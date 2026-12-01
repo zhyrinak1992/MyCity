@@ -1,0 +1,59 @@
+name: Test rendered riverside preview
+on:
+  push:
+    branches: ['preview/cc0-art-test']
+    paths: ['.github/workflows/cc0-web-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install browser test tool
+        run: npm install --no-audit --no-fund --save-exact playwright@1.56.1
+      - name: Check WebGL scene and capture real views
+        shell: bash
+        run: |
+          mkdir -p preview-check
+          python -m http.server 8765 --bind 127.0.0.1 --directory docs >preview-check/server.log 2>&1 &
+          cat > preview-test.cjs <<'EOF'
+          const {chromium}=require('playwright');
+          const fs=require('fs');
+          (async()=>{
+            const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-angle=swiftshader','--enable-webgl']});
+            const page=await browser.newPage({viewport:{width:1360,height:820}});
+            const errors=[];
+            page.on('pageerror',e=>errors.push(String(e)));
+            page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+            await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+            await page.waitForFunction(()=>window.__MYCITY_READY__||window.__MYCITY_ERROR__,{},{timeout:90000});
+            const result=await page.evaluate(()=>({ready:!!window.__MYCITY_READY__,error:window.__MYCITY_ERROR__||null,thumbs:[...document.querySelectorAll('.card img')].map(i=>[i.naturalWidth,i.naturalHeight])}));
+            console.log(JSON.stringify(result));
+            await page.screenshot({path:'preview-check/overview.png',timeout:45000});
+            if(!result.ready)throw new Error(result.error||'Not ready');
+            await page.locator('[data-house="1"]').click();
+            await page.waitForTimeout(1700);
+            await page.screenshot({path:'preview-check/cottage.png',timeout:45000});
+            await page.locator('#river').click();
+            await page.waitForTimeout(1400);
+            await page.screenshot({path:'preview-check/river.png',timeout:45000});
+            await page.setViewportSize({width:390,height:844});
+            await page.locator('#toggle').click();
+            if(!await page.locator('#cards').isHidden())throw new Error('Catalog did not collapse');
+            await page.screenshot({path:'preview-check/mobile.png',timeout:45000});
+            fs.writeFileSync('preview-check/result.json',JSON.stringify({result,errors,catalogCollapse:true},null,2));
+            if(errors.length)console.log('Browser messages: '+JSON.stringify(errors));
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node preview-test.cjs
+      - name: Upload screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyCity-Web-Preview-Check
+          path: preview-check/
+          retention-days: 7
