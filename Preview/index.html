@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>My City — Речной квартал</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fc8e5;color:#f7fcff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #afdfff66;background:linear-gradient(155deg,#416782,#163346);border-radius:13px;box-shadow:0 3px 10px #07203544}button:hover,button:focus-visible{background:linear-gradient(155deg,#369bd0,#1d608e);outline:2px solid #a9eaff}button:disabled{opacity:.5;cursor:default}#top{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:14px;pointer-events:none}.glass{background:linear-gradient(150deg,#254a61ed,#142e42f2);border:1px solid #aedcff77;border-radius:16px;box-shadow:0 5px 24px #0e294c40}#brand{padding:10px 17px;font-size:23px;font-weight:800;letter-spacing:-.7px}#title{padding:10px 15px;font-size:13px}#badge{margin-left:auto;background:#25465de8;padding:9px 13px;border-radius:12px;font-size:12px}#tools{position:absolute;right:12px;top:88px;display:grid;gap:8px}#tools button{width:47px;height:47px;font-size:24px}#catalog{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;width:min(760px,calc(100% - 24px));padding:10px}#catalog h2{font-size:16px;display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}#catalog h2 button{height:31px;padding:0 11px}#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.card{padding:4px;background:#edf5fa;color:#173c54;overflow:hidden;text-align:left;min-width:0}.card img{display:block;width:100%;aspect-ratio:1.75;object-fit:cover;border-radius:9px}.card span{display:block;padding:7px 5px;font-weight:650;font-size:13px}.card.selected{outline:2px solid #54d4ff;background:#bfeaff}.hide{display:none!important}#status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(430px,90%);text-align:center;padding:22px;z-index:10}#status p{font-size:14px;line-height:1.5}#status a,#credits a{color:#a7e3ff}#progress{width:100%;accent-color:#5bd7ff}#credits{position:absolute;right:12px;top:90px;max-width:min(360px,calc(100% - 24px));padding:18px;z-index:9;font-size:13px;line-height:1.6}#credits button{float:right}#notice{position:absolute;bottom:15px;right:15px;max-width:230px;font-size:11px;color:#d9ebf6;background:#173248bc;border-radius:10px;padding:7px 10px;pointer-events:none}#fallback{max-width:100%;height:auto;border-radius:10px}
+@media(max-width:600px){#brand{font-size:19px;padding:9px 12px}#title{font-size:11px;padding:8px}#badge{display:none}#tools{top:68px;right:8px;gap:5px}#tools button{height:41px;width:41px;font-size:21px}#catalog{left:8px;bottom:8px;width:calc(100% - 16px);padding:7px}.card span{font-size:11px;padding:5px 2px}#catalog h2{font-size:14px}#notice{display:none}}
+</style></head><body>
+<div id="top"><div class="glass" id="brand">🏙️ My City</div><div class="glass" id="title">Речной квартал · 03</div><div id="badge">Демонстрация графики</div></div>
+<div id="tools"><button id="overview" title="Общий вид" aria-label="Общий вид">🏞️</button><button id="street" title="На уровне улицы" aria-label="На уровне улицы">👁️</button><button id="river" title="Набережная" aria-label="Набережная">🌊</button><button id="plus" aria-label="Приблизить">＋</button><button id="minus" aria-label="Отдалить">−</button><button id="info" aria-label="Информация">ⓘ</button></div>
+<div id="catalog" class="glass"><h2><span>🏡 Жилой квартал</span><button id="toggle" aria-expanded="true">Свернуть</button></h2><div id="cards"><button class="card" data-house="0"><img alt="" id="thumb0"><span>Деревянный дом</span></button><button class="card" data-house="1"><img alt="" id="thumb1"><span>Коттедж</span></button><button class="card" data-house="2"><img alt="" id="thumb2"><span>Фахверковый дом</span></button></div></div>
+<div id="notice">Перетащите для вращения · колесо или два пальца — масштаб</div>
+<div class="glass hide" id="credits"><button id="closeInfo">×</button><b>Графический эксперимент</b><p>Модели домов, деревьев и транспорта — <a href="https://tevy.dev/models" target="_blank" rel="noopener">tevy (CC0)</a>. Текстуры — <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven (CC0)</a>. Отдельная сцена, не игровая сборка. Карточки переключают камеру; экономика, строительство, жители и интерьеры пока не подключены.</p><a href="sources.json" target="_blank">Источники файлов</a></div>
+<div class="glass" id="status"><h2>My City</h2><p id="load">Подготовка 3D-сцены…</p><progress id="progress" max="100" value="0"></progress><p id="err"></p></div>
+<script src="engine/mycity-engine.js"></script>
+<script>
+(async()=>{
+'use strict';
+const status=document.getElementById('status'),load=document.getElementById('load'),progress=document.getElementById('progress');
+const {THREE:T,OrbitControls,GLTFLoader,KTX2Loader,MeshoptDecoder,RGBELoader}=MyCityEngine;
+let renderer;
+try{renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});}catch(e){throw new Error('В этом браузере недоступен WebGL 2. Откройте страницу в Safari или Chrome с аппаратным ускорением.');}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.outputColorSpace=T.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+const scene=new T.Scene();scene.background=new T.Color(0xaccfea);scene.fog=new T.FogExp2(0xb4cde1,.002);
+const cam=new T.PerspectiveCamera(42,innerWidth/innerHeight,.1,1800);
+const controls=new OrbitControls(cam,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.075;controls.minDistance=5;controls.maxDistance=230;controls.maxPolarAngle=Math.PI/2-.06;controls.target.set(0,5,0);
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+cam.position.set(65,49,82);controls.update();
+scene.add(new T.HemisphereLight(0xd6e9ff,0xa3a07e,2.1));
+const sun=new T.DirectionalLight(0xffe6c6,3.2);sun.position.set(-45,85,42);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-65,right:65,top:65,bottom:-65,near:1,far:230});sun.shadow.normalBias=.035;sun.shadow.bias=-.00015;sun.target.position.set(0,0,0);scene.add(sun,sun.target);
+const gltf=new GLTFLoader();gltf.setMeshoptDecoder(MeshoptDecoder);const ktx=new KTX2Loader().setTranscoderPath('engine/').detectSupport(renderer);gltf.setKTX2Loader(ktx);
+const texLoader=new T.TextureLoader();let loaded=0;const total=10;
+const tick=(name)=>{loaded++;progress.value=Math.min(95,loaded/total*100);load.textContent='Подготовка: '+name;};
+async function getTex(path,repeat,color){const t=await texLoader.loadAsync(path);t.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(repeat,repeat);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t;}
+async function mat(id,color,repeat,roughness=1){const [map,norm]=await Promise.all([getTex('textures/'+id+'-color.jpg',repeat,true),getTex('textures/'+id+'-normal.jpg',repeat,false)]);tick(id);return new T.MeshStandardMaterial({color,map,normalMap:norm,normalScale:new T.Vector2(.65,.65),roughness});}
+async function model(name){const result=await gltf.loadAsync('models/'+name+'.glb');tick(name);return result.scene;}
+const [house,cottage,timber,tree,orchard,car,grass,asphalt,stone]=await Promise.all([model('house'),model('cottage'),model('timber'),model('tree'),model('orchard'),model('car'),mat('grass',0xffffff,1),mat('asphalt',0xb7bdc2,1,.95),mat('stone',0xded7c7,1,.95)]);
+// Optional real HDR outdoor illumination. The direct/hemisphere lights remain usable if it fails.
+try{if(RGBELoader){const hdr=await new RGBELoader().loadAsync('sky.hdr');hdr.mapping=T.EquirectangularReflectionMapping;scene.environment=hdr;scene.environmentIntensity=.50;}}catch(e){console.warn('Optional HDR',e);}
+const plain=(c,r=1,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const sand=plain(0xb5b098),white=plain(0xece7da),rail=plain(0x303b37,.46,.55),wood=plain(0x8e5732),groundDark=plain(0x475c35),pink=plain(0xc84976),purple=plain(0x8c6ab0),flowerWhite=plain(0xffefc8);
+function mesh(geo,material,x=0,y=0,z=0,parent=scene){const m=new T.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
+function box(w,h,d,x,y,z,material,parent=scene){return mesh(new T.BoxGeometry(w,h,d),material,x,y,z,parent);}
+function ribbon(fn,a,b,offset1,offset2,y,material,tile=4,steps=220){const pos=[],uv=[],ix=[];for(let i=0;i<=steps;i++){let x=a+(b-a)*i/steps;let z=fn(x);for(const off of [offset1,offset2]){pos.push(x,y,z+off);uv.push(x/tile,(z+off)/tile);}if(i<steps){let k=i*2;ix.push(k,k+1,k+2,k+1,k+3,k+2);}}const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(ix);geo.computeVertexNormals();return mesh(geo,material);}
+const bank=x=>18+4.0*Math.sin(x*.038)+.9*Math.sin(x*.09);
+const road=x=>bank(x)-13;
+// Continuous mesh ribbons share exactly the same bank curve; no disconnected water polygons.
+ribbon(bank,-290,290,-500,0,-.055,grass,5,420);
+ribbon(bank,-290,290,61,350,-.08,grass,5,420);
+ribbon(bank,-280,280,-1.1,.55,-.03,sand,4,300);
+ribbon(road,-170,170,-4.15,4.15,.016,asphalt,5,250);
+ribbon(road,-170,170,-6.2,-4.15,.078,stone,2.6,250);
+ribbon(road,-170,170,4.15,6.35,.078,stone,2.6,250);
+ribbon(bank,-170,170,-4.1,-.8,.08,stone,2.6,250);
+ribbon(bank,-170,170,-.85,-.35,.16,sand,2,250);
+for(let x=-128;x<=128;x+=6){const z=road(x);const dash=box(2.65,.018,.12,x,.04,z,white);dash.rotation.y=-Math.atan((road(x+.1)-road(x-.1))/.2);}
+const waterGeo=new T.PlaneGeometry(1,1); // replaced with continuous river mesh below
+const waterMat=new T.ShaderMaterial({uniforms:{time:{value:0},sunDir:{value:V(-.5,.8,.42).normalize()}},vertexShader:'varying vec3 p; void main(){p=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',fragmentShader:'varying vec3 p;uniform float time;uniform vec3 sunDir;void main(){float a=sin(p.x*.62+p.z*.89+time*.72);float b=sin(p.z*2.7-p.x*.32-time*.9);float c=sin(p.x*3.1+p.z*1.6+time*.5);vec3 n=normalize(vec3(.045*a+.014*c,1.,.04*b+.02*a));vec3 v=normalize(cameraPosition-p);float fres=pow(1.-max(0.,dot(n,v)),4.);float spec=pow(max(0.,dot(reflect(-sunDir,n),v)),125.);vec3 water=mix(vec3(.035,.25,.32),vec3(.39,.66,.82),.25+fres*.75);water+=vec3(.015,.028,.03)*(a+b);water+=vec3(1.,.9,.65)*spec*.75;gl_FragColor=vec4(water,1.);}',side:T.DoubleSide});
+const river=ribbon(bank,-290,290,0,61,-.19,waterMat,5,420);river.castShadow=false;river.receiveShadow=false;
+function prepareModel(src,desiredHeight){const g=src.clone(true);g.updateMatrixWorld(true);const b=new T.Box3().setFromObject(g),s=b.getSize(V(0,0,0)),c=b.getCenter(V(0,0,0));const scale=desiredHeight/s.y;g.position.set(-c.x*scale,-b.min.y*scale,-c.z*scale);g.scale.setScalar(scale);const root=new T.Group();root.add(g);g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});return root;}
+function place(src,height,x,z,rot=0){const g=prepareModel(src,height);g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);return g;}
+const types=[house,cottage,timber];
+const lots=[[-36,0,10.6],[-15,1,7.8],[8,2,11.5],[32,0,10.8],[54,1,8.0],[-60,2,11.1]];
+const focus=[];for(let i=0;i<lots.length;i++){const [x,type,h]=lots[i],z=road(x)-17.5;const obj=place(types[type],h,x,z,0);if(!focus[type])focus[type]={x,z,h};
+ // paved path and modest garden edges; each is in front of the actual model.
+ const path=box(1.7,.075,8.3,x,.065,z+9,stone);path.receiveShadow=true;
+ for(let j=0;j<2;j++){let sx=x+(j?1:-1)*6.8;box(.38,.30,7.4,sx,.15,z+7.5,groundDark);}
+ for(let j=0;j<4;j++)flowerBed(x-5.8+j*3.4,z+6.6,1.2,.65,i+j);
+}
+function seeded(i){const v=Math.sin(i*12.9898+78.233)*43758.5453;return v-Math.floor(v);}
+function flowerBed(x,z,w,d,seed){box(w,.07,d,x,.025,z,groundDark);const g=new T.IcosahedronGeometry(.15,1);for(let i=0;i<11;i++){let px=x+(seeded(seed*70+i*2)-.5)*w,pz=z+(seeded(seed*70+i*2+1)-.5)*d;mesh(g,[pink,purple,flowerWhite][(i+seed)%3],px,.14+seeded(i+seed)*.14,pz);}}
+for(let i=0;i<14;i++){let x=-75+i*11.4,z=road(x)-27-seeded(i+88)*9;place(i%4===0?orchard:tree,6.4+seeded(i+10)*4.5,x,z,seeded(i+7)*Math.PI*2);}
+for(let i=0;i<9;i++){let x=-53+i*13.4;place(i%2?tree:orchard,4.3+seeded(i+4)*1.8,x,bank(x)-5.8,seeded(i+31)*6.28);}
+for(let i=0;i<18;i++){let x=-105+i*12;flowerBed(x,bank(x)-2.4,1.7,.8,i+90);}
+function bench(x,z){box(2,.13,.48,x,.53,z,wood);box(2,.47,.12,x,.85,z+.21,wood);for(const a of [-.77,.77])box(.13,.5,.38,x+a,.26,z,rail);}
+function lamp(x,z){mesh(new T.CylinderGeometry(.065,.1,3.1,10),rail,x,1.55,z);box(.30,.37,.30,x,3.11,z,plain(0xffdf8f,.3));mesh(new T.ConeGeometry(.29,.18,4),rail,x,3.41,z);}
+for(let i=0;i<8;i++){let x=-59+i*16.5;bench(x,bank(x)-3.0);lamp(x-2,bank(x)-1.4);}
+for(let x=-120;x<=120;x+=3.2){let z=bank(x)-.85;box(.12,.75,.12,x,.51,z,rail);let next=x+3.2,dz=bank(next)-bank(x);let r=box(Math.hypot(3.2,dz),.07,.07,x+1.6,.85,z+dz*.5,rail);r.rotation.y=-Math.atan2(dz,3.2);}
+for(let i=0;i<3;i++){let x=-31+i*30,z=road(x)-6.8;place(car,1.43,x,z,Math.PI*.5);}
+const moving=[place(car,1.43,-100,road(-100)-1.9,Math.PI/2),place(car,1.43,100,road(100)+1.9,-Math.PI/2)];
+for(let i=0;i<15;i++){let x=-170+i*24,zz=-77-seeded(i+44)*25;const hill=mesh(new T.SphereGeometry(1,36,18),grass,x,-5,zz);hill.scale.set(35+seeded(i)*20,9+seeded(i+6)*15,36);hill.castShadow=false;}
+for(let i=0;i<15;i++){let x=-140+i*19;place(tree,7+seeded(i+101)*3,x,bank(x)+70+seeded(i+41)*20,seeded(i+200)*6.28);}
+const views={overview:[V(58,48,75),V(2,3,-1)],street:[V(-15,7,road(-15)+8),V(-8,4,road(-8)-11)],river:[V(64,23,bank(64)+34),V(5,2,bank(5)-5)]};
+let desired=null;function view(pos,target){desired={pos,target};}
+function go(name){view(...views[name]);}
+function houseView(i){const f=focus[i];if(!f)return;view(V(f.x+14,f.h*.85+3,f.z+20),V(f.x,f.h*.45,f.z));document.querySelectorAll('.card').forEach((el,k)=>el.classList.toggle('selected',k===i));}
+for(const name of ['overview','street','river'])document.getElementById(name).onclick=()=>go(name);
+document.getElementById('plus').onclick=()=>view(controls.target.clone().add(cam.position.clone().sub(controls.target).multiplyScalar(.72)),controls.target.clone());
+document.getElementById('minus').onclick=()=>view(controls.target.clone().add(cam.position.clone().sub(controls.target).multiplyScalar(1.35)),controls.target.clone());
+document.getElementById('toggle').onclick=e=>{let hidden=document.getElementById('cards').classList.toggle('hide');e.currentTarget.textContent=hidden?'Развернуть':'Свернуть';e.currentTarget.setAttribute('aria-expanded',!hidden);};
+document.getElementById('info').onclick=()=>document.getElementById('credits').classList.toggle('hide');document.getElementById('closeInfo').onclick=()=>document.getElementById('credits').classList.add('hide');
+document.querySelectorAll('.card').forEach(el=>el.onclick=()=>houseView(+el.dataset.house));controls.addEventListener('start',()=>{desired=null;});
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+function thumbs(){const old=cam.position.clone(),oldTarget=controls.target.clone(),oldAspect=cam.aspect;const oldSize=renderer.getSize(new T.Vector2());renderer.setSize(420,240,false);cam.aspect=420/240;cam.updateProjectionMatrix();for(let i=0;i<3;i++){const f=focus[i];cam.position.set(f.x+13,f.h*.8+3,f.z+18);controls.target.set(f.x,f.h*.45,f.z);controls.update();renderer.render(scene,cam);document.getElementById('thumb'+i).src=renderer.domElement.toDataURL('image/jpeg',.84);}renderer.setSize(oldSize.x,oldSize.y,false);cam.aspect=oldAspect;cam.updateProjectionMatrix();cam.position.copy(old);controls.target.copy(oldTarget);controls.update();}
+cam.position.copy(views.overview[0]);controls.target.copy(views.overview[1]);controls.update();thumbs();
+progress.value=100;status.classList.add('hide');window.__MYCITY_READY__=true;
+let last=performance.now();function animate(now){const dt=Math.min(.05,(now-last)/1000);last=now;waterMat.uniforms.time.value+=dt;for(let i=0;i<moving.length;i++){const m=moving[i],sign=i===0?1:-1;m.position.x+=sign*dt*5.2;if(Math.abs(m.position.x)>145)m.position.x=-sign*145;m.position.z=road(m.position.x)+sign*-1.9;m.rotation.y=sign*Math.PI/2-Math.atan((road(m.position.x+.1)-road(m.position.x-.1))/.2);}if(desired){cam.position.lerp(desired.pos,.10);controls.target.lerp(desired.target,.10);if(cam.position.distanceTo(desired.pos)<.06)desired=null;}controls.update();renderer.render(scene,cam);requestAnimationFrame(animate);}requestAnimationFrame(animate);
+})().catch(e=>{console.error(e);document.getElementById('load').textContent='Не удалось запустить 3D';document.getElementById('err').textContent=e.message;document.getElementById('progress').classList.add('hide');window.__MYCITY_ERROR__=String(e);});
+</script></body></html>
