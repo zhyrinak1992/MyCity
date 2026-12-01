@@ -16,7 +16,7 @@ jobs:
         run: |
           python - <<'PY'
           import json, urllib.request, pathlib, hashlib, urllib.parse
-          root=pathlib.Path('CC0-Art')
+          root=pathlib.Path('CC0-Art').resolve()
           root.mkdir()
           records=[]
           failures=[]
