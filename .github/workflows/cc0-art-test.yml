@@ -49,12 +49,13 @@ jobs:
                   if uri and not uri.startswith('data:') and not (folder/urllib.parse.unquote(uri)).is_file(): raise ValueError('Missing model dependency: '+uri)
           def texture(asset):
               info=json.loads(read('https://api.polyhaven.com/files/'+asset))
-              for channel in ('diff','nor_gl','rough'):
+              print(asset, 'available channels:', ', '.join(info))
+              for channel in ('diff','diffuse','color','albedo','nor_gl','rough','roughness'):
                   if channel not in info: continue
                   formats=info[channel]['1k']
                   ext=next(k for k in ('jpg','png') if k in formats)
                   fetch(formats[ext],root/asset/(channel+'.'+ext))
-          for asset,kind in [('tree_small_02',model),('fir_tree_01',model),('brick_wall_001',texture),('clay_roof_tiles_02',texture),('grass_path_3',texture),('asphalt_02',texture)]:
+          for asset,kind in [('tree_small_02',model),('brick_wall_001',texture),('clay_roof_tiles_02',texture),('grass_path_3',texture),('asphalt_02',texture)]:
               try: kind(asset)
               except Exception as e: failures.append({'asset':asset,'error':str(e)})
           try:
@@ -69,6 +70,22 @@ jobs:
           print(json.dumps({'files':len(records),'failures':failures},indent=2))
           if not records: raise SystemExit('No assets downloaded')
           PY
+      - name: Prepare offline WebGL engine and glTF decoders
+        run: |
+          npm install --no-audit --no-fund --save-exact three@0.180.0 esbuild@0.25.12
+          mkdir -p CC0-Art/engine
+          cp node_modules/three/examples/jsm/libs/basis/basis_transcoder.js CC0-Art/engine/
+          cp node_modules/three/examples/jsm/libs/basis/basis_transcoder.wasm CC0-Art/engine/
+          cp node_modules/three/LICENSE CC0-Art/engine/LICENSE-three.txt
+          cat > engine.mjs <<'EOF'
+          import * as THREE from 'three';
+          import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+          import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+          import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+          import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+          export { THREE, OrbitControls, GLTFLoader, KTX2Loader, MeshoptDecoder };
+          EOF
+          ./node_modules/.bin/esbuild engine.mjs --bundle --format=iife --global-name=MyCityEngine --outfile=CC0-Art/engine/mycity-engine.js --minify
       - name: Upload source assets for inspection
         if: always()
         uses: actions/upload-artifact@v4
