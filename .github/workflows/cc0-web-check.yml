@@ -1,4 +1,4 @@
-name: Test rendered riverside preview
+name: Test garden quarter 05
 on:
   push:
     branches: ['preview/cc0-art-test']
@@ -35,10 +35,10 @@ jobs:
             console.log(JSON.stringify(result));
             await page.screenshot({path:'preview-check/overview.png',timeout:45000});
             if(!result.ready)throw new Error(result.error||'Not ready');
-            await page.locator('[data-house="1"]').click({timeout:90000,noWaitAfter:true});
-            if(!await page.locator('[data-house="1"]').evaluate(el=>el.classList.contains('selected')))throw new Error('House selection not applied');
+            await page.locator('[data-house="3"]').click({timeout:90000,noWaitAfter:true});
+            if(!await page.locator('[data-house="3"]').evaluate(el=>el.classList.contains('selected')))throw new Error('House selection not applied');
             await page.waitForTimeout(1700);
-            await page.screenshot({path:'preview-check/cottage.png',timeout:45000});
+            await page.screenshot({path:'preview-check/villa.png',timeout:45000});
             await page.locator('#river').click({timeout:90000,noWaitAfter:true});
             await page.waitForTimeout(1400);
             await page.screenshot({path:'preview-check/river.png',timeout:45000});
