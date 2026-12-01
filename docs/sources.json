@@ -1,0 +1,86 @@
+[
+  {
+    "file": "models/house.glb",
+    "source": "https://tevy.dev/models/village-house/v2/lod0.glb",
+    "license": "CC0",
+    "bytes": 843060,
+    "sha256": "b74fe4032fc34e8a70bccae675baad5cf67d0de10675de3930d2462651d49266"
+  },
+  {
+    "file": "models/cottage.glb",
+    "source": "https://tevy.dev/models/red-cottage/v2/lod0.glb",
+    "license": "CC0",
+    "bytes": 1099092,
+    "sha256": "d497aab37944c6aa103beade4cae9371af5c6ecf327c264c3029fc9b9fb61fc5"
+  },
+  {
+    "file": "models/timber.glb",
+    "source": "https://tevy.dev/models/timber-frame-house/v1/lod0.glb",
+    "license": "CC0",
+    "bytes": 2064400,
+    "sha256": "0e78b4bda58e2cf55c8539ba32678c03f4c8115ce40fc00073db12afed2a53c1"
+  },
+  {
+    "file": "models/tree.glb",
+    "source": "https://tevy.dev/models/plane-tree/v1/lod1.glb",
+    "license": "CC0",
+    "bytes": 1646584,
+    "sha256": "b2d491951d710e77216bb014b904eee10da1618fba65ef8efd1e5abab1bdd24a"
+  },
+  {
+    "file": "models/orchard.glb",
+    "source": "https://tevy.dev/models/apple-tree/v1/lod1.glb",
+    "license": "CC0",
+    "bytes": 1200976,
+    "sha256": "876b9f6bd373dcbf7beb0bb9ce5aa28c6763908ecd012d1e9d495828c6ec67ec"
+  },
+  {
+    "file": "models/car.glb",
+    "source": "https://tevy.dev/models/family-sedan/v1/lod1.glb",
+    "license": "CC0",
+    "bytes": 1006584,
+    "sha256": "888340c9d14c2076639f40a339c4fe10913bd6afa5897538cdb6f6d58c314681"
+  },
+  {
+    "file": "textures/grass-color.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_path_3/grass_path_3_diff_1k.jpg",
+    "license": "CC0",
+    "bytes": 646551,
+    "sha256": "71b0a514bbb65a0ec2731e82b6bad0bb3a1e089cb671cf697bfe53f75f5da943"
+  },
+  {
+    "file": "textures/grass-normal.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_path_3/grass_path_3_nor_gl_1k.jpg",
+    "license": "CC0",
+    "bytes": 829401,
+    "sha256": "473bf439c266ffe357409fb0fb4758ed6cd1d6889df588f42e174b7cb6481cc5"
+  },
+  {
+    "file": "textures/asphalt-color.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg",
+    "license": "CC0",
+    "bytes": 731707,
+    "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed"
+  },
+  {
+    "file": "textures/asphalt-normal.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+    "license": "CC0",
+    "bytes": 1240122,
+    "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3"
+  },
+  {
+    "file": "textures/stone-color.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/patterned_paving/patterned_paving_diff_1k.jpg",
+    "license": "CC0",
+    "bytes": 883570,
+    "sha256": "c0c72a8b6223356fb9988ae0dcf35caeefa618b76abc792e647a37312faa3498"
+  },
+  {
+    "file": "textures/stone-normal.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/patterned_paving/patterned_paving_nor_gl_1k.jpg",
+    "license": "CC0",
+    "bytes": 939844,
+    "sha256": "64fbfe2bad1413c1a743ffffdf337ff70ae99ae98ec48ba6d759e5fe2d6b73ad"
+  }
+]
