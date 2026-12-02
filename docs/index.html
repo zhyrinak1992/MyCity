@@ -3,12 +3,12 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fc8e5;color:#f7fcff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #afdfff66;background:linear-gradient(155deg,#416782,#163346);border-radius:13px;box-shadow:0 3px 10px #07203544}button:hover,button:focus-visible{background:linear-gradient(155deg,#369bd0,#1d608e);outline:2px solid #a9eaff}button:disabled{opacity:.5;cursor:default}#top{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:14px;pointer-events:none}.glass{background:linear-gradient(150deg,#254a61ed,#142e42f2);border:1px solid #aedcff77;border-radius:16px;box-shadow:0 5px 24px #0e294c40}#brand{padding:10px 17px;font-size:23px;font-weight:800;letter-spacing:-.7px}#title{padding:10px 15px;font-size:13px}#badge{margin-left:auto;background:#25465de8;padding:9px 13px;border-radius:12px;font-size:12px}#tools{position:absolute;right:12px;top:88px;display:grid;gap:8px}#tools button{width:47px;height:47px;font-size:24px}#catalog{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;width:min(760px,calc(100% - 24px));padding:10px}#catalog h2{font-size:16px;display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}#catalog h2 button{height:31px;padding:0 11px}#cards{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/4);overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}.card{scroll-snap-align:start;padding:4px;background:#edf5fa;color:#173c54;overflow:hidden;text-align:left;min-width:0}.card img:not([src]){display:none}.card img{display:block;width:100%;aspect-ratio:1.75;object-fit:cover;border-radius:9px}.card span{display:block;padding:7px 5px;font-weight:650;font-size:13px}.card.selected{outline:2px solid #54d4ff;background:#bfeaff}.hide{display:none!important}#status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(430px,90%);text-align:center;padding:22px;z-index:10}#status p{font-size:14px;line-height:1.5}#status a,#credits a{color:#a7e3ff}#progress{width:100%;accent-color:#5bd7ff}#credits{position:absolute;right:12px;top:90px;max-width:min(360px,calc(100% - 24px));padding:18px;z-index:9;font-size:13px;line-height:1.6}#credits button{float:right}#notice{position:absolute;bottom:15px;right:15px;max-width:230px;font-size:11px;color:#d9ebf6;background:#173248bc;border-radius:10px;padding:7px 10px;pointer-events:none}#fallback{max-width:100%;height:auto;border-radius:10px}
 @media(max-width:600px){#brand{font-size:19px;padding:9px 12px}#title{font-size:11px;padding:8px}#badge{display:none}#tools{top:68px;right:8px;gap:5px}#tools button{height:41px;width:41px;font-size:21px}#catalog{left:8px;bottom:8px;width:calc(100% - 16px);padding:7px}.card span{font-size:11px;padding:5px 2px}#cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.card{flex:0 0 42%;scroll-snap-align:start}#catalog h2{font-size:14px}#notice{display:none}}
-</style></head><body>
-<div id="top"><div class="glass" id="brand">🏙️ My City</div><div class="glass" id="title">Речной квартал · 07.2</div><div id="badge">Визуальный тест · ТЗ 2.200</div></div>
+#districts{position:absolute;top:76px;left:12px;max-width:calc(100% - 78px);display:flex;gap:6px;overflow-x:auto;padding:3px;scrollbar-width:thin}#districts button{white-space:nowrap;padding:9px 11px;font-size:12px;flex-shrink:0}@media(max-width:600px){#districts{top:65px;left:7px;max-width:calc(100% - 56px)}#districts button{padding:7px 9px;font-size:11px}} </style></head><body>
+<div id="top"><div class="glass" id="brand">🏙️ My City</div><div class="glass" id="title">Живой город · 08</div><div id="badge">Визуальный тест · ТЗ 2.201</div></div>
 <div id="tools"><button id="overview" title="Общий вид" aria-label="Общий вид">🏞️</button><button id="street" title="Приблизить к улице" aria-label="Приблизить к улице">👁️</button><button id="river" title="Набережная" aria-label="Набережная">🌊</button><button id="plus" aria-label="Приблизить">＋</button><button id="minus" aria-label="Отдалить">−</button><button id="info" aria-label="Информация">ⓘ</button></div>
-<div id="catalog" class="glass"><h2><span>🏡 Жилой квартал</span><button id="toggle" aria-expanded="true">Свернуть</button></h2><div id="cards"><button class="card" data-house="0"><img alt="" id="thumb0"><span>Дом с верандой</span></button><button class="card" data-house="1"><img alt="" id="thumb1"><span>Коттедж</span></button><button class="card" data-house="2"><img alt="" id="thumb2"><span>Городской дом</span></button><button class="card" data-house="3"><img alt="" id="thumb3"><span>Садовая вилла</span></button><button class="card" data-house="4"><img alt="" id="thumb4"><span>Дом с вальмовой крышей</span></button><button class="card" data-house="5"><img alt="" id="thumb5"><span>Угловой коттедж</span></button><button class="card" data-house="6"><img alt="" id="thumb6"><span>Городской дом с эркером</span></button><button class="card" data-house="7"><img alt="" id="thumb7"><span>Вилла с террасой</span></button></div></div>
+<div id="districts" aria-label="Районы"><button data-zone="overview">🏡 Жильё</button><button data-zone="commerce">🛍️ Торговля</button><button data-zone="industry">📦 Склады</button><button data-zone="airport">✈️ Аэропорт</button></div><div id="catalog" class="glass"><h2><span>🏡 Жилой квартал</span><button id="toggle" aria-expanded="true">Свернуть</button></h2><div id="cards"><button class="card" data-house="0"><img alt="" id="thumb0"><span>Дом с верандой</span></button><button class="card" data-house="1"><img alt="" id="thumb1"><span>Коттедж</span></button><button class="card" data-house="2"><img alt="" id="thumb2"><span>Городской дом</span></button><button class="card" data-house="3"><img alt="" id="thumb3"><span>Садовая вилла</span></button><button class="card" data-house="4"><img alt="" id="thumb4"><span>Дом с вальмовой крышей</span></button><button class="card" data-house="5"><img alt="" id="thumb5"><span>Угловой коттедж</span></button><button class="card" data-house="6"><img alt="" id="thumb6"><span>Городской дом с эркером</span></button><button class="card" data-house="7"><img alt="" id="thumb7"><span>Вилла с террасой</span></button><button class="card" data-house="8"><img alt="" id="thumb8"><span>Многоквартирный дом</span></button><button class="card" data-house="9"><img alt="" id="thumb9"><span>Таунхаусы</span></button></div></div>
 <div id="notice">1 палец — карта · 2 пальца — поворот и масштаб · мышь — прежнее управление</div>
-<div class="glass hide" id="credits"><button id="closeInfo">×</button><b>Графический эксперимент</b><p>Исходные модели деревьев и транспорта — <a href="https://tevy.dev/models" target="_blank" rel="noopener">tevy (CC0)</a>. Четыре семейства жилья, восемь архитектурных вариантов, материалы и озеленение — экспериментальная геометрия My City. Старые модели сохранены в ресурсах. Текстуры — <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven (CC0)</a>. Отдельная сцена, не игровая сборка. Карточки переключают камеру; экономика, строительство, жители и интерьеры пока не подключены.</p><a href="sources.json" target="_blank">Источники файлов</a></div>
+<div class="glass hide" id="credits"><button id="closeInfo">×</button><b>Графический эксперимент</b><p>Исходные модели деревьев и транспорта — <a href="https://tevy.dev/models" target="_blank" rel="noopener">tevy (CC0)</a>. Четыре семейства жилья, восемь архитектурных вариантов, материалы и озеленение — экспериментальная геометрия My City. Старые модели сохранены в ресурсах. Текстуры — <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven (CC0)</a>. Отдельная сцена, не игровая сборка. Карточки и кнопки районов переключают камеру. В версии 08 — визуальные прототипы торговых и производственных зданий, аэропорта, пешеходов и транспорта. Движение демонстрационное; экономика, полноценные маршруты, персональные истории и интерьеры ещё не подключены.</p><a href="sources.json" target="_blank">Источники файлов</a></div>
 <div class="glass" id="status"><h2>My City</h2><p id="load">Выбери режим просмотра квартала.</p><p><button id="lite" style="padding:12px;width:100%;margin-bottom:8px">Открыть 3D · лёгкий режим</button><button id="full" style="padding:12px;width:100%">Открыть 3D · высокое качество</button></p><p id="hint">Для iPhone рекомендуем лёгкий режим. Модели домов одинаковые.</p><progress id="progress" max="100" value="0"></progress><p id="err"></p></div>
 
 <script>
@@ -319,9 +319,32 @@ function alternateHouse(kind){
  }
  return mergeStatic(g);
 }
-const types=[...configs.map(makeHouse),...Array.from({length:4},(_,i)=>alternateHouse(i))];
+function apartmentModel(){
+ const g=new T.Group(),wall=material(stuccoMap,0xe8c5a5),trim=plain(0xf3ebd7),gl=plain(0x51849c,.33),dark=plain(0x4c575c),bal=plain(0x8c6750);
+ const B=(w,h,d,x,y,z,m)=>box(w,h,d,x,y,z,m,g);
+ B(11,.34,7.5,0,.17,0,trim);B(10.7,9.5,7.2,0,5.08,0,wall);B(11.25,.25,7.75,0,10.05,0,trim);B(11.1,.35,7.6,0,10.31,0,dark);
+ for(let f=0;f<3;f++){const y=1.95+f*3.1;B(11,.13,7.4,0,y+1.24,0,trim);
+ for(const x of [-3.65,0,3.65]){B(2.25,1.76,.12,x,y,3.64,trim);B(2.02,1.53,.1,x,y,3.72,gl);B(.10,1.52,.11,x,y,3.8,trim);if(f>0){B(2.6,.18,1.1,x,y-.88,4.14,trim);B(2.6,.11,.08,x,y-.15,4.68,bal);for(let i=0;i<6;i++)B(.055,.65,.055,x-1.15+i*.46,y-.47,4.68,dark);}}
+ for(const a of [-1,1])for(const z of [-2,1.8]){B(.13,1.6,1.6,a*5.4,y,z,trim);B(.09,1.38,1.38,a*5.49,y,z,gl);}
+ for(const x of [-3.2,0,3.2])B(1.7,1.5,.12,x,y,-3.65,gl);
+ }
+ B(1.8,2.25,.17,0,1.43,3.8,dark);B(2.9,.2,1.3,0,2.7,4.15,trim);B(2.0,.62,1.8,-2,10.8,-1.7,dark);
+ return mergeStatic(g);
+}
+function rowHomesModel(){
+ const g=new T.Group(),base=plain(0xb9aa94),trim=plain(0xffefd7),glass=plain(0x4e8096,.38),roof=material(roofMaps[0],0xffffff);
+ const B=(w,h,d,x,y,z,m)=>box(w,h,d,x,y,z,m,g);
+ for(let i=0;i<3;i++){let x=(i-1)*3.9,w=3.8,h=5.8+(i===1?.7:0),wall=material(stuccoMap,[0xc8d7ce,0xf1d1ac,0xe5b7a0][i]);
+ B(w+.1,.33,6.6,x,.17,0,base);B(w,h,6.4,x,h/2+.33,0,wall);B(w+.12,.15,6.55,x,h+.34,0,trim);
+ let rise=1.9,a=(w+.35)/2,len=Math.hypot(a,rise);for(const d of [-1,1]){const r=B(len,.22,6.9,x+d*a/2,h+.39+rise/2,0,roof);r.rotation.z=-d*Math.atan2(rise,a);}
+ const p=new T.Shape();p.moveTo(-a+.15,0);p.lineTo(0,rise-.15);p.lineTo(a-.15,0);p.closePath();mesh(new T.ExtrudeGeometry(p,{depth:6.4,bevelEnabled:false}),wall,x,h+.34,-3.2,g);
+ for(let f=0;f<2;f++){const y=1.75+f*2.9;for(const dx of [-.88,.88]){if(!f&&dx<0)continue;B(1.05,1.5,.11,x+dx,y,3.24,trim);B(.86,1.32,.09,x+dx,y,3.32,glass);B(.065,1.32,.05,x+dx,y,3.38,trim);B(1.18,.12,.27,x+dx,y-.82,3.36,trim);B(.90,1.35,.13,x+dx,y,-3.24,glass);}}
+ B(1.05,2.18,.16,x-.88,1.36,3.27,plain([0x486b62,0x596e89,0x80584e][i]));B(1.45,.17,.8,x-.88,2.65,3.54,trim);B(1.4,.15,.65,x-.88,.17,3.65,base);
+ }return mergeStatic(g);
+}
+const types=[...configs.map(makeHouse),...Array.from({length:4},(_,i)=>alternateHouse(i)),apartmentModel(),rowHomesModel()];
 // Same building families and comparable scale; varied silhouettes interleaved along the existing street.
-const lots=[[-80,4,7.8],[-59,2,9.7],[-37,0,7.8],[-17,5,9.0],[12,3,10.5],[35,6,10.3],[57,1,8.7],[80,7,10.5]];
+const lots=[[-128,8,12.0],[-104,9,10.5],[-80,4,7.8],[-59,2,9.7],[-37,0,7.8],[-17,5,9.0],[12,3,10.5],[35,6,10.3],[57,1,8.7],[80,7,10.5]];
 
 // Soft contact shading keeps objects grounded even in the lightweight renderer.
 const shadeCanvas=document.createElement('canvas');shadeCanvas.width=shadeCanvas.height=128;
@@ -382,12 +405,137 @@ for(let i=0;i<8;i++){let x=-59+i*16.5;bench(x,bank(x)-3.0);lamp(x-2,bank(x)-1.4)
 for(let x=-120;x<=120;x+=3.2){let z=bank(x)-.85;box(.12,.75,.12,x,.51,z,rail);let next=x+3.2,dz=bank(next)-bank(x);let r=box(Math.hypot(3.2,dz),.07,.07,x+1.6,.85,z+dz*.5,rail);r.rotation.y=-Math.atan2(dz,3.2);}
 for(let i=0;i<3;i++){let x=-31+i*30,z=road(x)-6.8;place(car,1.43,x,z,Math.PI*.5);}
 const moving=[place(car,1.43,-100,road(-100)-1.9,Math.PI/2),place(car,1.43,100,road(100)+1.9,-Math.PI/2)];
-for(let i=0;i<15;i++){let x=-170+i*24,zz=-77-seeded(i+44)*25;const hill=mesh(new T.SphereGeometry(1,36,18),grass,x,-5,zz);hill.scale.set(35+seeded(i)*20,9+seeded(i+6)*15,36);hill.castShadow=false;}
+for(let i=0;i<15;i++){let x=-170+i*24,zz=-245-seeded(i+44)*25;const hill=mesh(new T.SphereGeometry(1,36,18),grass,x,-5,zz);hill.scale.set(35+seeded(i)*20,9+seeded(i+6)*15,36);hill.castShadow=false;}
 for(let i=0;i<(highQuality?15:5);i++){let x=-140+i*(highQuality?19:57);place(tree,7+seeded(i+101)*3,x,bank(x)+70+seeded(i+41)*20,seeded(i+200)*6.28);}
+// Distinct urban destinations; visual-only prototypes of approved TZ building categories.
+const concrete=plain(0xb9bdbb),paved=plain(0x777e81),roofGray=plain(0x657785),signGlass=plain(0x74aabd,.3,.08),shopTrim=plain(0xf8ebd3),metal=plain(0x8c9ca2),palletMat=plain(0xbc9567),crates=plain(0xb78d52),airportWhite=plain(0xf2f1e8),airportBlue=plain(0x3e7994),marking=plain(0xf9f6e8);
+function lettering(text,bg='#37695e',fg='#ffffff'){
+ const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,512,128);ctx.font='bold 54px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=fg;ctx.fillText(text,256,64,480);
+ const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;return new T.MeshBasicMaterial({map:tex,side:T.DoubleSide});
+}
+function label3d(g,txt,w,h,x,y,z,bg){mesh(new T.PlaneGeometry(w,h),lettering(txt,bg),x,y,z,g);}
+function groundPad(x,z,w,d,mat=concrete){return box(w,.08,d,x,.015,z,mat);}
+function routeRoad(x,z,w,d){return groundPad(x,z,w,d,asphalt);}
+function districtBuilding(kind,x,z){
+ const g=new T.Group();const B=(w,h,d,x,y,z,m)=>box(w,h,d,x,y,z,m,g);
+ const side=plain(kind==='store'?0xead7b6:kind==='cafe'?0xd9bfa5:kind==='restaurant'?0xf0d4b8:kind==='cold'?0xb9d3dd:0xc9d2ce);
+ const accent=plain(kind==='store'?0x4a8361:kind==='cafe'?0xb86f46:kind==='restaurant'?0x8e4751:0x50758a);
+ const sizes={store:[20,12,5.8],cafe:[10,8,4.0],restaurant:[16,11,6.0],warehouse:[26,17,7.0],cold:[23,16,6.7],factory:[28,18,8.0]};
+ const [w,d,h]=sizes[kind],f=d/2;
+ B(w,h,d,0,h/2,0,side);B(w+.6,.30,d+.6,0,h+.1,0,roofGray);B(w+.35,.19,d+.36,0,.22,0,shopTrim);
+ if(['store','cafe','restaurant'].includes(kind)){
+  B(w+.32,.42,.18,0,h-.3,f+.05,accent);
+  B(w*.66,1.07,.15,0,h-.92,f+.12,accent);
+  label3d(g,{store:'СУПЕРМАРКЕТ',cafe:'КОФЕЙНЯ',restaurant:'РЕСТОРАН'}[kind],w*.64,1.02,0,h-.92,f+.22,kind==='store'?'#417c58':kind==='cafe'?'#a56b47':'#854551');
+  const bay=w*.15;for(const a of [-2,-1,1,2]){B(bay,2.05,.12,a*w*.185,1.77,f+.04,shopTrim);B(bay-.20,1.84,.12,a*w*.185,1.77,f+.13,signGlass);B(.085,1.84,.08,a*w*.185,1.77,f+.21,shopTrim);}
+  B(2.1,2.7,.18,0,1.42,f+.09,accent);B(1.84,2.50,.15,0,1.42,f+.20,signGlass);B(.11,2.50,.08,0,1.42,f+.29,shopTrim);
+  for(const a of [-1,1])for(let i=0;i<3;i++)B(.13,1.6,1.8,a*(w/2+.04),2.1,-d*.30+i*d*.30,signGlass);
+  if(kind==='cafe'||kind==='restaurant'){
+   for(let i=0;i<8;i++){const m=i%2?shopTrim:accent;const a=B(w*.10,.11,1.55,-w*.35+i*w*.10,h-.95,f+.72,m);a.rotation.x=.16;}
+   if(kind==='restaurant'){B(w+.7,.15,d+.7,0,3.5,0,shopTrim);for(const q of [-1,1])B(2.6,1.4,.14,q*w*.23,4.5,f+.14,signGlass);}
+   for(let i=0;i<(kind==='cafe'?3:4);i++){let px=(i-1.5)*2.8,pz=f+3.1;mesh(new T.CylinderGeometry(.70,.70,.12,16),wood,px,.85,pz,g);mesh(new T.CylinderGeometry(.07,.10,.80,8),metal,px,.42,pz,g);
+    for(const a of [-1,1]){B(.52,.11,.50,px+a*.94,.45,pz,wood);B(.10,.62,.48,px+a*1.16,.76,pz,metal);}
+    mesh(new T.CylinderGeometry(.038,.038,2.35,8),metal,px,1.22,pz,g);mesh(new T.ConeGeometry(1.12,.42,12),accent,px,2.42,pz,g);
+   }
+  }else{
+   for(let i=0;i<4;i++){B(1.2,.65,.8,-5+i*2.8,h+.55,0,metal);}
+   B(4,.3,2.2,0,3.1,f+.8,accent);B(4,.16,.3,0,3.25,f+1.8,shopTrim);
+  }
+ }else{
+  label3d(g,{warehouse:'РАСПРЕДЕЛИТЕЛЬНЫЙ СКЛАД',cold:'ХОЛОДИЛЬНЫЙ СКЛАД',factory:'ПРОИЗВОДСТВО'}[kind],w*.73,1.25,0,h-1.0,f+.14,'#496773');
+  for(let i=0;i<3;i++){const dx=(i-1)*w*.29;B(4.0,3.9,.18,dx,2.45,f+.07,roofGray);for(let j=0;j<7;j++)B(3.9,.065,.09,dx,.77+j*.52,f+.20,metal);B(4.45,.2,2.1,dx,.49,f+1.05,concrete);B(4.4,.21,1.9,dx,4.62,f+1.0,accent);}
+  for(let i=0;i<5;i++){B(1.35,1.1,.13,(i-2)*w*.17,h-2.6,-f-.07,signGlass);B(.12,1.1,1.6,w/2+.05,h-2.6,(i-2)*d*.16,signGlass);}
+  if(kind==='factory'){for(let i=0;i<4;i++){const p=B(w*.25,.20,d+.7,(i-1.5)*w*.25,h+.6,0,metal);p.rotation.z=(i%2?.18:-.18);}for(const a of [-1,1]){mesh(new T.CylinderGeometry(.65,.85,7.8,12),metal,a*8,8.0,-d*.32,g);mesh(new T.CylinderGeometry(.74,.74,.3,12),roofGray,a*8,11.9,-d*.32,g);}}
+  else if(kind==='cold'){for(let i=0;i<3;i++){B(3.3,1.1,1.9,(i-1)*5,h+.75,0,airportWhite);B(2.7,.12,1.5,(i-1)*5,h+1.35,0,roofGray);}}
+  for(let i=0;i<4;i++){B(1.3,.14,1.0,-w*.42,f*.0+.17,f+3.0+i*1.2,palletMat);B(1.15,.85,.85,-w*.42,.65,f+3.0+i*1.2,crates);}
+ }
+ const out=mergeStatic(g);out.position.set(x,.10,z);scene.add(out);contact(x,z,w*1.15,d*1.15);return out;
+}
+const shops=[{kind:'store',x:108,z:road(108)-19,w:20,d:12},{kind:'cafe',x:133,z:road(133)-17,w:10,d:8},{kind:'restaurant',x:153,z:road(153)-19,w:16,d:11}];
+for(const q of shops){groundPad(q.x,q.z+2,q.w+5,q.d+8);districtBuilding(q.kind,q.x,q.z);const end=road(q.x)-6.2;const start=q.z+q.d/2+3.8;if(end>start)groundPad(q.x,(end+start)/2,3,end-start,stone);}
+routeRoad(junctionX,-100,5.6,52);routeRoad(48,-100,108,6.2);routeRoad(-51,-99,96,6.2);groundPad(-52,-121,101,39,concrete);
+const industrial=[{kind:'factory',x:-83,z:-122},{kind:'warehouse',x:-49,z:-122},{kind:'cold',x:-17,z:-122}];
+for(const q of industrial)districtBuilding(q.kind,q.x,q.z);
+// Airport has its own correctly separated apron, runway, terminal, tower and hangar.
+const airportX=124,airportZ=-154;
+groundPad(airportX,-155,140,74,concrete);routeRoad(103,-118,6,40);
+const terminal=new T.Group();const A=(w,h,d,x,y,z,m)=>box(w,h,d,x,y,z,m,terminal);
+A(46,8.2,15,0,4.1,0,airportWhite);A(46.6,.55,16.5,0,8.45,0,roofGray);A(48,.30,4.4,0,6.7,8.7,airportBlue);
+for(let i=0;i<14;i++){let x=-20+i*3.08;A(2.82,3.9,.14,x,3.9,7.57,signGlass);A(.14,4.25,.16,x-1.48,3.9,7.69,airportWhite);A(2.82,3.4,.14,x,4.4,-7.57,signGlass);}
+label3d(terminal,'MY CITY • АЭРОПОРТ',24,1.5,0,7.4,8.1,'#426f86');A(4.6,3.25,.2,0,1.8,7.75,airportBlue);A(4.15,2.8,.15,0,1.8,7.91,signGlass);
+for(const x of [-17,17]){A(3.2,2.5,10,x,3.8,-12.1,airportWhite);A(2.85,1.7,.12,x,3.9,-17.2,signGlass);A(3.5,.25,10.3,x,5.1,-12.1,roofGray);}
+A(3.2,12,3.2,27,6,1,airportWhite);A(5.4,2.8,5.4,27,13.2,1,signGlass);A(5.7,.45,5.7,27,14.8,1,airportBlue);A(.16,2,.16,27,15.95,1,metal);
+const term=mergeStatic(terminal);term.position.set(airportX,.08,-132);scene.add(term);
+const hangar=new T.Group();box(19,7.3,15,0,3.65,0,metal,hangar);box(19.6,.25,15.7,0,7.45,0,roofGray,hangar);box(16.2,5.7,.17,0,3.05,7.59,roofGray,hangar);label3d(hangar,'АНГАР',6,1.1,0,6.52,7.7,'#527587');const hg=mergeStatic(hangar);hg.position.set(airportX+48,.08,-141);scene.add(hg);
+groundPad(airportX,-185,155,15,paved);for(let i=0;i<13;i++)box(4,.012,.22,airportX-69+i*11,.074,-185,marking);
+for(const a of [-1,1]){box(151,.012,.16,airportX,.075,-185+a*6.8,marking);for(let i=0;i<7;i++)box(4.2,.012,.65,airportX+a*69,.078,-185-4.8+i*1.6,marking);}
+groundPad(airportX,-169,126,6.3,asphalt);for(const x of [airportX-52,airportX+52])groundPad(x,-176,6.3,16,asphalt);
+for(const x of [airportX-24,airportX+24])box(.13,.012,21,x,.073,-156,plain(0xe4c64e));
+function aircraft(color){
+ const g=new T.Group(),body=airportWhite,blue=plain(color),dark=plain(0x445963),win=plain(0x537a91,.35);
+ const fus=mesh(new T.CapsuleGeometry(.95,12,6,12),body,0,1.9,0,g);fus.rotation.x=Math.PI/2;
+ function wing(points,mat,y){const sh=new T.Shape();points.forEach(([x,z],i)=>i?sh.lineTo(x,z):sh.moveTo(x,z));sh.closePath();const geo=new T.ExtrudeGeometry(sh,{depth:.20,bevelEnabled:false});geo.rotateX(-Math.PI/2);mesh(geo,mat,0,y,0,g);}
+ wing([[-.65,-2],[-7,-1],[-6,1],[-.65,3],[.65,3],[6,1],[7,-1],[.65,-2]],body,1.43);
+ wing([[-.5,5],[-3.0,5.2],[-2.8,6.7],[2.8,6.7],[3,5.2],[.5,5]],blue,2.05);
+ const fin=new T.Shape();fin.moveTo(0,0);fin.lineTo(2.8,0);fin.lineTo(2.45,2.5);fin.lineTo(1.25,2.4);fin.closePath();const fgeo=new T.ExtrudeGeometry(fin,{depth:.19,bevelEnabled:false});fgeo.rotateY(-Math.PI/2);mesh(fgeo,blue,0,2.1,3.8,g);
+ for(const a of [-1,1]){const e=mesh(new T.CylinderGeometry(.55,.55,2.0,12),body,a*3.3,1.03,-.35,g);e.rotation.x=Math.PI/2;const n=mesh(new T.CylinderGeometry(.42,.42,.1,12),dark,a*3.3,1.03,-1.39,g);n.rotation.x=Math.PI/2;for(let i=0;i<11;i++)box(.065,.25,.32,a*.93,2.18,-4.6+i*.85,win,g);}
+ box(1.15,.25,.27,0,2.25,-6.76,win,g);for(const x of [-.7,.7])mesh(new T.SphereGeometry(.23,8,6),dark,x,.25,1.3,g);mesh(new T.SphereGeometry(.20,8,6),dark,0,.22,-4.5,g);
+ return mergeStatic(g);
+}
+const planeA=aircraft(0x4788ac),planeB=aircraft(0xc77755);planeA.position.set(airportX-24,.08,-156);planeB.position.set(airportX+24,.08,-156);planeA.rotation.y=Math.PI;planeB.rotation.y=Math.PI;scene.add(planeA,planeB);
+// Vehicles: shaped body profiles, glazing, wheels, distinct cargo bodies and service markings.
+function vehicle(kind,color){
+ const g=new T.Group(),paint=plain(color,.45,.12),glass=plain(0x52798c,.25,.10),rubber=plain(0x293034),hub=plain(0xadb9bd),head=plain(0xfff0cc,.3),tail=plain(0xba3e3d),whiteBody=plain(0xecefe9);
+ const dimensions={compact:[1.65,3.55,1.42],sedan:[1.82,4.45,1.43],suv:[1.95,4.55,1.78],wagon:[1.83,4.64,1.62],pickup:[1.95,4.90,1.73],van:[1.95,5.05,2.32],truck:[2.35,7.2,3.25],tanker:[2.3,7.5,3.15],ambulance:[1.98,5.1,2.35],bus:[2.36,8.5,2.9]};
+ const [w,l,h]=dimensions[kind];const B=(a,b,c,x,y,z,m)=>box(a,b,c,x,y,z,m,g);const isTruck=['truck','tanker'].includes(kind),isTall=['van','ambulance','bus'].includes(kind);
+ B(w,.40,l,0,.65,0,paint);
+ if(isTruck){
+ B(w*.94,1.85,2.05,0,1.43,l/2-1.10,paint);B(w*.86,.74,.075,0,2.05,l/2-.055,glass);for(const a of [-1,1])B(.08,.72,1.14,a*w*.48,2.03,l/2-1.05,glass);
+ if(kind==='truck'){B(w*.99,2.40,l-2.35,0,1.89,-1.09,whiteBody);B(w, .14,l-2.35,0,3.12,-1.09,hub);for(const a of [-1,1])B(.07,.10,l-2.7,a*w*.50,1.45,-1.1,paint);}
+ else{const tank=mesh(new T.CylinderGeometry(w*.46,w*.46,l-2.55,18),hub,0,1.95,-1.10,g);tank.rotation.x=Math.PI/2;for(let i=0;i<3;i++){const band=mesh(new T.CylinderGeometry(w*.47,w*.47,.11,18),paint,0,1.95,-2.8+i*1.7,g);band.rotation.x=Math.PI/2;}}
+ }else{
+ let cap=isTall?h-.72:h-.84, cabinL=isTall?l*.86:kind==='pickup'?l*.44:kind==='wagon'||kind==='suv'?l*.66:l*.48,cz=kind==='pickup'?l*.17:-.05;
+ B(w*.91,cap,cabinL,0,.88+cap/2,cz,kind==='ambulance'?whiteBody:paint);
+ B(w*.94,.10,cabinL+.07,0,h-.07,cz,paint);
+ const winH=Math.min(.70,cap*.66);B(w*.76,winH,.065,0,h-.22-winH/2,cz+cabinL/2+.04,glass);
+ B(w*.76,winH,.065,0,h-.22-winH/2,cz-cabinL/2-.04,glass);
+ for(const a of [-1,1])for(let i=0;i<(kind==='bus'?6:2);i++){const count=kind==='bus'?6:2;B(.065,winH,cabinL*.85/count,a*w*.461,h-.22-winH/2,cz-cabinL*.42+(i+.5)*cabinL*.84/count,glass);}
+ if(kind==='pickup'){B(w*.92,.17,l*.39,0,.91,-l*.28,darkMetal());for(const a of [-1,1])B(.14,.43,l*.39,a*w*.43,1.10,-l*.28,paint);}
+ if(kind==='ambulance'){for(const a of [-1,1])B(.07,.18,l*.78,a*w*.50,1.17,0,tail);B(.84,.15,.22,0,h+.06,l*.20,plain(0x367cca));}
+ }
+ const axle=isTruck||kind==='bus'?[-l*.33,-l*.13,l*.33]:[-l*.32,l*.32],r=isTruck||kind==='bus'?.48:.35;
+ for(const z of axle)for(const a of [-1,1]){const wheel=mesh(new T.CylinderGeometry(r,r,.21,12),rubber,a*w*.48,r,z,g);wheel.rotation.z=Math.PI/2;const rim=mesh(new T.CylinderGeometry(r*.56,r*.56,.22,10),hub,a*w*.48,r,z,g);rim.rotation.z=Math.PI/2;}
+ for(const a of [-1,1]){B(.32,.19,.075,a*w*.32,.75,l/2+.035,head);B(.30,.18,.075,a*w*.32,.75,-l/2-.035,tail);}
+ return mergeStatic(g);
+}
+function darkMetal(){return plain(0x465158);}
+const vehicleSpecs=[['compact',0xdd9863],['sedan',0x2a7195],['suv',0x6a8a6c],['wagon',0xe2ddd1],['pickup',0x936f54],['van',0xf3f0e2],['truck',0x447f68],['tanker',0x8c999d],['ambulance',0xf3f3ec],['bus',0xe8bb52]];
+const extraTraffic=vehicleSpecs.map(([kind,color],i)=>{const obj=vehicle(kind,color),sign=i%2?1:-1;const x=-126+i*29;obj.position.set(x,.04,road(x)+sign*-1.9);scene.add(obj);return {obj,sign,speed:5.0,kind};});
+for(let i=0;i<3;i++){const obj=vehicle(i===1?'tanker':'truck',[0x497e83,0x75915b,0x947b62][i]);obj.position.set(-83+i*32,.06,-109);scene.add(obj);}
+for(let i=0;i<4;i++){const obj=vehicle(i===2?'van':'sedan',[0xa8b5bd,0x98675d,0xc0c9cc,0x627d8b][i]);obj.position.set(airportX-19+i*11,.06,-120);scene.add(obj);}
+// Articulated pedestrians with distinct proportions, clothing, hair and moving arms and legs.
+const people=[];
+function person(i){
+ const g=new T.Group(),skin=plain([0xe5b991,0xb87e59,0x8c563b,0xf0ceb0][i%4]),top=plain([0xa74d51,0x5b80a2,0xd7b451,0x6a9565,0x8b6da6,0xead9be][i%6]),pants=plain([0x3f5066,0x57595b,0x8d7055][i%3]),hair=plain([0x4a3328,0x92704a,0x343032,0x9c9b95][i%4]),shoes=plain(0x36393d);
+ const child=i%7===0,sc=child?.72:1+(i%3-1)*.07;g.scale.setScalar(sc);
+ mesh(new T.CapsuleGeometry(.185,.36,4,8),top,0,1.12,0,g);mesh(new T.SphereGeometry(.145,10,8),skin,0,1.61,.01,g);mesh(new T.SphereGeometry(.151,10,7,0,Math.PI*2,0,Math.PI*.57),hair,0,1.65,-.014,g);
+ const arms=[],legs=[];
+ for(const a of [-1,1]){
+  const arm=new T.Group();arm.position.set(a*.235,1.28,0);g.add(arm);mesh(new T.CapsuleGeometry(.065,.18,3,7),top,0,-.12,0,arm);mesh(new T.CapsuleGeometry(.053,.15,3,7),skin,0,-.34,0,arm);arms.push(arm);
+  const leg=new T.Group();leg.position.set(a*.095,.79,0);g.add(leg);mesh(new T.CapsuleGeometry(.083,.43,3,7),pants,0,-.28,0,leg);box(.16,.15,.27,0,-.72,.055,shoes,leg);legs.push(leg);
+ }
+ scene.add(g);return {g,arms,legs,phase:i*1.7,speed:.95+(i%4)*.11,direction:i%2?1:-1};
+}
+for(let i=0;i<14;i++){const p=person(i);p.x=-100+i*18;p.side=i%3===0?5.3:-5.2;p.g.position.set(p.x,.07,road(p.x)+p.side);people.push(p);}
+function advanceLife(dt){
+ for(const p of extraTraffic){const o=p.obj;o.position.x+=p.sign*dt*p.speed;if(Math.abs(o.position.x)>164)o.position.x=-p.sign*164;o.position.z=road(o.position.x)+p.sign*-1.9;o.rotation.y=p.sign*Math.PI/2-Math.atan((road(o.position.x+.1)-road(o.position.x-.1))/.2);}
+ for(const p of people){p.x+=p.direction*p.speed*dt;if(p.x>156||p.x<-145){p.direction*=-1;p.x=T.MathUtils.clamp(p.x,-145,156);}if(p.side<0&&Math.abs(p.x-junctionX)<5.4){p.side=5.3;}p.phase+=dt*6.8;p.g.position.set(p.x,.08+Math.abs(Math.sin(p.phase))*.025,road(p.x)+p.side);p.g.rotation.y=p.direction*Math.PI/2-Math.atan((road(p.x+.1)-road(p.x-.1))/.2);const swing=Math.sin(p.phase)*.46;for(let i=0;i<2;i++){const sign=i?1:-1;p.legs[i].rotation.x=sign*swing;p.arms[i].rotation.x=-sign*swing*.72;}}
+}
+window.__MYCITY_LIFE_STATE__=()=>({houses:types.length,pedestrians:people.length,vehicles:extraTraffic.map(p=>p.kind),personX:people[0].x,vehicleX:extraTraffic[0].obj.position.x,districts:['commerce','industry','airport']});
 // Real grass blade silhouettes are instanced, concentrated in unpaved verges.
 for(let i=0;i<(highQuality?6500:2400);i++){const x=-105+seeded(i*5+500)*210;const lane=seeded(i*5+501);const z=lane<.45?road(x)-7-seeded(i*5+502)*2.1:bank(x)-4.5-seeded(i*5+502)*1.65;if(lane<.45&&Math.abs(x-junctionX)<5)continue;const sc=.35+seeded(i*5+503)*.4;addPlant('blade',V(x,.005,z),V(sc,sc,sc),seeded(i*5+504)*6.28,[0x629943,0x77ae4d,0x94bb60][i%3]);}
 flushPlants();
-const views={overview:[V(65,105,110),V(0,2,-4),.90,false],street:[V(-15,8,road(-15)+8),V(-8,4,road(-8)-11),1,true],river:[V(65,75,bank(65)+71),V(5,2,bank(5)-5),1.45,false]};
+const views={overview:[V(65,105,110),V(0,2,-4),.90,false],street:[V(-15,8,road(-15)+8),V(-8,4,road(-8)-11),1,true],river:[V(65,75,bank(65)+71),V(5,2,bank(5)-5),1.45,false],commerce:[V(187,79,73),V(130,3,-8),1.45,false],industry:[V(10,95,-30),V(-51,3,-116),1.15,false],airport:[V(193,124,-44),V(124,3,-157),.83,false]};
 let desired=null;
 function view(pos,target,zoom=cam.zoom,streetMode=cam.isPerspectiveCamera){
  const next=streetMode?perspective:ortho;
@@ -406,7 +554,7 @@ function view(pos,target,zoom=cam.zoom,streetMode=cam.isPerspectiveCamera){
 }
 function go(name){view(...views[name]);}
 function houseView(i){const f=focus[i];if(!f)return;view(V(f.x+44,f.h+65,f.z+54),V(f.x,f.h*.45,f.z),3.35,false);document.querySelectorAll('.card').forEach((el,k)=>el.classList.toggle('selected',k===i));}
-for(const name of ['overview','street','river'])document.getElementById(name).onclick=()=>go(name);
+for(const name of ['overview','street','river'])document.getElementById(name).onclick=()=>go(name);document.querySelectorAll('[data-zone]').forEach(el=>el.onclick=()=>go(el.dataset.zone));
 document.getElementById('plus').onclick=()=>cam.isOrthographicCamera?view(cam.position.clone(),controls.target.clone(),cam.zoom*1.35):view(controls.target.clone().add(cam.position.clone().sub(controls.target).multiplyScalar(.72)),controls.target.clone());
 document.getElementById('minus').onclick=()=>cam.isOrthographicCamera?view(cam.position.clone(),controls.target.clone(),cam.zoom/1.35):view(controls.target.clone().add(cam.position.clone().sub(controls.target).multiplyScalar(1.35)),controls.target.clone());
 document.getElementById('toggle').onclick=e=>{let hidden=document.getElementById('cards').classList.toggle('hide');e.currentTarget.textContent=hidden?'Развернуть':'Свернуть';e.currentTarget.setAttribute('aria-expanded',!hidden);};
@@ -491,7 +639,7 @@ function thumbs(){
 
 cam.position.copy(views.overview[0]);controls.target.copy(views.overview[1]);controls.update();renderReflection(performance.now(),true);renderer.render(scene,cam);
 progress.value=100;status.classList.add('hide');window.__MYCITY_READY__=true;finished=true; setTimeout(()=>{try{thumbs();}catch(e){console.warn('Catalog thumbnails:',e);}},1200);
-let last=performance.now();function animate(now){if(document.hidden || now-last<(highQuality?22:33)){requestAnimationFrame(animate);return;}const dt=Math.min(.065,(now-last)/1000);last=now;waterMat.uniforms.time.value+=dt;cam.getWorldDirection(waterMat.uniforms.eyeDir.value).negate();for(let i=0;i<moving.length;i++){const m=moving[i],sign=i===0?1:-1;m.position.x+=sign*dt*5.2;if(Math.abs(m.position.x)>145)m.position.x=-sign*145;m.position.z=road(m.position.x)+sign*-1.9;m.rotation.y=sign*Math.PI/2-Math.atan((road(m.position.x+.1)-road(m.position.x-.1))/.2);}if(desired){const raw=Math.min(1,(now-desired.start)/desired.duration),t=raw*raw*(3-2*raw);
+let last=performance.now();function animate(now){if(document.hidden || now-last<(highQuality?22:33)){requestAnimationFrame(animate);return;}const dt=Math.min(.065,(now-last)/1000);last=now;advanceLife(dt);waterMat.uniforms.time.value+=dt;cam.getWorldDirection(waterMat.uniforms.eyeDir.value).negate();for(let i=0;i<moving.length;i++){const m=moving[i],sign=i===0?1:-1;m.position.x+=sign*dt*5.2;if(Math.abs(m.position.x)>145)m.position.x=-sign*145;m.position.z=road(m.position.x)+sign*-1.9;m.rotation.y=sign*Math.PI/2-Math.atan((road(m.position.x+.1)-road(m.position.x-.1))/.2);}if(desired){const raw=Math.min(1,(now-desired.start)/desired.duration),t=raw*raw*(3-2*raw);
  controls.target.lerpVectors(desired.fromTarget,desired.target,t);const sp=new T.Spherical(T.MathUtils.lerp(desired.from.radius,desired.to.radius,t),T.MathUtils.lerp(desired.from.phi,desired.to.phi,t),T.MathUtils.lerp(desired.from.theta,desired.to.theta,t));cam.position.copy(controls.target).add(V(0,0,0).setFromSpherical(sp));cam.zoom=T.MathUtils.lerp(desired.fromZoom,desired.zoom,t);cam.updateProjectionMatrix();if(raw>=1)desired=null;
  }controls.update();renderReflection(now);renderer.render(scene,cam);requestAnimationFrame(animate);}requestAnimationFrame(animate);
 }

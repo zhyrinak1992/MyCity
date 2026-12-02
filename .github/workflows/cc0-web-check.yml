@@ -1,4 +1,4 @@
-name: Test quarter 07.2 rotation direction
+name: Test city 08 districts and motion
 on:
   push:
     branches: ['preview/cc0-art-test']
@@ -31,18 +31,29 @@ jobs:
             await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
             await page.locator('#lite').click({timeout:15000,noWaitAfter:true});
             await page.waitForFunction(()=>window.__MYCITY_READY__||window.__MYCITY_ERROR__,{},{timeout:90000});
-            await page.waitForFunction(()=>document.querySelectorAll('.card img').length===8&&[...document.querySelectorAll('.card img')].every(i=>i.naturalWidth>0),{},{timeout:180000});
+            await page.waitForFunction(()=>document.querySelectorAll('.card img').length===10&&[...document.querySelectorAll('.card img')].every(i=>i.naturalWidth>0),{},{timeout:180000});
             const result=await page.evaluate(()=>({ready:!!window.__MYCITY_READY__,error:window.__MYCITY_ERROR__||null,thumbs:[...document.querySelectorAll('.card img')].map(i=>[i.naturalWidth,i.naturalHeight])}));
             console.log(JSON.stringify(result));
             await page.screenshot({path:'preview-check/overview.png',timeout:45000});
             if(!result.ready)throw new Error(result.error||'Not ready');
             await page.locator('[data-house="7"]').click({timeout:90000,noWaitAfter:true});
             if(!await page.locator('[data-house="7"]').evaluate(el=>el.classList.contains('selected')))throw new Error('House selection not applied');
-            await page.waitForTimeout(1700);
+            await page.waitForTimeout(2000);
             await page.screenshot({path:'preview-check/villa.png',timeout:45000});
             await page.locator('#river').click({timeout:90000,noWaitAfter:true});
             await page.waitForTimeout(1900);
             await page.screenshot({path:'preview-check/river.png',timeout:45000});
+            const life=await page.evaluate(()=>window.__MYCITY_LIFE_STATE__());
+            if(life.houses!==10||life.pedestrians<10||life.vehicles.length!==10)throw new Error('Missing living city models '+JSON.stringify(life));
+            await page.waitForTimeout(1800);
+            const lifeAfter=await page.evaluate(()=>window.__MYCITY_LIFE_STATE__());
+            if(lifeAfter.personX===life.personX||lifeAfter.vehicleX===life.vehicleX)throw new Error('Agents did not move');
+            for(const zone of ['commerce','industry','airport']){
+              await page.locator('[data-zone="'+zone+'"]').click({timeout:90000,noWaitAfter:true});
+              await page.waitForTimeout(2300);
+              await page.screenshot({path:'preview-check/'+zone+'.png',timeout:45000});
+            }
+            console.log('City models and motion: '+JSON.stringify(lifeAfter));
             await page.setViewportSize({width:390,height:844});
             await page.locator('#toggle').click({timeout:90000,noWaitAfter:true});
             if(!await page.locator('#cards').isHidden())throw new Error('Catalog did not collapse');
