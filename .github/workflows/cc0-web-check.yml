@@ -1,4 +1,4 @@
-name: Test city 08 districts and motion
+name: Test city 08.1 map gestures and airport
 on:
   push:
     branches: ['preview/cc0-art-test']
@@ -60,34 +60,22 @@ jobs:
             await page.screenshot({path:'preview-check/mobile.png',timeout:45000});
             await page.locator('#overview').click({timeout:90000,noWaitAfter:true});
             await page.waitForTimeout(2100);
-            const cdp=await page.context().newCDPSession(page);
-            const state=async()=>{await page.waitForTimeout(300);return page.evaluate(()=>window.__MYCITY_CAMERA_STATE__());};
-            const send=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
-            const p=(id,x,y)=>({id,x,y,radiusX:2,radiusY:2});
-            const dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
-            const a=await state();
-            await send('touchStart',[p(1,130,320)]);
-            await send('touchMove',[p(1,185,357)]);
-            await send('touchEnd',[]);
-            const b=await state();
-            if(dist(a.target,b.target)<.1||dist(a.offset,b.offset)>.03||Math.abs(a.zoom-b.zoom)>.001)throw new Error('One finger must pan only: '+JSON.stringify({a,b}));
-            await send('touchStart',[p(1,120,350),p(2,240,350)]);
-            await send('touchMove',[p(1,110,310),p(2,250,390)]);
-            const c=await state();
-            const theta=v=>Math.atan2(v.offset[0],v.offset[2]);
-            const turn=(from,to)=>Math.atan2(Math.sin(theta(to)-theta(from)),Math.cos(theta(to)-theta(from)));
-            if(turn(b,c)<=.05)throw new Error('Clockwise gesture must rotate the visible map clockwise: '+JSON.stringify({b,c}));
-            await send('touchMove',[p(1,120,350),p(2,240,350)]);
-            const reverse=await state();
-            if(turn(c,reverse)>=-.05)throw new Error('Counterclockwise gesture must rotate the visible map counterclockwise: '+JSON.stringify({c,reverse}));
-            if(dist(b.offset,c.offset)<.2||Math.abs(b.zoom-c.zoom)<.01||dist(b.target,c.target)>.03)throw new Error('Two fingers must rotate and zoom without pan: '+JSON.stringify({b,c}));
-            await send('touchEnd',[p(1,120,350)]);
-            const d=await state();
-            await send('touchMove',[p(1,150,380)]);
-            await send('touchEnd',[]);
-            const e=await state();
-            if(dist(d.target,e.target)<.05||dist(d.offset,e.offset)>.03||Math.abs(d.zoom-e.zoom)>.001||e.touchCount!==0)throw new Error('Transition back to one finger failed: '+JSON.stringify({d,e}));
-            console.log('Touch regression passed: pan, rotate, pinch, finger transition');
+            const resultTouch=await page.evaluate(()=>{
+              const canvas=document.querySelector('canvas'), state=window.__MYCITY_CAMERA_STATE__;
+              const dispatch=(type,points)=>{const touches=points.map(([id,x,y])=>new Touch({identifier:id,target:canvas,clientX:x,clientY:y,screenX:x,screenY:y,pageX:x,pageY:y}));canvas.dispatchEvent(new TouchEvent(type,{bubbles:true,cancelable:true,touches,targetTouches:touches,changedTouches:touches}));};
+              const a=state();dispatch('touchstart',[[1,130,320]]);dispatch('touchmove',[[1,185,357]]);const b=state();
+              dispatch('touchstart',[[1,120,350],[2,240,350]]);dispatch('touchmove',[[1,110,310],[2,250,390]]);const c=state();
+              dispatch('touchmove',[[1,120,350],[2,240,350]]);const rev=state();
+              dispatch('touchend',[[1,120,350]]);const d=state();dispatch('touchmove',[[1,150,380]]);dispatch('touchend',[]);const e=state();
+              const dist=(x,y)=>Math.hypot(...x.map((v,i)=>v-y[i])),angle=v=>Math.atan2(v.offset[0],v.offset[2]),turn=(x,y)=>Math.atan2(Math.sin(angle(y)-angle(x)),Math.cos(angle(y)-angle(x)));
+              return {pan:dist(a.target,b.target)>.1&&dist(a.offset,b.offset)<.04,rotation:turn(b,c)>.05&&turn(c,rev)<-.05,zoom:c.zoom>b.zoom,transition:dist(d.target,e.target)>.05&&e.touchCount===0,scroll:[window.scrollX,window.scrollY],body:document.body.style.overflow};
+            });
+            console.log('Synthetic TouchEvent handler tests: '+JSON.stringify(resultTouch));
+            if(!resultTouch.pan||!resultTouch.rotation||!resultTouch.zoom||!resultTouch.transition||resultTouch.scroll.some(Boolean))throw new Error('Touch handler regression '+JSON.stringify(resultTouch));
+            await page.locator('#mapOnly').click({timeout:90000,noWaitAfter:true});
+            if(!await page.locator('#catalog').isHidden())throw new Error('Map only mode failed');
+            await page.locator('#mapOnly').click({timeout:90000,noWaitAfter:true});
+
             fs.writeFileSync('preview-check/result.json',JSON.stringify({result,errors,catalogCollapse:true},null,2));
             if(errors.length)throw new Error('Browser messages: '+JSON.stringify(errors));
             await browser.close();

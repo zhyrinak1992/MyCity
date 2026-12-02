@@ -3,10 +3,10 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fc8e5;color:#f7fcff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #afdfff66;background:linear-gradient(155deg,#416782,#163346);border-radius:13px;box-shadow:0 3px 10px #07203544}button:hover,button:focus-visible{background:linear-gradient(155deg,#369bd0,#1d608e);outline:2px solid #a9eaff}button:disabled{opacity:.5;cursor:default}#top{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:14px;pointer-events:none}.glass{background:linear-gradient(150deg,#254a61ed,#142e42f2);border:1px solid #aedcff77;border-radius:16px;box-shadow:0 5px 24px #0e294c40}#brand{padding:10px 17px;font-size:23px;font-weight:800;letter-spacing:-.7px}#title{padding:10px 15px;font-size:13px}#badge{margin-left:auto;background:#25465de8;padding:9px 13px;border-radius:12px;font-size:12px}#tools{position:absolute;right:12px;top:88px;display:grid;gap:8px}#tools button{width:47px;height:47px;font-size:24px}#catalog{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;width:min(760px,calc(100% - 24px));padding:10px}#catalog h2{font-size:16px;display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}#catalog h2 button{height:31px;padding:0 11px}#cards{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/4);overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}.card{scroll-snap-align:start;padding:4px;background:#edf5fa;color:#173c54;overflow:hidden;text-align:left;min-width:0}.card img:not([src]){display:none}.card img{display:block;width:100%;aspect-ratio:1.75;object-fit:cover;border-radius:9px}.card span{display:block;padding:7px 5px;font-weight:650;font-size:13px}.card.selected{outline:2px solid #54d4ff;background:#bfeaff}.hide{display:none!important}#status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(430px,90%);text-align:center;padding:22px;z-index:10}#status p{font-size:14px;line-height:1.5}#status a,#credits a{color:#a7e3ff}#progress{width:100%;accent-color:#5bd7ff}#credits{position:absolute;right:12px;top:90px;max-width:min(360px,calc(100% - 24px));padding:18px;z-index:9;font-size:13px;line-height:1.6}#credits button{float:right}#notice{position:absolute;bottom:15px;right:15px;max-width:230px;font-size:11px;color:#d9ebf6;background:#173248bc;border-radius:10px;padding:7px 10px;pointer-events:none}#fallback{max-width:100%;height:auto;border-radius:10px}
 @media(max-width:600px){#brand{font-size:19px;padding:9px 12px}#title{font-size:11px;padding:8px}#badge{display:none}#tools{top:68px;right:8px;gap:5px}#tools button{height:41px;width:41px;font-size:21px}#catalog{left:8px;bottom:8px;width:calc(100% - 16px);padding:7px}.card span{font-size:11px;padding:5px 2px}#cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.card{flex:0 0 42%;scroll-snap-align:start}#catalog h2{font-size:14px}#notice{display:none}}
-#districts{position:absolute;top:76px;left:12px;max-width:calc(100% - 78px);display:flex;gap:6px;overflow-x:auto;padding:3px;scrollbar-width:thin}#districts button{white-space:nowrap;padding:9px 11px;font-size:12px;flex-shrink:0}@media(max-width:600px){#districts{top:65px;left:7px;max-width:calc(100% - 56px)}#districts button{padding:7px 9px;font-size:11px}} </style></head><body>
-<div id="top"><div class="glass" id="brand">🏙️ My City</div><div class="glass" id="title">Живой город · 08</div><div id="badge">Визуальный тест · ТЗ 2.201</div></div>
-<div id="tools"><button id="overview" title="Общий вид" aria-label="Общий вид">🏞️</button><button id="street" title="Приблизить к улице" aria-label="Приблизить к улице">👁️</button><button id="river" title="Набережная" aria-label="Набережная">🌊</button><button id="plus" aria-label="Приблизить">＋</button><button id="minus" aria-label="Отдалить">−</button><button id="info" aria-label="Информация">ⓘ</button></div>
-<div id="districts" aria-label="Районы"><button data-zone="overview">🏡 Жильё</button><button data-zone="commerce">🛍️ Торговля</button><button data-zone="industry">📦 Склады</button><button data-zone="airport">✈️ Аэропорт</button></div><div id="catalog" class="glass"><h2><span>🏡 Жилой квартал</span><button id="toggle" aria-expanded="true">Свернуть</button></h2><div id="cards"><button class="card" data-house="0"><img alt="" id="thumb0"><span>Дом с верандой</span></button><button class="card" data-house="1"><img alt="" id="thumb1"><span>Коттедж</span></button><button class="card" data-house="2"><img alt="" id="thumb2"><span>Городской дом</span></button><button class="card" data-house="3"><img alt="" id="thumb3"><span>Садовая вилла</span></button><button class="card" data-house="4"><img alt="" id="thumb4"><span>Дом с вальмовой крышей</span></button><button class="card" data-house="5"><img alt="" id="thumb5"><span>Угловой коттедж</span></button><button class="card" data-house="6"><img alt="" id="thumb6"><span>Городской дом с эркером</span></button><button class="card" data-house="7"><img alt="" id="thumb7"><span>Вилла с террасой</span></button><button class="card" data-house="8"><img alt="" id="thumb8"><span>Многоквартирный дом</span></button><button class="card" data-house="9"><img alt="" id="thumb9"><span>Таунхаусы</span></button></div></div>
+#districts{position:absolute;top:76px;left:12px;max-width:calc(100% - 78px);display:flex;gap:6px;overflow-x:auto;padding:3px;scrollbar-width:thin}#districts button{white-space:nowrap;padding:9px 11px;font-size:12px;flex-shrink:0}@media(max-width:600px){#districts{top:65px;left:7px;max-width:calc(100% - 56px)}#districts button{padding:7px 9px;font-size:11px}} html,body{position:fixed;inset:0;overscroll-behavior:none;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}body{height:100dvh;width:100vw}canvas{position:absolute;inset:0;touch-action:none;overscroll-behavior:none}#cards,#districts{touch-action:pan-x;overscroll-behavior-x:contain}button{touch-action:manipulation}#tools,#catalog,#districts,#top,#notice,#credits,#status{z-index:2}#status{z-index:10}body.map-only #districts,body.map-only #catalog,body.map-only #top,body.map-only #notice,body.map-only #tools button:not(#mapOnly){display:none!important}body.map-only #tools{top:max(12px,env(safe-area-inset-top))} </style></head><body>
+<div id="top"><div class="glass" id="brand">🏙️ My City</div><div class="glass" id="title">Живой город · 08.1</div><div id="badge">Визуальный тест · ТЗ 2.201 · исправление</div></div>
+<div id="tools"><button id="mapOnly" title="Скрыть или вернуть интерфейс" aria-label="На всю карту">⛶</button><button id="overview" title="Общий вид" aria-label="Общий вид">🏞️</button><button id="street" title="Приблизить к улице" aria-label="Приблизить к улице">👁️</button><button id="river" title="Набережная" aria-label="Набережная">🌊</button><button id="plus" aria-label="Приблизить">＋</button><button id="minus" aria-label="Отдалить">−</button><button id="info" aria-label="Информация">ⓘ</button></div>
+<div id="districts" aria-label="Районы"><button data-zone="overview">🏡 Жильё</button><button data-zone="commerce">🛍️ Торговля</button><button data-zone="industry">📦 Склады</button><button data-zone="airport">✈️ Аэропорт</button><button data-zone="runway">🛫 Вся полоса</button></div><div id="catalog" class="glass"><h2><span>🏡 Жилой квартал</span><button id="toggle" aria-expanded="true">Свернуть</button></h2><div id="cards"><button class="card" data-house="0"><img alt="" id="thumb0"><span>Дом с верандой</span></button><button class="card" data-house="1"><img alt="" id="thumb1"><span>Коттедж</span></button><button class="card" data-house="2"><img alt="" id="thumb2"><span>Городской дом</span></button><button class="card" data-house="3"><img alt="" id="thumb3"><span>Садовая вилла</span></button><button class="card" data-house="4"><img alt="" id="thumb4"><span>Дом с вальмовой крышей</span></button><button class="card" data-house="5"><img alt="" id="thumb5"><span>Угловой коттедж</span></button><button class="card" data-house="6"><img alt="" id="thumb6"><span>Городской дом с эркером</span></button><button class="card" data-house="7"><img alt="" id="thumb7"><span>Вилла с террасой</span></button><button class="card" data-house="8"><img alt="" id="thumb8"><span>Многоквартирный дом</span></button><button class="card" data-house="9"><img alt="" id="thumb9"><span>Таунхаусы</span></button></div></div>
 <div id="notice">1 палец — карта · 2 пальца — поворот и масштаб · мышь — прежнее управление</div>
 <div class="glass hide" id="credits"><button id="closeInfo">×</button><b>Графический эксперимент</b><p>Исходные модели деревьев и транспорта — <a href="https://tevy.dev/models" target="_blank" rel="noopener">tevy (CC0)</a>. Четыре семейства жилья, восемь архитектурных вариантов, материалы и озеленение — экспериментальная геометрия My City. Старые модели сохранены в ресурсах. Текстуры — <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven (CC0)</a>. Отдельная сцена, не игровая сборка. Карточки и кнопки районов переключают камеру. В версии 08 — визуальные прототипы торговых и производственных зданий, аэропорта, пешеходов и транспорта. Движение демонстрационное; экономика, полноценные маршруты, персональные истории и интерьеры ещё не подключены.</p><a href="sources.json" target="_blank">Источники файлов</a></div>
 <div class="glass" id="status"><h2>My City</h2><p id="load">Выбери режим просмотра квартала.</p><p><button id="lite" style="padding:12px;width:100%;margin-bottom:8px">Открыть 3D · лёгкий режим</button><button id="full" style="padding:12px;width:100%">Открыть 3D · высокое качество</button></p><p id="hint">Для iPhone рекомендуем лёгкий режим. Модели домов одинаковые.</p><progress id="progress" max="100" value="0"></progress><p id="err"></p></div>
@@ -41,7 +41,7 @@ const perspective=new T.PerspectiveCamera(46,innerWidth/innerHeight,.1,1800);
 let cam=ortho;
 function fitCamera(camera,w,h){const aspect=w/Math.max(1,h);if(camera.isOrthographicCamera){const span=Math.max(76,112/aspect);camera.left=-span*aspect/2;camera.right=span*aspect/2;camera.top=span/2;camera.bottom=-span/2;}else camera.aspect=aspect;camera.updateProjectionMatrix();}
 fitCamera(cam,innerWidth,innerHeight);
-const controls=new OrbitControls(cam,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.045;controls.rotateSpeed=.32;controls.zoomSpeed=.58;controls.panSpeed=.65;controls.minDistance=5;controls.maxDistance=230;controls.maxPolarAngle=Math.PI/2-.36;controls.minZoom=.42;controls.maxZoom=6;controls.target.set(0,5,0);
+const controls=new OrbitControls(cam,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.045;controls.rotateSpeed=.32;controls.zoomSpeed=.58;controls.panSpeed=.65;controls.minDistance=5;controls.maxDistance=1500;controls.maxPolarAngle=Math.PI/2-.36;controls.minZoom=.075;controls.maxZoom=6;controls.target.set(0,5,0);
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 cam.position.set(75,109,91);controls.update();
 scene.add(new T.HemisphereLight(0xe1f2ff,0xc9bb8d,1.9));
@@ -458,6 +458,7 @@ const industrial=[{kind:'factory',x:-83,z:-122},{kind:'warehouse',x:-49,z:-122},
 for(const q of industrial)districtBuilding(q.kind,q.x,q.z);
 // Airport has its own correctly separated apron, runway, terminal, tower and hangar.
 const airportX=124,airportZ=-154;
+const airportFirst=new Set(scene.children);
 groundPad(airportX,-155,140,74,concrete);routeRoad(103,-118,6,40);
 const terminal=new T.Group();const A=(w,h,d,x,y,z,m)=>box(w,h,d,x,y,z,m,terminal);
 A(46,8.2,15,0,4.1,0,airportWhite);A(46.6,.55,16.5,0,8.45,0,roofGray);A(48,.30,4.4,0,6.7,8.7,airportBlue);
@@ -483,6 +484,30 @@ function aircraft(color){
  return mergeStatic(g);
 }
 const planeA=aircraft(0x4788ac),planeB=aircraft(0xc77755);planeA.position.set(airportX-24,.08,-156);planeB.position.set(airportX+24,.08,-156);planeA.rotation.y=Math.PI;planeB.rotation.y=Math.PI;scene.add(planeA,planeB);
+// Re-site the original terminal complex at a larger, separate airport site.
+const airportOldParts=scene.children.filter(o=>!airportFirst.has(o));
+const airportAssembly=new T.Group();scene.add(airportAssembly);
+for(const o of airportOldParts){scene.remove(o);airportAssembly.add(o);o.position.x-=airportX;o.position.z-=airportZ;}
+airportAssembly.scale.set(2.15,1.45,2.1);airportAssembly.position.set(124,.04,-280);
+const runwayX=124,runwayZ=-405;
+// A regional-airport visual layout; not an operational aerodrome specification.
+groundPad(runwayX,runwayZ,1240,34,paved);
+for(const a of [-1,1]){
+ box(1220,.018,.22,runwayX,.08,runwayZ+a*15.3,marking);
+ for(let i=0;i<8;i++)box(23,.018,1.0,runwayX+a*590,.08,runwayZ-10.5+i*3,marking);
+}
+for(let i=0;i<33;i++)box(17,.018,.25,runwayX-560+i*35,.08,runwayZ,marking);
+groundPad(runwayX,-366,1170,11,asphalt);
+for(let i=0;i<30;i++)box(13,.018,.14,runwayX-545+i*37,.08,-366,plain(0xe4c64e));
+for(const x of [-420,124,670]){groundPad(x,-385,11,39,asphalt);box(.15,.018,34,x,.08,-385,plain(0xe4c64e));}
+groundPad(124,-324,305,77,concrete);groundPad(124,-347,280,12,asphalt);
+for(const x of [30,100,170,240]){box(.17,.018,38,x,.08,-330,plain(0xe4c64e));box(6,.018,.17,x,.08,-313,marking);}
+routeRoad(103,-184,7,101);groundPad(124,-216,133,19,concrete);
+for(let i=0;i<19;i++){const x=65+i*6.4;box(.10,.018,4.9,x,.08,-215,marking);}
+const longPlane=aircraft(0x3f7798);longPlane.scale.set(2.20,2.15,2.25);longPlane.position.set(170,.08,-328);scene.add(longPlane);
+const regionalPlane=aircraft(0xc77755);regionalPlane.scale.set(1.75,1.72,1.8);regionalPlane.position.set(30,.08,-328);scene.add(regionalPlane);
+// Extend land under the airport without replacing the existing river or city terrain.
+const airportGround=box(1450,.24,270,124,-.16,-381,grass);airportGround.castShadow=false;
 // Vehicles: shaped body profiles, glazing, wheels, distinct cargo bodies and service markings.
 function vehicle(kind,color){
  const g=new T.Group(),paint=plain(color,.45,.12),glass=plain(0x52798c,.25,.10),rubber=plain(0x293034),hub=plain(0xadb9bd),head=plain(0xfff0cc,.3),tail=plain(0xba3e3d),whiteBody=plain(0xecefe9);
@@ -512,30 +537,50 @@ function darkMetal(){return plain(0x465158);}
 const vehicleSpecs=[['compact',0xdd9863],['sedan',0x2a7195],['suv',0x6a8a6c],['wagon',0xe2ddd1],['pickup',0x936f54],['van',0xf3f0e2],['truck',0x447f68],['tanker',0x8c999d],['ambulance',0xf3f3ec],['bus',0xe8bb52]];
 const extraTraffic=vehicleSpecs.map(([kind,color],i)=>{const obj=vehicle(kind,color),sign=i%2?1:-1;const x=-126+i*29;obj.position.set(x,.04,road(x)+sign*-1.9);scene.add(obj);return {obj,sign,speed:5.0,kind};});
 for(let i=0;i<3;i++){const obj=vehicle(i===1?'tanker':'truck',[0x497e83,0x75915b,0x947b62][i]);obj.position.set(-83+i*32,.06,-109);scene.add(obj);}
-for(let i=0;i<4;i++){const obj=vehicle(i===2?'van':'sedan',[0xa8b5bd,0x98675d,0xc0c9cc,0x627d8b][i]);obj.position.set(airportX-19+i*11,.06,-120);scene.add(obj);}
+for(let i=0;i<4;i++){const obj=vehicle(i===2?'van':'sedan',[0xa8b5bd,0x98675d,0xc0c9cc,0x627d8b][i]);obj.position.set(airportX-24+i*12,.06,-216);scene.add(obj);}
 // Articulated pedestrians with distinct proportions, clothing, hair and moving arms and legs.
 const people=[];
 function person(i){
- const g=new T.Group(),skin=plain([0xe5b991,0xb87e59,0x8c563b,0xf0ceb0][i%4]),top=plain([0xa74d51,0x5b80a2,0xd7b451,0x6a9565,0x8b6da6,0xead9be][i%6]),pants=plain([0x3f5066,0x57595b,0x8d7055][i%3]),hair=plain([0x4a3328,0x92704a,0x343032,0x9c9b95][i%4]),shoes=plain(0x36393d);
- const child=i%7===0,sc=child?.72:1+(i%3-1)*.07;g.scale.setScalar(sc);
- mesh(new T.CapsuleGeometry(.185,.36,4,8),top,0,1.12,0,g);mesh(new T.SphereGeometry(.145,10,8),skin,0,1.61,.01,g);mesh(new T.SphereGeometry(.151,10,7,0,Math.PI*2,0,Math.PI*.57),hair,0,1.65,-.014,g);
- const arms=[],legs=[];
+ const g=new T.Group(),skin=plain([0xe5b991,0xb87e59,0x8c563b,0xf0ceb0][i%4]),top=plain([0xa74d51,0x5b80a2,0xd7b451,0x6a9565,0x8b6da6,0xead9be][i%6]),pants=plain([0x3f5066,0x57595b,0x8d7055][i%3]),hair=plain([0x4a3328,0x92704a,0x343032,0x9c9b95][i%4]),shoes=plain(0x36393d),eye=plain(0x453b35);
+ const child=i%7===0,sc=child?.74:1+(i%3-1)*.075;g.scale.setScalar(sc);
+ function ell(parent,m,x,y,z,rx,ry,rz){const o=mesh(new T.SphereGeometry(1,12,9),m,x,y,z,parent);o.scale.set(rx,ry,rz);return o;}
+ function tapered(parent,m,points,depth,x,y,z){const o=mesh(new T.LatheGeometry(points.map(p=>new T.Vector2(p[0],p[1])),12),m,x,y,z,parent);o.scale.z=depth;return o;}
+ const breadth=1+(i%4-1.5)*.045;
+ tapered(g,top,[[.15,0],[.155,.10],[.143,.19],[.179,.34],[.195,.43],[.158,.48],[.08,.51],[0,.51]],.65,0,.80,0).scale.x=breadth;
+ ell(g,pants,0,.80,0,.165,.135,.105);
+ ell(g,skin,0,1.345,.005,.054,.084,.057);
+ const head=ell(g,skin,0,1.54,.014,.101,.135,.103);
+ ell(g,hair,0,1.595,-.014,.108,.103,.106);
+ if(i%4===0)ell(g,hair,0,1.44,-.072,.106,.17,.073);
+ for(const a of [-1,1]){ell(g,skin,a*.102,1.525,.007,.019,.035,.021);ell(g,eye,a*.039,1.559,.108,.012,.007,.008);}
+ ell(g,skin,0,1.53,.115,.016,.026,.025);ell(g,plain(0x925b50),0,1.487,.105,.032,.006,.007);
+ // Shirt collar, visible seams and layered clothing.
+ ell(g,skin,0,1.31,.087,.048,.036,.012);
+ for(let k=0;k<3;k++)ell(g,plain(0xd0c3ac),0,1.25-k*.065,.123,.007,.007,.007);
+ const arms=[],legs=[],elbows=[],knees=[];
  for(const a of [-1,1]){
-  const arm=new T.Group();arm.position.set(a*.235,1.28,0);g.add(arm);mesh(new T.CapsuleGeometry(.065,.18,3,7),top,0,-.12,0,arm);mesh(new T.CapsuleGeometry(.053,.15,3,7),skin,0,-.34,0,arm);arms.push(arm);
-  const leg=new T.Group();leg.position.set(a*.095,.79,0);g.add(leg);mesh(new T.CapsuleGeometry(.083,.43,3,7),pants,0,-.28,0,leg);box(.16,.15,.27,0,-.72,.055,shoes,leg);legs.push(leg);
+  const arm=new T.Group();arm.position.set(a*.182,1.25,0);arm.rotation.z=a*.11;g.add(arm);
+  tapered(arm,top,[[.046,-.25],[.064,-.12],[.070,-.04],[.053,.03],[0,.055]],.90,0,0,0);
+  const elbow=new T.Group();elbow.position.y=-.245;arm.add(elbow);tapered(elbow,skin,[[.027,-.245],[.044,-.12],[.046,0],[.030,.025],[0,.035]],.92,0,0,0);ell(elbow,skin,0,-.268,.012,.032,.061,.023);
+  arms.push(arm);elbows.push(elbow);
+  const leg=new T.Group();leg.position.set(a*.085,.81,0);g.add(leg);
+  tapered(leg,pants,[[.047,-.36],[.067,-.25],[.085,-.11],[.086,.03],[.045,.06],[0,.07]],.92,0,0,0);
+  const knee=new T.Group();knee.position.y=-.36;leg.add(knee);
+  tapered(knee,pants,[[.040,-.37],[.047,-.25],[.064,-.10],[.059,0],[0,.025]],.90,0,0,0);
+  ell(knee,shoes,0,-.388,.062,.060,.047,.118);legs.push(leg);knees.push(knee);
  }
- scene.add(g);return {g,arms,legs,phase:i*1.7,speed:.95+(i%4)*.11,direction:i%2?1:-1};
+ scene.add(g);return {g,arms,legs,elbows,knees,phase:i*1.7,speed:.95+(i%4)*.11,direction:i%2?1:-1};
 }
 for(let i=0;i<14;i++){const p=person(i);p.x=-100+i*18;p.side=i%3===0?5.3:-5.2;p.g.position.set(p.x,.07,road(p.x)+p.side);people.push(p);}
 function advanceLife(dt){
  for(const p of extraTraffic){const o=p.obj;o.position.x+=p.sign*dt*p.speed;if(Math.abs(o.position.x)>164)o.position.x=-p.sign*164;o.position.z=road(o.position.x)+p.sign*-1.9;o.rotation.y=p.sign*Math.PI/2-Math.atan((road(o.position.x+.1)-road(o.position.x-.1))/.2);}
- for(const p of people){p.x+=p.direction*p.speed*dt;if(p.x>156||p.x<-145){p.direction*=-1;p.x=T.MathUtils.clamp(p.x,-145,156);}if(p.side<0&&Math.abs(p.x-junctionX)<5.4){p.side=5.3;}p.phase+=dt*6.8;p.g.position.set(p.x,.08+Math.abs(Math.sin(p.phase))*.025,road(p.x)+p.side);p.g.rotation.y=p.direction*Math.PI/2-Math.atan((road(p.x+.1)-road(p.x-.1))/.2);const swing=Math.sin(p.phase)*.46;for(let i=0;i<2;i++){const sign=i?1:-1;p.legs[i].rotation.x=sign*swing;p.arms[i].rotation.x=-sign*swing*.72;}}
+ for(const p of people){p.x+=p.direction*p.speed*dt;if(p.x>156||p.x<-145){p.direction*=-1;p.x=T.MathUtils.clamp(p.x,-145,156);}if(p.side<0&&Math.abs(p.x-junctionX)<5.4){p.side=5.3;}p.phase+=dt*6.8;p.g.position.set(p.x,.09+Math.abs(Math.sin(p.phase))*.014,road(p.x)+p.side);p.g.rotation.y=p.direction*Math.PI/2-Math.atan((road(p.x+.1)-road(p.x-.1))/.2);const swing=Math.sin(p.phase)*.32;for(let i=0;i<2;i++){const sign=i?1:-1;p.legs[i].rotation.x=sign*swing;p.knees[i].rotation.x=Math.max(0,-sign*swing)*1.12;p.arms[i].rotation.x=-sign*swing*.63;p.elbows[i].rotation.x=-.14-Math.max(0,sign*swing)*.47;}}
 }
 window.__MYCITY_LIFE_STATE__=()=>({houses:types.length,pedestrians:people.length,vehicles:extraTraffic.map(p=>p.kind),personX:people[0].x,vehicleX:extraTraffic[0].obj.position.x,districts:['commerce','industry','airport']});
 // Real grass blade silhouettes are instanced, concentrated in unpaved verges.
 for(let i=0;i<(highQuality?6500:2400);i++){const x=-105+seeded(i*5+500)*210;const lane=seeded(i*5+501);const z=lane<.45?road(x)-7-seeded(i*5+502)*2.1:bank(x)-4.5-seeded(i*5+502)*1.65;if(lane<.45&&Math.abs(x-junctionX)<5)continue;const sc=.35+seeded(i*5+503)*.4;addPlant('blade',V(x,.005,z),V(sc,sc,sc),seeded(i*5+504)*6.28,[0x629943,0x77ae4d,0x94bb60][i%3]);}
 flushPlants();
-const views={overview:[V(65,105,110),V(0,2,-4),.90,false],street:[V(-15,8,road(-15)+8),V(-8,4,road(-8)-11),1,true],river:[V(65,75,bank(65)+71),V(5,2,bank(5)-5),1.45,false],commerce:[V(187,79,73),V(130,3,-8),1.45,false],industry:[V(10,95,-30),V(-51,3,-116),1.15,false],airport:[V(193,124,-44),V(124,3,-157),.83,false]};
+const views={overview:[V(65,105,110),V(0,2,-4),.90,false],street:[V(-15,8,road(-15)+8),V(-8,4,road(-8)-11),1,true],river:[V(65,75,bank(65)+71),V(5,2,bank(5)-5),1.45,false],commerce:[V(187,79,73),V(130,3,-8),1.45,false],industry:[V(10,95,-30),V(-51,3,-116),1.15,false],airport:[V(220,170,-160),V(124,4,-285),.49,false],runway:[V(124,1040,-180),V(124,0,-370),.075,false]};
 let desired=null;
 function view(pos,target,zoom=cam.zoom,streetMode=cam.isPerspectiveCamera){
  const next=streetMode?perspective:ortho;
@@ -544,13 +589,13 @@ function view(pos,target,zoom=cam.zoom,streetMode=cam.isPerspectiveCamera){
   const old=cam,dist=Math.max(6,old.position.distanceTo(controls.target));
   next.position.copy(old.position);next.quaternion.copy(old.quaternion);fitCamera(next,innerWidth,innerHeight);
   if(next.isPerspectiveCamera){const span=(old.top-old.bottom)/old.zoom;const d=span/(2*Math.tan(next.fov*Math.PI/360));next.position.copy(controls.target).add(old.position.clone().sub(controls.target).normalize().multiplyScalar(d));next.zoom=1;}
-  else{next.zoom=Math.max(.42,Math.min(6,(next.top-next.bottom)/(2*dist*Math.tan(old.fov*Math.PI/360)/old.zoom)));}
+  else{next.zoom=Math.max(.075,Math.min(6,(next.top-next.bottom)/(2*dist*Math.tan(old.fov*Math.PI/360)/old.zoom)));}
   next.updateProjectionMatrix();cam=next;controls.object=cam;controls.maxPolarAngle=streetMode?Math.PI/2-.06:Math.PI/2-.36;controls.update();
  }
  const offset=cam.position.clone().sub(controls.target),endOffset=pos.clone().sub(target);
  const startSphere=new T.Spherical().setFromVector3(offset),endSphere=new T.Spherical().setFromVector3(endOffset);
  endSphere.theta=startSphere.theta+Math.atan2(Math.sin(endSphere.theta-startSphere.theta),Math.cos(endSphere.theta-startSphere.theta));
- desired={start:performance.now(),duration:Math.min(1700,Math.max(850,850+Math.abs(endSphere.theta-startSphere.theta)*250)),fromTarget:controls.target.clone(),target:target.clone(),from:startSphere,to:endSphere,fromZoom:cam.zoom,zoom:Math.max(.42,Math.min(6,zoom))};
+ desired={start:performance.now(),duration:Math.min(1700,Math.max(850,850+Math.abs(endSphere.theta-startSphere.theta)*250)),fromTarget:controls.target.clone(),target:target.clone(),from:startSphere,to:endSphere,fromZoom:cam.zoom,zoom:Math.max(.075,Math.min(6,zoom))};
 }
 function go(name){view(...views[name]);}
 function houseView(i){const f=focus[i];if(!f)return;view(V(f.x+44,f.h+65,f.z+54),V(f.x,f.h*.45,f.z),3.35,false);document.querySelectorAll('.card').forEach((el,k)=>el.classList.toggle('selected',k===i));}
@@ -558,6 +603,7 @@ for(const name of ['overview','street','river'])document.getElementById(name).on
 document.getElementById('plus').onclick=()=>cam.isOrthographicCamera?view(cam.position.clone(),controls.target.clone(),cam.zoom*1.35):view(controls.target.clone().add(cam.position.clone().sub(controls.target).multiplyScalar(.72)),controls.target.clone());
 document.getElementById('minus').onclick=()=>cam.isOrthographicCamera?view(cam.position.clone(),controls.target.clone(),cam.zoom/1.35):view(controls.target.clone().add(cam.position.clone().sub(controls.target).multiplyScalar(1.35)),controls.target.clone());
 document.getElementById('toggle').onclick=e=>{let hidden=document.getElementById('cards').classList.toggle('hide');e.currentTarget.textContent=hidden?'Развернуть':'Свернуть';e.currentTarget.setAttribute('aria-expanded',!hidden);};
+document.getElementById('mapOnly').onclick=()=>{const v=document.body.classList.toggle('map-only');document.getElementById('mapOnly').setAttribute('aria-pressed',String(v));};
 document.getElementById('info').onclick=()=>document.getElementById('credits').classList.toggle('hide');document.getElementById('closeInfo').onclick=()=>document.getElementById('credits').classList.add('hide');
 document.querySelectorAll('.card').forEach(el=>el.onclick=()=>houseView(+el.dataset.house));controls.addEventListener('start',()=>{desired=null;});
 // TOUCH200-01: independent touch handler, mouse/wheel remain native OrbitControls.
@@ -600,25 +646,24 @@ function rotateZoom(prev,next){
  else sphere.radius=T.MathUtils.clamp(sphere.radius/Math.pow(ratio,.85),controls.minDistance,controls.maxDistance);
  cam.position.copy(controls.target).add(V(0,0,0).setFromSpherical(sphere));
 }
+// Use native TouchEvent snapshots on the map rather than independent pointer events.
+// A complete touch list prevents stale finger IDs on Safari after a 2-to-1 transition.
 function touchEvent(e){
- if(e.pointerType!=='touch')return;
- e.preventDefault();e.stopImmediatePropagation();
- if(e.type==='pointerdown'){
-  desired=null;
-  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  try{touchSurface.setPointerCapture(e.pointerId);}catch(_){}
-  touchPrevious=touchSnapshot();return;
- }
- if(e.type==='pointermove'){
-  if(!fingers.has(e.pointerId))return;
-  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});const next=touchSnapshot(),prev=touchPrevious;touchPrevious=next;
-  if(!prev||!next||prev.n!==next.n)return;
-  if(next.n===1)moveMap(prev,next);else rotateZoom(prev,next);
-  controls.update();return;
- }
- fingers.delete(e.pointerId);touchPrevious=touchSnapshot();
+ if(e.cancelable)e.preventDefault();
+ e.stopImmediatePropagation();
+ if(e.type==='touchstart')desired=null;
+ fingers.clear();
+ for(const t of e.touches)if(t.target===touchSurface)fingers.set(t.identifier,{x:t.clientX,y:t.clientY});
+ const prev=touchPrevious,next=touchSnapshot();touchPrevious=next;
+ if(e.type!=='touchmove'||!prev||!next||prev.n!==next.n)return;
+ if(next.n===1)moveMap(prev,next);else rotateZoom(prev,next);
+ controls.update();
 }
-for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])touchSurface.addEventListener(type,touchEvent,{capture:true,passive:false});
+for(const type of ['touchstart','touchmove','touchend','touchcancel'])touchSurface.addEventListener(type,touchEvent,{capture:true,passive:false});
+// Keep OrbitControls' mouse and wheel handlers but do not feed it touch pointers.
+for(const type of ['pointerdown','pointermove','pointerup','pointercancel'])touchSurface.addEventListener(type,e=>{if(e.pointerType==='touch')e.stopImmediatePropagation();},{capture:true,passive:true});
+document.addEventListener('touchmove',e=>{if(e.target===touchSurface||document.body.classList.contains('map-only')){if(e.cancelable)e.preventDefault();}},{passive:false,capture:true});
+for(const type of ['gesturestart','gesturechange','gestureend'])document.addEventListener(type,e=>{if(e.target===touchSurface&&e.cancelable)e.preventDefault();},{passive:false});
 function clearTouch(){fingers.clear();touchPrevious=null;}
 window.addEventListener('blur',clearTouch);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTouch();});
 // Read-only camera state for automated touch regression tests.
@@ -639,7 +684,7 @@ function thumbs(){
 
 cam.position.copy(views.overview[0]);controls.target.copy(views.overview[1]);controls.update();renderReflection(performance.now(),true);renderer.render(scene,cam);
 progress.value=100;status.classList.add('hide');window.__MYCITY_READY__=true;finished=true; setTimeout(()=>{try{thumbs();}catch(e){console.warn('Catalog thumbnails:',e);}},1200);
-let last=performance.now();function animate(now){if(document.hidden || now-last<(highQuality?22:33)){requestAnimationFrame(animate);return;}const dt=Math.min(.065,(now-last)/1000);last=now;advanceLife(dt);waterMat.uniforms.time.value+=dt;cam.getWorldDirection(waterMat.uniforms.eyeDir.value).negate();for(let i=0;i<moving.length;i++){const m=moving[i],sign=i===0?1:-1;m.position.x+=sign*dt*5.2;if(Math.abs(m.position.x)>145)m.position.x=-sign*145;m.position.z=road(m.position.x)+sign*-1.9;m.rotation.y=sign*Math.PI/2-Math.atan((road(m.position.x+.1)-road(m.position.x-.1))/.2);}if(desired){const raw=Math.min(1,(now-desired.start)/desired.duration),t=raw*raw*(3-2*raw);
+let last=performance.now();function animate(now){if(document.hidden || now-last<(highQuality?22:33)){requestAnimationFrame(animate);return;}const dt=Math.min(.065,(now-last)/1000);last=now;if(scene.fog&&cam.isOrthographicCamera)scene.fog.density=.0012*Math.min(1,Math.max(.12,cam.zoom/.55));advanceLife(dt);waterMat.uniforms.time.value+=dt;cam.getWorldDirection(waterMat.uniforms.eyeDir.value).negate();for(let i=0;i<moving.length;i++){const m=moving[i],sign=i===0?1:-1;m.position.x+=sign*dt*5.2;if(Math.abs(m.position.x)>145)m.position.x=-sign*145;m.position.z=road(m.position.x)+sign*-1.9;m.rotation.y=sign*Math.PI/2-Math.atan((road(m.position.x+.1)-road(m.position.x-.1))/.2);}if(desired){const raw=Math.min(1,(now-desired.start)/desired.duration),t=raw*raw*(3-2*raw);
  controls.target.lerpVectors(desired.fromTarget,desired.target,t);const sp=new T.Spherical(T.MathUtils.lerp(desired.from.radius,desired.to.radius,t),T.MathUtils.lerp(desired.from.phi,desired.to.phi,t),T.MathUtils.lerp(desired.from.theta,desired.to.theta,t));cam.position.copy(controls.target).add(V(0,0,0).setFromSpherical(sp));cam.zoom=T.MathUtils.lerp(desired.fromZoom,desired.zoom,t);cam.updateProjectionMatrix();if(raw>=1)desired=null;
  }controls.update();renderReflection(now);renderer.render(scene,cam);requestAnimationFrame(animate);}requestAnimationFrame(animate);
 }
