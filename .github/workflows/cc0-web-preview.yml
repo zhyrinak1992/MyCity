@@ -1,8 +1,10 @@
-name: Build riverside web preview
+name: Build MyCity Art 09 - detailed models
 on:
   push:
     branches: ['preview/cc0-art-test']
-    paths: ['Preview/**', '.github/workflows/cc0-web-preview.yml']
+    paths:
+      - 'Preview/**'
+      - '.github/workflows/cc0-web-preview.yml'
   workflow_dispatch:
 permissions:
   contents: write
