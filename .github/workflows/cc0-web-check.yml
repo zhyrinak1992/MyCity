@@ -1,4 +1,4 @@
-name: Test quarter 06 against TZ 2.198
+name: Test quarter 07 against TZ 2.199
 on:
   push:
     branches: ['preview/cc0-art-test']
@@ -27,17 +27,17 @@ jobs:
             const page=await browser.newPage({viewport:{width:1360,height:820}});
             const errors=[];
             page.on('pageerror',e=>errors.push(String(e)));
-            page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+            page.on('console',m=>{if(m.type()==='error')errors.push(m.text()+' '+m.location().url);});
             await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
             await page.locator('#lite').click({timeout:15000,noWaitAfter:true});
             await page.waitForFunction(()=>window.__MYCITY_READY__||window.__MYCITY_ERROR__,{},{timeout:90000});
-            await page.waitForFunction(()=>[...document.querySelectorAll('.card img')].every(i=>i.naturalWidth>0),{},{timeout:120000});
+            await page.waitForFunction(()=>document.querySelectorAll('.card img').length===8&&[...document.querySelectorAll('.card img')].every(i=>i.naturalWidth>0),{},{timeout:180000});
             const result=await page.evaluate(()=>({ready:!!window.__MYCITY_READY__,error:window.__MYCITY_ERROR__||null,thumbs:[...document.querySelectorAll('.card img')].map(i=>[i.naturalWidth,i.naturalHeight])}));
             console.log(JSON.stringify(result));
             await page.screenshot({path:'preview-check/overview.png',timeout:45000});
             if(!result.ready)throw new Error(result.error||'Not ready');
-            await page.locator('[data-house="3"]').click({timeout:90000,noWaitAfter:true});
-            if(!await page.locator('[data-house="3"]').evaluate(el=>el.classList.contains('selected')))throw new Error('House selection not applied');
+            await page.locator('[data-house="7"]').click({timeout:90000,noWaitAfter:true});
+            if(!await page.locator('[data-house="7"]').evaluate(el=>el.classList.contains('selected')))throw new Error('House selection not applied');
             await page.waitForTimeout(1700);
             await page.screenshot({path:'preview-check/villa.png',timeout:45000});
             await page.locator('#river').click({timeout:90000,noWaitAfter:true});

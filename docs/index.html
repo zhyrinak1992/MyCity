@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>My City — Речной квартал</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>My City — Речной квартал</title><link rel="icon" href="data:,">
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fc8e5;color:#f7fcff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #afdfff66;background:linear-gradient(155deg,#416782,#163346);border-radius:13px;box-shadow:0 3px 10px #07203544}button:hover,button:focus-visible{background:linear-gradient(155deg,#369bd0,#1d608e);outline:2px solid #a9eaff}button:disabled{opacity:.5;cursor:default}#top{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:14px;pointer-events:none}.glass{background:linear-gradient(150deg,#254a61ed,#142e42f2);border:1px solid #aedcff77;border-radius:16px;box-shadow:0 5px 24px #0e294c40}#brand{padding:10px 17px;font-size:23px;font-weight:800;letter-spacing:-.7px}#title{padding:10px 15px;font-size:13px}#badge{margin-left:auto;background:#25465de8;padding:9px 13px;border-radius:12px;font-size:12px}#tools{position:absolute;right:12px;top:88px;display:grid;gap:8px}#tools button{width:47px;height:47px;font-size:24px}#catalog{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;width:min(760px,calc(100% - 24px));padding:10px}#catalog h2{font-size:16px;display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}#catalog h2 button{height:31px;padding:0 11px}#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.card{padding:4px;background:#edf5fa;color:#173c54;overflow:hidden;text-align:left;min-width:0}.card img:not([src]){display:none}.card img{display:block;width:100%;aspect-ratio:1.75;object-fit:cover;border-radius:9px}.card span{display:block;padding:7px 5px;font-weight:650;font-size:13px}.card.selected{outline:2px solid #54d4ff;background:#bfeaff}.hide{display:none!important}#status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(430px,90%);text-align:center;padding:22px;z-index:10}#status p{font-size:14px;line-height:1.5}#status a,#credits a{color:#a7e3ff}#progress{width:100%;accent-color:#5bd7ff}#credits{position:absolute;right:12px;top:90px;max-width:min(360px,calc(100% - 24px));padding:18px;z-index:9;font-size:13px;line-height:1.6}#credits button{float:right}#notice{position:absolute;bottom:15px;right:15px;max-width:230px;font-size:11px;color:#d9ebf6;background:#173248bc;border-radius:10px;padding:7px 10px;pointer-events:none}#fallback{max-width:100%;height:auto;border-radius:10px}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fc8e5;color:#f7fcff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #afdfff66;background:linear-gradient(155deg,#416782,#163346);border-radius:13px;box-shadow:0 3px 10px #07203544}button:hover,button:focus-visible{background:linear-gradient(155deg,#369bd0,#1d608e);outline:2px solid #a9eaff}button:disabled{opacity:.5;cursor:default}#top{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:14px;pointer-events:none}.glass{background:linear-gradient(150deg,#254a61ed,#142e42f2);border:1px solid #aedcff77;border-radius:16px;box-shadow:0 5px 24px #0e294c40}#brand{padding:10px 17px;font-size:23px;font-weight:800;letter-spacing:-.7px}#title{padding:10px 15px;font-size:13px}#badge{margin-left:auto;background:#25465de8;padding:9px 13px;border-radius:12px;font-size:12px}#tools{position:absolute;right:12px;top:88px;display:grid;gap:8px}#tools button{width:47px;height:47px;font-size:24px}#catalog{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;width:min(760px,calc(100% - 24px));padding:10px}#catalog h2{font-size:16px;display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}#catalog h2 button{height:31px;padding:0 11px}#cards{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/4);overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}.card{scroll-snap-align:start;padding:4px;background:#edf5fa;color:#173c54;overflow:hidden;text-align:left;min-width:0}.card img:not([src]){display:none}.card img{display:block;width:100%;aspect-ratio:1.75;object-fit:cover;border-radius:9px}.card span{display:block;padding:7px 5px;font-weight:650;font-size:13px}.card.selected{outline:2px solid #54d4ff;background:#bfeaff}.hide{display:none!important}#status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(430px,90%);text-align:center;padding:22px;z-index:10}#status p{font-size:14px;line-height:1.5}#status a,#credits a{color:#a7e3ff}#progress{width:100%;accent-color:#5bd7ff}#credits{position:absolute;right:12px;top:90px;max-width:min(360px,calc(100% - 24px));padding:18px;z-index:9;font-size:13px;line-height:1.6}#credits button{float:right}#notice{position:absolute;bottom:15px;right:15px;max-width:230px;font-size:11px;color:#d9ebf6;background:#173248bc;border-radius:10px;padding:7px 10px;pointer-events:none}#fallback{max-width:100%;height:auto;border-radius:10px}
 @media(max-width:600px){#brand{font-size:19px;padding:9px 12px}#title{font-size:11px;padding:8px}#badge{display:none}#tools{top:68px;right:8px;gap:5px}#tools button{height:41px;width:41px;font-size:21px}#catalog{left:8px;bottom:8px;width:calc(100% - 16px);padding:7px}.card span{font-size:11px;padding:5px 2px}#cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.card{flex:0 0 42%;scroll-snap-align:start}#catalog h2{font-size:14px}#notice{display:none}}
 </style></head><body>
-<div id="top"><div class="glass" id="brand">🏙️ My City</div><div class="glass" id="title">Речной квартал · 06</div><div id="badge">Визуальный тест · ТЗ 2.198</div></div>
+<div id="top"><div class="glass" id="brand">🏙️ My City</div><div class="glass" id="title">Речной квартал · 07</div><div id="badge">Визуальный тест · ТЗ 2.199</div></div>
 <div id="tools"><button id="overview" title="Общий вид" aria-label="Общий вид">🏞️</button><button id="street" title="Приблизить к улице" aria-label="Приблизить к улице">👁️</button><button id="river" title="Набережная" aria-label="Набережная">🌊</button><button id="plus" aria-label="Приблизить">＋</button><button id="minus" aria-label="Отдалить">−</button><button id="info" aria-label="Информация">ⓘ</button></div>
-<div id="catalog" class="glass"><h2><span>🏡 Жилой квартал</span><button id="toggle" aria-expanded="true">Свернуть</button></h2><div id="cards"><button class="card" data-house="0"><img alt="" id="thumb0"><span>Дом с верандой</span></button><button class="card" data-house="1"><img alt="" id="thumb1"><span>Коттедж</span></button><button class="card" data-house="2"><img alt="" id="thumb2"><span>Городской дом</span></button><button class="card" data-house="3"><img alt="" id="thumb3"><span>Садовая вилла</span></button></div></div>
+<div id="catalog" class="glass"><h2><span>🏡 Жилой квартал</span><button id="toggle" aria-expanded="true">Свернуть</button></h2><div id="cards"><button class="card" data-house="0"><img alt="" id="thumb0"><span>Дом с верандой</span></button><button class="card" data-house="1"><img alt="" id="thumb1"><span>Коттедж</span></button><button class="card" data-house="2"><img alt="" id="thumb2"><span>Городской дом</span></button><button class="card" data-house="3"><img alt="" id="thumb3"><span>Садовая вилла</span></button><button class="card" data-house="4"><img alt="" id="thumb4"><span>Дом с вальмовой крышей</span></button><button class="card" data-house="5"><img alt="" id="thumb5"><span>Угловой коттедж</span></button><button class="card" data-house="6"><img alt="" id="thumb6"><span>Городской дом с эркером</span></button><button class="card" data-house="7"><img alt="" id="thumb7"><span>Вилла с террасой</span></button></div></div>
 <div id="notice">Перетащите для вращения · колесо или два пальца — масштаб</div>
-<div class="glass hide" id="credits"><button id="closeInfo">×</button><b>Графический эксперимент</b><p>Исходные модели деревьев и транспорта — <a href="https://tevy.dev/models" target="_blank" rel="noopener">tevy (CC0)</a>. Четыре переработанных типа жилья, материалы и озеленение — экспериментальная геометрия My City. Старые модели сохранены в ресурсах. Текстуры — <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven (CC0)</a>. Отдельная сцена, не игровая сборка. Карточки переключают камеру; экономика, строительство, жители и интерьеры пока не подключены.</p><a href="sources.json" target="_blank">Источники файлов</a></div>
+<div class="glass hide" id="credits"><button id="closeInfo">×</button><b>Графический эксперимент</b><p>Исходные модели деревьев и транспорта — <a href="https://tevy.dev/models" target="_blank" rel="noopener">tevy (CC0)</a>. Четыре семейства жилья, восемь архитектурных вариантов, материалы и озеленение — экспериментальная геометрия My City. Старые модели сохранены в ресурсах. Текстуры — <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven (CC0)</a>. Отдельная сцена, не игровая сборка. Карточки переключают камеру; экономика, строительство, жители и интерьеры пока не подключены.</p><a href="sources.json" target="_blank">Источники файлов</a></div>
 <div class="glass" id="status"><h2>My City</h2><p id="load">Выбери режим просмотра квартала.</p><p><button id="lite" style="padding:12px;width:100%;margin-bottom:8px">Открыть 3D · лёгкий режим</button><button id="full" style="padding:12px;width:100%">Открыть 3D · высокое качество</button></p><p id="hint">Для iPhone рекомендуем лёгкий режим. Модели домов одинаковые.</p><progress id="progress" max="100" value="0"></progress><p id="err"></p></div>
 
 <script>
@@ -230,8 +230,98 @@ function makeHouse(c){
 }
 // Merge small architectural details by shared material, retaining the actual model geometry.
 function mergeStatic(root){root.updateMatrixWorld(true);const sets=new Map();root.traverse(o=>{if(!o.isMesh||Array.isArray(o.material))return;let geo=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();geo.applyMatrix4(o.matrixWorld);const p=geo.attributes.position,n=geo.attributes.normal,u=geo.attributes.uv;let a=sets.get(o.material);if(!a){a={p:[],n:[],uv:[]};sets.set(o.material,a);}for(let i=0;i<p.count;i++){a.p.push(p.getX(i),p.getY(i),p.getZ(i));a.n.push(n?n.getX(i):0,n?n.getY(i):1,n?n.getZ(i):0);a.uv.push(u?u.getX(i):0,u?u.getY(i):0);}geo.dispose();});const out=new T.Group();for(const [mat,a] of sets){const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(a.p,3));geo.setAttribute('normal',new T.Float32BufferAttribute(a.n,3));geo.setAttribute('uv',new T.Float32BufferAttribute(a.uv,2));geo.computeBoundingSphere();mesh(geo,mat,0,0,0,out);}return out;}
-const types=configs.map(makeHouse);
-const lots=[[-37,0,7.8],[-17,1,9.0],[12,3,10.5],[35,2,10.3],[57,1,8.7],[-59,2,9.7]];
+// A second independently composed silhouette in each existing housing family.
+// These are visual variants, not new economic tiers or gameplay building classes.
+function alternateHouse(kind){
+ const g=new T.Group();
+ const themes=[
+ {wall:0xe6cf9c,trim:0xfff0da,accent:0x516a79,roof:0,finish:sidingMap},
+ {wall:0xd9e6d5,trim:0xfff3df,accent:0x45675f,roof:1,finish:stuccoMap},
+ {wall:0xf0cfb7,trim:0xffe6c6,accent:0x755440,roof:2,finish:brickMap},
+ {wall:0xf9e0c3,trim:0xfff0de,accent:0x436a76,roof:0,finish:stuccoMap}
+ ];
+ const t=themes[kind],wall=material(t.finish,t.wall),trim=plain(t.trim),accent=plain(t.accent),roof=material(roofMaps[t.roof],0xffffff),base=plain(0xa69b87),dark=plain(0x384849),glass=plain(0x487e98,.30,.12),sky=plain(0x92c4d5,.36),wood=plain(0x8c6b4a),flower=plain(0xe17e9f),green=plain(0x67934d);
+ const B=(w,h,d,x,y,z,m,p=g)=>box(w,h,d,x,y,z,m,p);
+ function volume(w,d,h,x,z,y=0,m=wall){B(w+.12,.30,d+.12,x,y+.15,z,base);B(w,h,d,x,y+.30+h/2,z,m);B(w+.20,.14,d+.20,x,y+h+.28,z,trim);}
+ function hip(w,d,y,rise,x,z,ridgeLen){
+  const a=w/2,b=d/2,r=Math.min(b*.85,ridgeLen/2);
+  const pts=[[-a,0,-b],[a,0,-b],[a,0,b],[-a,0,b],[0,rise,-r],[0,rise,r]];
+  const faces=[[0,4,5,3],[1,2,5,4],[0,1,4],[3,5,2]];
+  const p=[],uv=[];
+  for(const f of faces){for(let k=1;k<f.length-1;k++){for(const j of [f[0],f[k],f[k+1]]){const v=pts[j];p.push(v[0],v[1],v[2]);uv.push(v[0]/4+v[1]/4,v[2]/4+v[1]/4);}}}
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.computeVertexNormals();
+  const mat=roof.clone();mat.side=T.DoubleSide;mesh(geo,mat,x,y,z,g);
+  B(w+.06,.17,d+.06,x,y-.045,z,trim);B(.17,.14,r*2+.16,x,y+rise+.025,z,accent);
+ }
+ function gable(w,d,y,rise,x,z,rotation=0){
+  const q=new T.Group();q.position.set(x,y,z);q.rotation.y=rotation;g.add(q);const half=w/2,angle=Math.atan2(rise,half),len=Math.hypot(half,rise);
+  for(const a of [-1,1]){const r=B(len+.08,.22,d,a*half/2,rise/2,0,roof,q);r.rotation.z=-a*angle;for(const f of [-1,1]){const p=B(len+.13,.16,.13,a*half/2,rise/2,f*d/2,trim,q);p.rotation.z=-a*angle;}B(.12,.12,d,a*half,-.05,0,accent,q);}
+  const profile=new T.Shape();profile.moveTo(-half+.18,0);profile.lineTo(0,rise-.15);profile.lineTo(half-.18,0);profile.closePath();mesh(new T.ExtrudeGeometry(profile,{depth:d-.42,bevelEnabled:false}),wall,0,0,-d/2+.21,q);
+ }
+ function win(x,y,z,w,h,ang=0,style='frame'){
+  const q=new T.Group();q.position.set(x,y,z);q.rotation.y=ang;g.add(q);const P=(a,b,c,x,y,z,m)=>B(a,b,c,x,y,z,m,q);
+  P(w+.22,h+.22,.15,0,0,.025,trim);P(w,h,.10,0,0,.13,glass);
+  P(w*.27,h*.85,.015,-w*.31,0,.19,sky);
+  const mullions=style==='wide'?3:1;
+  for(let i=1;i<=mullions;i++)P(.075,h,.075,-w/2+i*w/(mullions+1),0,.20,trim);
+  if(style!=='wide')P(w,.07,.07,0,.08,.20,trim);
+  P(w+.27,.11,.29,0,-h/2-.13,.12,trim);
+  if(style==='shutter')for(const a of [-1,1]){P(.23,h,.10,a*(w/2+.20),0,.13,accent);for(let i=0;i<4;i++)P(.20,.025,.02,a*(w/2+.20),-.38*h+i*.24*h,.19,wood);}
+  if(style==='flower'){P(w+.13,.20,.32,0,-h/2-.23,.22,wood);P(w,.12,.27,0,-h/2-.09,.23,green);for(let i=0;i<6;i++)mesh(new T.SphereGeometry(.09,6,4),flower,-w*.38+i*w*.15,-h/2+.015,.25,q);}
+ }
+ function entry(x,z,y=.3,w=1.1){B(w+.26,2.25,.16,x,y+1.12,z,trim);B(w,2.04,.15,x,y+1.05,z+.11,accent);B(w*.58,.65,.035,x,y+1.57,z+.20,glass);B(.07,.08,.09,x+w*.31,y+1.0,z+.20,base);for(let i=0;i<3;i++)B(w+.45+i*.14,.12,.34,x,y-.04-i*.105,z+.33+i*.29,base);}
+ function patio(x,z,w,d,y=.35,cover=true){
+  B(w,.22,d,x,y,z,base);
+  if(cover){for(const a of [-1,1]){B(.21,2.42,.21,x+a*(w/2-.22),y+1.30,z+d/2-.21,trim);B(.32,.20,.32,x+a*(w/2-.22),y+.24,z+d/2-.21,base);}B(w+.22,.18,d+.24,x,y+2.55,z,trim);B(w+.20,.14,d+.22,x,y+2.72,z,roof);}
+ }
+ function railings(x,z,w,d,y){for(let i=0;i<=Math.ceil(w/.42);i++)B(.055,.81,.055,x-w/2+i*w/Math.ceil(w/.42),y+.48,z+d/2,accent);B(w+.05,.10,.10,x,y+.91,z+d/2,accent);for(const a of [-1,1]){B(.10,.10,d,x+a*w/2,y+.91,z,accent);for(let i=0;i<5;i++)B(.055,.81,.055,x+a*w/2,y+.48,z-d/2+i*d/4,accent);}}
+ function chimney(x,z,y){B(.72,1.58,.74,x,y,z,material(brickMap,0xd3c0a9));B(.90,.17,.90,x,y+.80,z,base);}
+ if(kind===0){
+  // Wide one-storey bungalow, hipped roof, asymmetrical entrance and broad windows.
+  volume(9.8,5.9,3.1,0,0);hip(10.5,6.6,3.52,1.95,0,0,3.8);
+  volume(3.0,3.4,2.65,-4.25,-2.05);hip(3.65,4.0,3.07,1.12,-4.25,-2.05,1.0);
+  entry(-2.70,2.97);patio(-2.7,3.91,2.55,1.8);
+  win(.4,1.91,2.97,2.7,1.65,0,'wide');win(3.5,1.91,2.97,1.2,1.4,0,'flower');
+  for(const a of [-1,1])win(a*4.92,1.9,.45,1.7,1.4,a*Math.PI/2,'wide');
+  win(.7,1.9,-2.98,2.6,1.5,Math.PI,'wide');chimney(2.2,-1.0,4.86);
+ }else if(kind===1){
+  // L-shaped cottage with perpendicular roof ridges, side wing and corner veranda.
+  volume(6.7,7.2,5.1,-1.35,-.65);gable(7.36,7.85,5.52,2.30,-1.35,-.65,0);
+  volume(5.0,4.7,3.0,2.5,1.25);gable(5.65,5.3,3.42,1.62,2.5,1.25,Math.PI/2);
+  entry(-.10,2.96);patio(-.1,3.74,2.4,1.45);
+  win(-3.0,1.9,2.96,1.25,1.52,0,'shutter');win(-3.0,4.55,2.96,1.2,1.4,0,'flower');win(-.1,4.55,2.96,1.2,1.4,0,'shutter');
+  win(2.5,1.88,3.61,2.1,1.55,0,'wide');win(5.02,1.87,1.3,1.7,1.45,Math.PI/2,'flower');
+  for(const z of [-2.7,.1])for(const y of [1.9,4.55])win(-4.72,y,z,1.1,1.4,-Math.PI/2,'shutter');
+  win(-1.35,4.5,-4.26,1.45,1.5,Math.PI,'shutter');chimney(-3.1,-2.3,6.95);
+ }else if(kind===2){
+  // Urban townhouse, flat roof with cornice, projecting two-storey bay and roof terrace.
+  volume(7.4,7.5,5.65,0,0);B(7.85,.30,7.95,0,6.12,0,trim);
+  for(const a of [-1,1]){B(.22,.58,7.70,a*3.76,6.50,0,wall);B(7.5,.58,.22,0,6.50,a*3.75,wall);}
+  B(7.9,.12,.30,0,6.85,3.75,trim);B(7.9,.12,.30,0,6.85,-3.75,trim);
+  volume(2.75,1.75,4.65,1.75,4.20);B(3.02,.18,2.02,1.75,5.07,4.20,trim);
+  for(const y of [1.95,4.45]){win(1.75,y,5.09,1.8,1.58,0,'wide');win(3.14,y,4.19,.95,1.45,Math.PI/2,'frame');win(-1.78,y,3.76,1.42,1.62,0,'flower');}
+  entry(-.42,3.76);B(1.9,.19,1.1,-.42,2.93,4.25,trim);
+  for(const a of [-1,1])for(const y of [1.9,4.55])win(a*3.71,y,-1.55,1.28,1.48,a*Math.PI/2,'frame');
+  win(0,4.46,-3.76,2.15,1.55,Math.PI,'wide');
+  B(2.4,.13,2.0,-1.6,6.35,-.6,wood);for(const a of [-1,1])for(const d of [-1,1])B(.11,1.50,.11,-1.6+a*1.1,7.10,-.6+d*.88,wood);
+  for(let i=0;i<7;i++)B(.10,.12,2.1,-2.65+i*.35,7.91,-.6,wood);
+  for(const x of [-2.7,2.7]){B(.68,.42,.68,x,6.52,2.5,base);mesh(new T.IcosahedronGeometry(.38,2),green,x,6.97,2.5,g);}
+ }else{
+  // Large villa, terraced split volumes, hipped roofs and covered side terrace.
+  volume(8.7,7.1,5.55,-1.1,-.4);hip(9.35,7.78,5.97,2.45,-1.1,-.4,3.2);
+  volume(4.5,5.2,3.1,4.12,-1.05);hip(5.18,5.85,3.52,1.55,4.12,-1.05,2.0);
+  entry(-2.7,3.16, .30,1.25);patio(-2.7,4.22,3.2,2.0);
+  win(.65,1.98,3.16,2.0,1.65,0,'wide');win(.65,4.77,3.16,1.55,1.63,0,'flower');win(-2.7,4.77,3.16,1.45,1.63,0,'shutter');
+  patio(4.15,2.72,4.2,2.3,.35,false);railings(4.15,2.72,4.2,2.3,.38);win(4.12,1.91,1.56,2.65,1.66,0,'wide');
+  B(3.3,.20,1.45,.65,3.31,3.83,base);railings(.65,3.83,3.3,1.45,3.42);
+  for(const y of [1.95,4.72]){win(-5.46,y,-1.9,1.4,1.6,-Math.PI/2,'shutter');win(-1.1,y,-3.96,2.1,1.55,Math.PI,'wide');}
+  win(6.38,1.94,-1.05,2.1,1.6,Math.PI/2,'wide');chimney(-3.8,-1.65,7.35);
+ }
+ return mergeStatic(g);
+}
+const types=[...configs.map(makeHouse),...Array.from({length:4},(_,i)=>alternateHouse(i))];
+// Same building families and comparable scale; varied silhouettes interleaved along the existing street.
+const lots=[[-80,4,7.8],[-59,2,9.7],[-37,0,7.8],[-17,5,9.0],[12,3,10.5],[35,6,10.3],[57,1,8.7],[80,7,10.5]];
 
 // Soft contact shading keeps objects grounded even in the lightweight renderer.
 const shadeCanvas=document.createElement('canvas');shadeCanvas.width=shadeCanvas.height=128;
@@ -325,10 +415,10 @@ document.querySelectorAll('.card').forEach(el=>el.onclick=()=>houseView(+el.data
 addEventListener('resize',()=>{fitCamera(cam,innerWidth,innerHeight);renderer.setSize(innerWidth,innerHeight);});
 function thumbs(){
  const studio=new T.Scene();studio.background=new T.Color(0xcce0db);studio.add(new T.HemisphereLight(0xfff4e3,0x879a86,2.0));const l=new T.DirectionalLight(0xffedce,2.5);l.position.set(-5,9,7);studio.add(l);
- const oldSize=renderer.getSize(new T.Vector2()),oldRatio=renderer.getPixelRatio(),preview=new T.OrthographicCamera(-9.8,9.8,5.7,-5.7,.1,100);
+ const preview=new T.OrthographicCamera(-9.8,9.8,5.7,-5.7,.1,100);
  let i=0;
  function one(){if(i>=types.length)return;if(document.hidden){setTimeout(one,300);return;}
- const obj=prepareModel(types[i],7.6);studio.add(obj);preview.position.set(13,11,16);preview.lookAt(0,3.6,0);
+ const oldSize=renderer.getSize(new T.Vector2()),oldRatio=renderer.getPixelRatio();const obj=prepareModel(types[i],7.6);studio.add(obj);const bounds=new T.Box3().setFromObject(obj),size=bounds.getSize(V(0,0,0));const span=Math.max(11.4,size.x*.95,size.z*.95);preview.top=span/2;preview.bottom=-span/2;preview.left=-span*300/174/2;preview.right=span*300/174/2;preview.updateProjectionMatrix();preview.position.set(13,11,16);preview.lookAt(0,3.6,0);
  try{renderer.setPixelRatio(1);renderer.setSize(300,174,false);renderer.render(studio,preview);document.getElementById('thumb'+i).src=renderer.domElement.toDataURL('image/jpeg',.88);}
  finally{studio.remove(obj);renderer.setPixelRatio(oldRatio);renderer.setSize(oldSize.x,oldSize.y,false);renderer.render(scene,cam);}
  i++;setTimeout(one,220);
