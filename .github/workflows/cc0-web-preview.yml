@@ -12,7 +12,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Fetch and verify CC0 assets
@@ -42,6 +42,19 @@ jobs:
               b=read(url)
               if b[:4]!=b'glTF' or struct.unpack_from('<I',b,8)[0]!=len(b): raise ValueError('Invalid GLB: '+url)
               save(b,'models/'+name+'.glb',url)
+          from concurrent.futures import ThreadPoolExecutor
+          def new_model(entry):
+              name,slug,version,lod=entry
+              url=f'https://tevy.dev/models/{slug}/v{version}/lod{lod}.glb'
+              b=read(url)
+              if b[:4]!=b'glTF' or struct.unpack_from('<I',b,8)[0]!=len(b): raise ValueError('Invalid GLB: '+url)
+              n=struct.unpack_from('<I',b,12)[0]
+              info=json.loads(b[20:20+n])
+              if not info.get('meshes'): raise ValueError('Missing mesh '+name)
+              if name in ('art-walker','art-older','art-hiker') and (not info.get('skins') or not any('walk' in a.get('name','').lower() for a in info.get('animations',[]))): raise ValueError('Missing skeletal walk '+name)
+              save(b,'models/'+name+'.glb',url)
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              list(pool.map(new_model,[('art-walker','casual-walker',1,1),('art-older','dog-walker',1,1),('art-hiker','hiker',1,1),('art-apartment','apartment-block',2,1),('art-villa-block','korean-villa-block',1,1),('art-market','supermarket-shell',2,1),('art-diner','roadside-diner',2,1),('art-warehouse','warehouse',2,1),('art-factory','factory-hall',1,1),('art-hangar','aircraft-hangar',2,1),('art-airliner','narrowbody-airliner',1,1),('art-turboprop','regional-turboprop',1,1),('art-estate','estate-car',1,1),('art-suv','suv',1,1),('art-pickup','pickup-truck',1,1),('art-van','delivery-van',1,1),('art-ambulance','ambulance',1,1),('art-bus','city-bus',1,1),('art-taxi','city-taxi',1,1),('art-forklift','forklift',1,1),('art-cherry','cherry-blossom-tree',1,1),('art-pallet','wrapped-pallet-load',1,1)]))
           for name,slug in [('grass','grass_path_3'),('asphalt','asphalt_02'),('stone','patterned_paving')]:
               url='https://api.polyhaven.com/files/'+slug
               info=json.loads(read(url))
@@ -68,11 +81,53 @@ jobs:
           import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
           import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
           import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-          export { THREE, OrbitControls, GLTFLoader, KTX2Loader, MeshoptDecoder };
+          import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
+          export { THREE, OrbitControls, GLTFLoader, KTX2Loader, MeshoptDecoder, cloneSkinned };
           EOF
           ./node_modules/.bin/esbuild engine.mjs --bundle --format=iife --global-name=MyCityEngine --outfile=site/engine/mycity-engine.js --minify
           touch site/.nojekyll
           du -sh site
+      - name: Test real models in WebGL before publication
+        run: |
+          npm install --no-audit --no-fund --save-exact playwright@1.56.1
+          mkdir -p preview-check
+          python -m http.server 8765 --bind 127.0.0.1 --directory site >preview-check/server.log 2>&1 &
+          cat > preview-art-check.cjs <<'EOF'
+          const { chromium }=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-angle=swiftshader','--enable-webgl']});
+            const page=await browser.newPage({viewport:{width:1360,height:820}});
+            const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+            await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+            await page.locator('#lite').click({timeout:20000,noWaitAfter:true});
+            await page.waitForFunction(()=>window.__MYCITY_READY__||window.__MYCITY_ERROR__,{},{timeout:240000});
+            const life=await page.evaluate(()=>({error:window.__MYCITY_ERROR__,state:window.__MYCITY_LIFE_STATE__?.()}));
+            console.log('Initial art state '+JSON.stringify(life));
+            if(life.error||!life.state||life.state.skinnedWalkers!==14||life.state.importedModels.length!==22||life.state.houses!==11)throw Error('Real models not loaded '+JSON.stringify(life));
+            await page.waitForFunction(()=>[...document.querySelectorAll('.card img')].every(i=>i.naturalWidth>0),{},{timeout:180000});
+            const after=await page.evaluate(()=>window.__MYCITY_LIFE_STATE__());
+            if(after.walkTime===life.state.walkTime||after.personX===life.state.personX)throw Error('Walk animation not advancing');
+            await page.locator('#toggle').click();
+            await page.screenshot({path:'preview-check/overview.png',timeout:60000});
+            for(const zone of ['commerce','industry','airport','runway']){
+              await page.locator('[data-zone="'+zone+'"]').click({timeout:90000,noWaitAfter:true});
+              await page.waitForTimeout(2300);
+              await page.screenshot({path:'preview-check/'+zone+'.png',timeout:60000});
+            }
+            await page.locator('[data-zone="overview"]').click();await page.waitForTimeout(2200);
+            await page.locator('#personView').click();await page.waitForTimeout(2200);await page.screenshot({path:'preview-check/person.png',timeout:60000});
+            if(errors.length)throw Error('Browser errors '+JSON.stringify(errors));
+            console.log('Art state passed '+JSON.stringify(after));await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node preview-art-check.cjs
+      - name: Upload real scene test screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyCity-Art09-Browser
+          path: preview-check/
+          retention-days: 7
       - name: Upload web preview package
         uses: actions/upload-artifact@v4
         with:
