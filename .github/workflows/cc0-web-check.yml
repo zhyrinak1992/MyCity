@@ -1,4 +1,4 @@
-name: Test quarter 07.1 touch controls against TZ 2.200
+name: Test quarter 07.2 rotation direction
 on:
   push:
     branches: ['preview/cc0-art-test']
@@ -50,7 +50,7 @@ jobs:
             await page.locator('#overview').click({timeout:90000,noWaitAfter:true});
             await page.waitForTimeout(2100);
             const cdp=await page.context().newCDPSession(page);
-            const state=()=>page.evaluate(()=>window.__MYCITY_CAMERA_STATE__());
+            const state=async()=>{await page.waitForTimeout(300);return page.evaluate(()=>window.__MYCITY_CAMERA_STATE__());};
             const send=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
             const p=(id,x,y)=>({id,x,y,radiusX:2,radiusY:2});
             const dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
@@ -63,10 +63,16 @@ jobs:
             await send('touchStart',[p(1,120,350),p(2,240,350)]);
             await send('touchMove',[p(1,110,310),p(2,250,390)]);
             const c=await state();
+            const theta=v=>Math.atan2(v.offset[0],v.offset[2]);
+            const turn=(from,to)=>Math.atan2(Math.sin(theta(to)-theta(from)),Math.cos(theta(to)-theta(from)));
+            if(turn(b,c)<=.05)throw new Error('Clockwise gesture must rotate the visible map clockwise: '+JSON.stringify({b,c}));
+            await send('touchMove',[p(1,120,350),p(2,240,350)]);
+            const reverse=await state();
+            if(turn(c,reverse)>=-.05)throw new Error('Counterclockwise gesture must rotate the visible map counterclockwise: '+JSON.stringify({c,reverse}));
             if(dist(b.offset,c.offset)<.2||Math.abs(b.zoom-c.zoom)<.01||dist(b.target,c.target)>.03)throw new Error('Two fingers must rotate and zoom without pan: '+JSON.stringify({b,c}));
-            await send('touchEnd',[p(1,110,310)]);
+            await send('touchEnd',[p(1,120,350)]);
             const d=await state();
-            await send('touchMove',[p(1,130,325)]);
+            await send('touchMove',[p(1,150,380)]);
             await send('touchEnd',[]);
             const e=await state();
             if(dist(d.target,e.target)<.05||dist(d.offset,e.offset)>.03||Math.abs(d.zoom-e.zoom)>.001||e.touchCount!==0)throw new Error('Transition back to one finger failed: '+JSON.stringify({d,e}));
