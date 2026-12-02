@@ -1,0 +1,134 @@
+[
+  {
+    "key": "walker",
+    "source": "https://tevy.dev/models/casual-walker/v1/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/casual-walker"
+  },
+  {
+    "key": "older",
+    "source": "https://tevy.dev/models/dog-walker/v1/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/dog-walker"
+  },
+  {
+    "key": "hiker",
+    "source": "https://tevy.dev/models/hiker/v1/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/hiker"
+  },
+  {
+    "key": "apartment",
+    "source": "https://tevy.dev/models/apartment-block/v2/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/apartment-block"
+  },
+  {
+    "key": "villa-block",
+    "source": "https://tevy.dev/models/korean-villa-block/v1/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/korean-villa-block"
+  },
+  {
+    "key": "market",
+    "source": "https://tevy.dev/models/supermarket-shell/v2/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/supermarket-shell"
+  },
+  {
+    "key": "diner",
+    "source": "https://tevy.dev/models/roadside-diner/v2/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/roadside-diner"
+  },
+  {
+    "key": "warehouse",
+    "source": "https://tevy.dev/models/warehouse/v2/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/warehouse"
+  },
+  {
+    "key": "factory",
+    "source": "https://tevy.dev/models/factory-hall/v1/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/factory-hall"
+  },
+  {
+    "key": "hangar",
+    "source": "https://tevy.dev/models/aircraft-hangar/v2/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/aircraft-hangar"
+  },
+  {
+    "key": "airliner",
+    "source": "https://tevy.dev/models/narrowbody-airliner/v1/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/narrowbody-airliner"
+  },
+  {
+    "key": "turboprop",
+    "source": "https://tevy.dev/models/regional-turboprop/v1/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/regional-turboprop"
+  },
+  {
+    "key": "estate",
+    "source": "https://tevy.dev/models/estate-car/v1/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/estate-car"
+  },
+  {
+    "key": "suv",
+    "source": "https://tevy.dev/models/suv/v1/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/suv"
+  },
+  {
+    "key": "pickup",
+    "source": "https://tevy.dev/models/pickup-truck/v1/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/pickup-truck"
+  },
+  {
+    "key": "van",
+    "source": "https://tevy.dev/models/delivery-van/v1/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/delivery-van"
+  },
+  {
+    "key": "ambulance",
+    "source": "https://tevy.dev/models/ambulance/v1/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/ambulance"
+  },
+  {
+    "key": "bus",
+    "source": "https://tevy.dev/models/city-bus/v1/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/city-bus"
+  },
+  {
+    "key": "taxi",
+    "source": "https://tevy.dev/models/city-taxi/v1/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/city-taxi"
+  },
+  {
+    "key": "forklift",
+    "source": "https://tevy.dev/models/forklift/v1/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/forklift"
+  },
+  {
+    "key": "cherry",
+    "source": "https://tevy.dev/models/cherry-blossom-tree/v1/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/cherry-blossom-tree"
+  },
+  {
+    "key": "pallet",
+    "source": "https://tevy.dev/models/wrapped-pallet-load/v1/lod1.glb",
+    "license": "CC0 1.0",
+    "catalog": "https://tevy.dev/models/wrapped-pallet-load"
+  }
+]
