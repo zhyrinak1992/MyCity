@@ -1,4 +1,4 @@
-name: Test city 08.1 map gestures and airport
+name: Test city 08.1 detailed architecture and map gestures
 on:
   push:
     branches: ['preview/cc0-art-test']
@@ -48,7 +48,7 @@ jobs:
             await page.waitForTimeout(1800);
             const lifeAfter=await page.evaluate(()=>window.__MYCITY_LIFE_STATE__());
             if(lifeAfter.personX===life.personX||lifeAfter.vehicleX===life.vehicleX)throw new Error('Agents did not move');
-            for(const zone of ['commerce','industry','airport']){
+            for(const zone of ['commerce','industry','airport','runway']){
               await page.locator('[data-zone="'+zone+'"]').click({timeout:90000,noWaitAfter:true});
               await page.waitForTimeout(2300);
               await page.screenshot({path:'preview-check/'+zone+'.png',timeout:45000});

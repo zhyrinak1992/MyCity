@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fc8e5;color:#f7fcff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #afdfff66;background:linear-gradient(155deg,#416782,#163346);border-radius:13px;box-shadow:0 3px 10px #07203544}button:hover,button:focus-visible{background:linear-gradient(155deg,#369bd0,#1d608e);outline:2px solid #a9eaff}button:disabled{opacity:.5;cursor:default}#top{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:14px;pointer-events:none}.glass{background:linear-gradient(150deg,#254a61ed,#142e42f2);border:1px solid #aedcff77;border-radius:16px;box-shadow:0 5px 24px #0e294c40}#brand{padding:10px 17px;font-size:23px;font-weight:800;letter-spacing:-.7px}#title{padding:10px 15px;font-size:13px}#badge{margin-left:auto;background:#25465de8;padding:9px 13px;border-radius:12px;font-size:12px}#tools{position:absolute;right:12px;top:88px;display:grid;gap:8px}#tools button{width:47px;height:47px;font-size:24px}#catalog{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;width:min(760px,calc(100% - 24px));padding:10px}#catalog h2{font-size:16px;display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}#catalog h2 button{height:31px;padding:0 11px}#cards{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/4);overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}.card{scroll-snap-align:start;padding:4px;background:#edf5fa;color:#173c54;overflow:hidden;text-align:left;min-width:0}.card img:not([src]){display:none}.card img{display:block;width:100%;aspect-ratio:1.75;object-fit:cover;border-radius:9px}.card span{display:block;padding:7px 5px;font-weight:650;font-size:13px}.card.selected{outline:2px solid #54d4ff;background:#bfeaff}.hide{display:none!important}#status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(430px,90%);text-align:center;padding:22px;z-index:10}#status p{font-size:14px;line-height:1.5}#status a,#credits a{color:#a7e3ff}#progress{width:100%;accent-color:#5bd7ff}#credits{position:absolute;right:12px;top:90px;max-width:min(360px,calc(100% - 24px));padding:18px;z-index:9;font-size:13px;line-height:1.6}#credits button{float:right}#notice{position:absolute;bottom:15px;right:15px;max-width:230px;font-size:11px;color:#d9ebf6;background:#173248bc;border-radius:10px;padding:7px 10px;pointer-events:none}#fallback{max-width:100%;height:auto;border-radius:10px}
 @media(max-width:600px){#brand{font-size:19px;padding:9px 12px}#title{font-size:11px;padding:8px}#badge{display:none}#tools{top:68px;right:8px;gap:5px}#tools button{height:41px;width:41px;font-size:21px}#catalog{left:8px;bottom:8px;width:calc(100% - 16px);padding:7px}.card span{font-size:11px;padding:5px 2px}#cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.card{flex:0 0 42%;scroll-snap-align:start}#catalog h2{font-size:14px}#notice{display:none}}
-#districts{position:absolute;top:76px;left:12px;max-width:calc(100% - 78px);display:flex;gap:6px;overflow-x:auto;padding:3px;scrollbar-width:thin}#districts button{white-space:nowrap;padding:9px 11px;font-size:12px;flex-shrink:0}@media(max-width:600px){#districts{top:65px;left:7px;max-width:calc(100% - 56px)}#districts button{padding:7px 9px;font-size:11px}} html,body{position:fixed;inset:0;overscroll-behavior:none;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}body{height:100dvh;width:100vw}canvas{position:absolute;inset:0;touch-action:none;overscroll-behavior:none}#cards,#districts{touch-action:pan-x;overscroll-behavior-x:contain}button{touch-action:manipulation}#tools,#catalog,#districts,#top,#notice,#credits,#status{z-index:2}#status{z-index:10}body.map-only #districts,body.map-only #catalog,body.map-only #top,body.map-only #notice,body.map-only #tools button:not(#mapOnly){display:none!important}body.map-only #tools{top:max(12px,env(safe-area-inset-top))} </style></head><body>
+#districts{position:absolute;top:76px;left:12px;max-width:calc(100% - 78px);display:flex;gap:6px;overflow-x:auto;padding:3px;scrollbar-width:thin}#districts button{white-space:nowrap;padding:9px 11px;font-size:12px;flex-shrink:0}@media(max-width:600px){#districts{top:65px;left:7px;max-width:calc(100% - 56px)}#districts button{padding:7px 9px;font-size:11px}} html,body{position:fixed;inset:0;overscroll-behavior:none;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}body{height:100dvh;width:100vw}canvas{position:absolute;inset:0;touch-action:none;overscroll-behavior:none}#cards,#districts{touch-action:pan-x;overscroll-behavior-x:contain}button{touch-action:manipulation}#tools,#catalog,#districts,#top,#notice,#credits,#status{z-index:2}#status{z-index:10}body.map-only #districts,body.map-only #catalog,body.map-only #top,body.map-only #notice,body.map-only #tools button:not(#mapOnly){display:none!important}body.map-only #tools{top:max(12px,env(safe-area-inset-top))} </style></head><body>
 <div id="top"><div class="glass" id="brand">🏙️ My City</div><div class="glass" id="title">Живой город · 08.1</div><div id="badge">Визуальный тест · ТЗ 2.201 · исправление</div></div>
 <div id="tools"><button id="mapOnly" title="Скрыть или вернуть интерфейс" aria-label="На всю карту">⛶</button><button id="overview" title="Общий вид" aria-label="Общий вид">🏞️</button><button id="street" title="Приблизить к улице" aria-label="Приблизить к улице">👁️</button><button id="river" title="Набережная" aria-label="Набережная">🌊</button><button id="plus" aria-label="Приблизить">＋</button><button id="minus" aria-label="Отдалить">−</button><button id="info" aria-label="Информация">ⓘ</button></div>
 <div id="districts" aria-label="Районы"><button data-zone="overview">🏡 Жильё</button><button data-zone="commerce">🛍️ Торговля</button><button data-zone="industry">📦 Склады</button><button data-zone="airport">✈️ Аэропорт</button><button data-zone="runway">🛫 Вся полоса</button></div><div id="catalog" class="glass"><h2><span>🏡 Жилой квартал</span><button id="toggle" aria-expanded="true">Свернуть</button></h2><div id="cards"><button class="card" data-house="0"><img alt="" id="thumb0"><span>Дом с верандой</span></button><button class="card" data-house="1"><img alt="" id="thumb1"><span>Коттедж</span></button><button class="card" data-house="2"><img alt="" id="thumb2"><span>Городской дом</span></button><button class="card" data-house="3"><img alt="" id="thumb3"><span>Садовая вилла</span></button><button class="card" data-house="4"><img alt="" id="thumb4"><span>Дом с вальмовой крышей</span></button><button class="card" data-house="5"><img alt="" id="thumb5"><span>Угловой коттедж</span></button><button class="card" data-house="6"><img alt="" id="thumb6"><span>Городской дом с эркером</span></button><button class="card" data-house="7"><img alt="" id="thumb7"><span>Вилла с террасой</span></button><button class="card" data-house="8"><img alt="" id="thumb8"><span>Многоквартирный дом</span></button><button class="card" data-house="9"><img alt="" id="thumb9"><span>Таунхаусы</span></button></div></div>
@@ -190,13 +190,13 @@ function makeHouse(c){
   const q=new T.Group();q.position.set(x,y,z);q.rotation.y=angle;g.add(q);
   const P=(a,b,c,x,y,z,m)=>B(a,b,c,x,y,z,m,q);
   P(ww+.23,hh+.23,.12,0,0,.005,trim);P(ww+.06,hh+.06,.13,0,0,.045,dark);P(ww,hh,.065,0,0,.13,glass);
-  P(ww*.36,hh*.82,.013,-ww*.26,0,.172,pane);P(.065,hh,.08,0,0,.19,trim);P(ww,.07,.08,0,.08,.19,trim);
+  P(ww*.25,hh*.76,.013,-ww*.30,0,.172,pane);P(ww*.82,.045,.02,0,hh*.31,.18,pane);P(.065,hh,.08,0,0,.19,trim);P(ww,.07,.08,0,.08,.19,trim);
   P(ww+.32,.105,.27,0,-hh/2-.1,.125,trim);P(ww+.24,.105,.15,0,hh/2+.105,.07,trim);
   if(shutters)for(const a of [-1,1]){P(.22,hh+.05,.10,a*(ww/2+.23),0,.085,accent);for(let i=0;i<4;i++)P(.21,.025,.02,a*(ww/2+.23),-hh*.33+i*hh*.22,.143,timber);}
   if(flowers){P(ww+.13,.21,.32,0,-hh/2-.22,.23,soil);P(ww*.95,.11,.25,0,-hh/2-.07,.24,green);for(let i=0;i<4;i++)mesh(new T.SphereGeometry(.10,6,4),flower,-ww*.32+i*ww*.21,-hh/2+.01,.25,q);}
  }
  function entry(x,z,y=0){
-  B(1.34,2.12,.15,x,y+1.37,z,trim);B(1.12,1.96,.14,x,y+1.28,z+.10,door);B(.55,.66,.035,x,y+1.77,z+.19,glass);B(.09,.09,.08,x+.36,y+1.17,z+.21,plain(0xd1ae68));
+  B(1.34,2.12,.15,x,y+1.37,z,trim);B(1.12,1.96,.14,x,y+1.28,z+.10,door);for(const a of [-1,1]){B(.34,.48,.025,x+a*.22,y+.84,z+.185,accent);B(.34,.44,.025,x+a*.22,y+1.32,z+.185,accent);}B(.55,.66,.035,x,y+1.77,z+.19,glass);B(.09,.09,.08,x+.36,y+1.17,z+.21,plain(0xd1ae68));
   for(let i=0;i<3;i++)B(1.75+i*.14,.12,.34,x,y+.31-i*.105,z+.34+i*.29,stoneBase);
  }
  function porch(x,z,width,depth,level=0){
@@ -205,7 +205,7 @@ function makeHouse(c){
   B(width+.22,.21,depth+.24,x,level+2.86,z+depth/2,trim);roofGable(width+.50,depth+.32,level+2.99,.85,x,z+depth/2);
  }
  function balcony(x,z,level,width){B(width,.20,1.34,x,level,z+.59,stoneBase);for(let i=0;i<9;i++)B(.055,.81,.055,x-width*.45+i*width*.1125,level+.49,z+1.23,dark);B(width,.10,.10,x,level+.93,z+1.23,accent);for(const a of [-1,1])B(.07,.10,1.3,x+a*width*.48,level+.93,z+.62,accent);}
- B(w+.18,.36,d+.18,0,.18,0,stoneBase);B(w,h,d,0,.36+h/2,0,wall);B(w+.12,.14,d+.12,0,.44,0,trim);
+ B(w+.18,.36,d+.18,0,.18,0,stoneBase);B(w,h,d,0,.36+h/2,0,wall);B(w+.12,.14,d+.12,0,.44,0,trim);for(let k=0;k<2;k++)B(w+.19,.028,.035,0,.12+k*.14,front+.10,dark);
  B(w+.27,.22,d+.27,0,eave-.07,0,trim);
  for(const x of [-w/2+.18,w/2-.18])B(.25,h,.15,x,h/2+.36,front+.06,trim);
  if(c.floors>1)B(w+.19,.14,d+.19,0,c.h+.33,0,trim);
@@ -328,7 +328,7 @@ function apartmentModel(){
  for(const a of [-1,1])for(const z of [-2,1.8]){B(.13,1.6,1.6,a*5.4,y,z,trim);B(.09,1.38,1.38,a*5.49,y,z,gl);}
  for(const x of [-3.2,0,3.2])B(1.7,1.5,.12,x,y,-3.65,gl);
  }
- B(1.8,2.25,.17,0,1.43,3.8,dark);B(2.9,.2,1.3,0,2.7,4.15,trim);B(2.0,.62,1.8,-2,10.8,-1.7,dark);
+ B(1.8,2.25,.17,0,1.43,3.8,dark);B(1.57,1.98,.09,0,1.43,3.94,gl);B(.08,1.98,.08,0,1.43,4.01,trim);for(const a of [-1,1]){B(.12,9.3,.12,a*5.22,5.0,3.72,dark);B(.20,.20,.16,a*5.22,9.59,3.72,bal);}B(2.9,.2,1.3,0,2.7,4.15,trim);B(2.0,.62,1.8,-2,10.8,-1.7,dark);
  return mergeStatic(g);
 }
 function rowHomesModel(){
@@ -339,7 +339,7 @@ function rowHomesModel(){
  let rise=1.9,a=(w+.35)/2,len=Math.hypot(a,rise);for(const d of [-1,1]){const r=B(len,.22,6.9,x+d*a/2,h+.39+rise/2,0,roof);r.rotation.z=-d*Math.atan2(rise,a);}
  const p=new T.Shape();p.moveTo(-a+.15,0);p.lineTo(0,rise-.15);p.lineTo(a-.15,0);p.closePath();mesh(new T.ExtrudeGeometry(p,{depth:6.4,bevelEnabled:false}),wall,x,h+.34,-3.2,g);
  for(let f=0;f<2;f++){const y=1.75+f*2.9;for(const dx of [-.88,.88]){if(!f&&dx<0)continue;B(1.05,1.5,.11,x+dx,y,3.24,trim);B(.86,1.32,.09,x+dx,y,3.32,glass);B(.065,1.32,.05,x+dx,y,3.38,trim);B(1.18,.12,.27,x+dx,y-.82,3.36,trim);B(.90,1.35,.13,x+dx,y,-3.24,glass);}}
- B(1.05,2.18,.16,x-.88,1.36,3.27,plain([0x486b62,0x596e89,0x80584e][i]));B(1.45,.17,.8,x-.88,2.65,3.54,trim);B(1.4,.15,.65,x-.88,.17,3.65,base);
+ B(1.05,2.18,.16,x-.88,1.36,3.27,plain([0x486b62,0x596e89,0x80584e][i]));B(1.45,.17,.8,x-.88,2.65,3.54,trim);B(.09,h,.09,x+w/2-.08,h/2+.25,3.31,base);B(.14,.55,.09,x-.28,1.60,3.32,trim);B(1.4,.15,.65,x-.88,.17,3.65,base);
  }return mergeStatic(g);
 }
 const types=[...configs.map(makeHouse),...Array.from({length:4},(_,i)=>alternateHouse(i)),apartmentModel(),rowHomesModel()];
@@ -363,7 +363,19 @@ const focus=[];for(let i=0;i<lots.length;i++){const [x,type,h]=lots[i],z=road(x)
  const lawn=mesh(new T.PlaneGeometry(plotWidth,Math.max(6,pathEnd-z+5)),lawnMat,x,-.027,(z+pathEnd-5)/2);lawn.rotation.x=-Math.PI/2;
  for(let j=0;j<2;j++){let sx=x+(j?1:-1)*(plotWidth/2-.6);for(let k=0;k<4;k++)shrub(sx,z+4+k*1.25,.62,i*20+j*4+k);}
  for(let j=0;j<4;j++){let fx=x-plotWidth*.38+j*plotWidth*.25; if(Math.abs(fx-x)>1.05)flowerBed(fx,Math.min(pathEnd-1,z+front+1.1),1.6,.85,i*17+j);}
- // Place individual flower planters near the house, not across the path.
+ // Defined individual front gardens, entrance gates and path paving joints.
+ const frontage=pathEnd-1.0, gateWidth=2.2, fenceMat=plain(i%3===0?0xc2b7a2:0x687a67), pillarMat=plain(0xc9bca5), jointMat=plain(0xaca89b);
+ const frontageGroup=new T.Group();
+ if(i%3!==1){
+  for(const a of [-1,1]){const edge=plotWidth/2-.35,inner=gateWidth/2+.18,len=edge-inner;if(len>1){const mid=x+a*(edge+inner)/2;
+   box(len,.09,.09,mid,.65,frontage,fenceMat,frontageGroup);box(len,.07,.07,mid,.27,frontage,fenceMat,frontageGroup);
+   for(let j=0;j<=Math.floor(len/.48);j++)box(.065,.64,.065,x+a*(inner+j*.48),.37,frontage,fenceMat,frontageGroup);
+   for(const dx of [inner,edge]){box(.28,.78,.28,x+a*dx,.39,frontage,pillarMat,frontageGroup);box(.35,.10,.35,x+a*dx,.83,frontage,pillarMat,frontageGroup);}
+  }}
+ }
+ if(pathEnd>pathStart+.8){for(let j=0;j<Math.floor((pathEnd-pathStart)/.62);j++)box(1.63,.012,.025,x,.099,pathStart+.31+j*.62,jointMat,frontageGroup);}
+ const mailbox=plain(i%2?0x526d7c:0x64785e);box(.075,.76,.075,x+1.48,.42,frontage-.32,mailbox,frontageGroup);box(.36,.24,.25,x+1.48,.87,frontage-.32,mailbox,frontageGroup);
+ scene.add(mergeStatic(frontageGroup));
 
 }
 function seeded(i){const v=Math.sin(i*12.9898+78.233)*43758.5453;return v-Math.floor(v);}
@@ -459,33 +471,35 @@ for(const q of industrial)districtBuilding(q.kind,q.x,q.z);
 // Airport has its own correctly separated apron, runway, terminal, tower and hangar.
 const airportX=124,airportZ=-154;
 const airportFirst=new Set(scene.children);
-groundPad(airportX,-155,140,74,concrete);routeRoad(103,-118,6,40);
+// The terminal and hangar are the retained architectural assets, the miniature pavement is replaced.
 const terminal=new T.Group();const A=(w,h,d,x,y,z,m)=>box(w,h,d,x,y,z,m,terminal);
 A(46,8.2,15,0,4.1,0,airportWhite);A(46.6,.55,16.5,0,8.45,0,roofGray);A(48,.30,4.4,0,6.7,8.7,airportBlue);
 for(let i=0;i<14;i++){let x=-20+i*3.08;A(2.82,3.9,.14,x,3.9,7.57,signGlass);A(.14,4.25,.16,x-1.48,3.9,7.69,airportWhite);A(2.82,3.4,.14,x,4.4,-7.57,signGlass);}
 label3d(terminal,'MY CITY • АЭРОПОРТ',24,1.5,0,7.4,8.1,'#426f86');A(4.6,3.25,.2,0,1.8,7.75,airportBlue);A(4.15,2.8,.15,0,1.8,7.91,signGlass);
 for(const x of [-17,17]){A(3.2,2.5,10,x,3.8,-12.1,airportWhite);A(2.85,1.7,.12,x,3.9,-17.2,signGlass);A(3.5,.25,10.3,x,5.1,-12.1,roofGray);}
 A(3.2,12,3.2,27,6,1,airportWhite);A(5.4,2.8,5.4,27,13.2,1,signGlass);A(5.7,.45,5.7,27,14.8,1,airportBlue);A(.16,2,.16,27,15.95,1,metal);
+for(let i=0;i<15;i++){let x=-21.8+i*3.1;A(.13,5.6,.18,x,3.35,7.83,airportWhite);A(.13,3.6,.15,x,4.1,-7.82,airportWhite);}for(let i=0;i<5;i++){A(3.1,.42,2.4,-17.5+i*8.6,8.85,-1.7,metal);A(2.4,.15,1.8,-17.5+i*8.6,9.13,-1.7,roofGray);}for(const a of [-1,1]){A(.22,5.5,.22,a*21.5,2.75,10.2,metal);A(.22,5.5,.22,a*8.2,2.75,10.2,metal);}
 const term=mergeStatic(terminal);term.position.set(airportX,.08,-132);scene.add(term);
 const hangar=new T.Group();box(19,7.3,15,0,3.65,0,metal,hangar);box(19.6,.25,15.7,0,7.45,0,roofGray,hangar);box(16.2,5.7,.17,0,3.05,7.59,roofGray,hangar);label3d(hangar,'АНГАР',6,1.1,0,6.52,7.7,'#527587');const hg=mergeStatic(hangar);hg.position.set(airportX+48,.08,-141);scene.add(hg);
-groundPad(airportX,-185,155,15,paved);for(let i=0;i<13;i++)box(4,.012,.22,airportX-69+i*11,.074,-185,marking);
-for(const a of [-1,1]){box(151,.012,.16,airportX,.075,-185+a*6.8,marking);for(let i=0;i<7;i++)box(4.2,.012,.65,airportX+a*69,.078,-185-4.8+i*1.6,marking);}
-groundPad(airportX,-169,126,6.3,asphalt);for(const x of [airportX-52,airportX+52])groundPad(x,-176,6.3,16,asphalt);
-for(const x of [airportX-24,airportX+24])box(.13,.012,21,x,.073,-156,plain(0xe4c64e));
+
+
+
+
 function aircraft(color){
  const g=new T.Group(),body=airportWhite,blue=plain(color),dark=plain(0x445963),win=plain(0x537a91,.35);
- const fus=mesh(new T.CapsuleGeometry(.95,12,6,12),body,0,1.9,0,g);fus.rotation.x=Math.PI/2;
- function wing(points,mat,y){const sh=new T.Shape();points.forEach(([x,z],i)=>i?sh.lineTo(x,z):sh.moveTo(x,z));sh.closePath();const geo=new T.ExtrudeGeometry(sh,{depth:.20,bevelEnabled:false});geo.rotateX(-Math.PI/2);mesh(geo,mat,0,y,0,g);}
+ const fusProfile=[[0,-7.2],[.25,-7.03],[.56,-6.76],[.81,-6.32],[.95,-5.7],[.98,-4.7],[.98,3.8],[.88,4.9],[.62,5.9],[.25,6.65],[.07,6.95],[0,7.02]];
+ const fus=mesh(new T.LatheGeometry(fusProfile.map(([r,y])=>new T.Vector2(r,y)),24),body,0,1.9,0,g);fus.rotation.x=Math.PI/2;
+ function wing(points,mat,y){const sh=new T.Shape();points.forEach(([x,z],i)=>i?sh.lineTo(x,-z):sh.moveTo(x,-z));sh.closePath();const geo=new T.ExtrudeGeometry(sh,{depth:.20,bevelEnabled:false});geo.rotateX(-Math.PI/2);mesh(geo,mat,0,y,0,g);}
  wing([[-.65,-2],[-7,-1],[-6,1],[-.65,3],[.65,3],[6,1],[7,-1],[.65,-2]],body,1.43);
  wing([[-.5,5],[-3.0,5.2],[-2.8,6.7],[2.8,6.7],[3,5.2],[.5,5]],blue,2.05);
  const fin=new T.Shape();fin.moveTo(0,0);fin.lineTo(2.8,0);fin.lineTo(2.45,2.5);fin.lineTo(1.25,2.4);fin.closePath();const fgeo=new T.ExtrudeGeometry(fin,{depth:.19,bevelEnabled:false});fgeo.rotateY(-Math.PI/2);mesh(fgeo,blue,0,2.1,3.8,g);
  for(const a of [-1,1]){const e=mesh(new T.CylinderGeometry(.55,.55,2.0,12),body,a*3.3,1.03,-.35,g);e.rotation.x=Math.PI/2;const n=mesh(new T.CylinderGeometry(.42,.42,.1,12),dark,a*3.3,1.03,-1.39,g);n.rotation.x=Math.PI/2;for(let i=0;i<11;i++)box(.065,.25,.32,a*.93,2.18,-4.6+i*.85,win,g);}
- box(1.15,.25,.27,0,2.25,-6.76,win,g);for(const x of [-.7,.7])mesh(new T.SphereGeometry(.23,8,6),dark,x,.25,1.3,g);mesh(new T.SphereGeometry(.20,8,6),dark,0,.22,-4.5,g);
+ for(const a of [-1,1]){const cockpit=box(.52,.25,.045,a*.30,2.41,-6.51,win,g);cockpit.rotation.y=a*.38;cockpit.rotation.x=-.30;const winglet=box(.10,.43,.65,a*6.9,1.70,-.82,blue,g);winglet.rotation.z=a*.12;}for(const x of [-.7,.7])mesh(new T.SphereGeometry(.23,8,6),dark,x,.25,1.3,g);mesh(new T.SphereGeometry(.20,8,6),dark,0,.22,-4.5,g);
  return mergeStatic(g);
 }
 const planeA=aircraft(0x4788ac),planeB=aircraft(0xc77755);planeA.position.set(airportX-24,.08,-156);planeB.position.set(airportX+24,.08,-156);planeA.rotation.y=Math.PI;planeB.rotation.y=Math.PI;scene.add(planeA,planeB);
 // Re-site the original terminal complex at a larger, separate airport site.
-const airportOldParts=scene.children.filter(o=>!airportFirst.has(o));
+const airportOldParts=scene.children.filter(o=>!airportFirst.has(o)&&o!==planeA&&o!==planeB);scene.remove(planeA,planeB);
 const airportAssembly=new T.Group();scene.add(airportAssembly);
 for(const o of airportOldParts){scene.remove(o);airportAssembly.add(o);o.position.x-=airportX;o.position.z-=airportZ;}
 airportAssembly.scale.set(2.15,1.45,2.1);airportAssembly.position.set(124,.04,-280);
@@ -500,14 +514,14 @@ for(let i=0;i<33;i++)box(17,.018,.25,runwayX-560+i*35,.08,runwayZ,marking);
 groundPad(runwayX,-366,1170,11,asphalt);
 for(let i=0;i<30;i++)box(13,.018,.14,runwayX-545+i*37,.08,-366,plain(0xe4c64e));
 for(const x of [-420,124,670]){groundPad(x,-385,11,39,asphalt);box(.15,.018,34,x,.08,-385,plain(0xe4c64e));}
-groundPad(124,-324,305,77,concrete);groundPad(124,-347,280,12,asphalt);
+groundPad(124,-304,305,112,concrete);box(280,.045,12,124,.055,-347,asphalt);groundPad(124,-241,113,34,concrete);
 for(const x of [30,100,170,240]){box(.17,.018,38,x,.08,-330,plain(0xe4c64e));box(6,.018,.17,x,.08,-313,marking);}
 routeRoad(103,-184,7,101);groundPad(124,-216,133,19,concrete);
 for(let i=0;i<19;i++){const x=65+i*6.4;box(.10,.018,4.9,x,.08,-215,marking);}
-const longPlane=aircraft(0x3f7798);longPlane.scale.set(2.20,2.15,2.25);longPlane.position.set(170,.08,-328);scene.add(longPlane);
-const regionalPlane=aircraft(0xc77755);regionalPlane.scale.set(1.75,1.72,1.8);regionalPlane.position.set(30,.08,-328);scene.add(regionalPlane);
+const longPlane=aircraft(0x3f7798);longPlane.scale.set(2.20,2.15,2.25);longPlane.position.set(160.55,.08,-290);longPlane.rotation.y=Math.PI;scene.add(longPlane);
+const regionalPlane=aircraft(0xc77755);regionalPlane.scale.set(1.75,1.72,1.8);regionalPlane.position.set(87.45,.08,-288);regionalPlane.rotation.y=Math.PI;scene.add(regionalPlane);
 // Extend land under the airport without replacing the existing river or city terrain.
-const airportGround=box(1450,.24,270,124,-.16,-381,grass);airportGround.castShadow=false;
+const airportGround=mesh(new T.PlaneGeometry(1450,270),grass,124,-.07,-381);airportGround.rotation.x=-Math.PI/2;airportGround.castShadow=false;
 // Vehicles: shaped body profiles, glazing, wheels, distinct cargo bodies and service markings.
 function vehicle(kind,color){
  const g=new T.Group(),paint=plain(color,.45,.12),glass=plain(0x52798c,.25,.10),rubber=plain(0x293034),hub=plain(0xadb9bd),head=plain(0xfff0cc,.3),tail=plain(0xba3e3d),whiteBody=plain(0xecefe9);
