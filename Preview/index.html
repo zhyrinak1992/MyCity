@@ -4,10 +4,10 @@
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fc8e5;color:#f7fcff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #afdfff66;background:linear-gradient(155deg,#416782,#163346);border-radius:13px;box-shadow:0 3px 10px #07203544}button:hover,button:focus-visible{background:linear-gradient(155deg,#369bd0,#1d608e);outline:2px solid #a9eaff}button:disabled{opacity:.5;cursor:default}#top{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:14px;pointer-events:none}.glass{background:linear-gradient(150deg,#254a61ed,#142e42f2);border:1px solid #aedcff77;border-radius:16px;box-shadow:0 5px 24px #0e294c40}#brand{padding:10px 17px;font-size:23px;font-weight:800;letter-spacing:-.7px}#title{padding:10px 15px;font-size:13px}#badge{margin-left:auto;background:#25465de8;padding:9px 13px;border-radius:12px;font-size:12px}#tools{position:absolute;right:12px;top:88px;display:grid;gap:8px}#tools button{width:47px;height:47px;font-size:24px}#catalog{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;width:min(760px,calc(100% - 24px));padding:10px}#catalog h2{font-size:16px;display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}#catalog h2 button{height:31px;padding:0 11px}#cards{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/4);overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}.card{scroll-snap-align:start;padding:4px;background:#edf5fa;color:#173c54;overflow:hidden;text-align:left;min-width:0}.card img:not([src]){display:none}.card img{display:block;width:100%;aspect-ratio:1.75;object-fit:cover;border-radius:9px}.card span{display:block;padding:7px 5px;font-weight:650;font-size:13px}.card.selected{outline:2px solid #54d4ff;background:#bfeaff}.hide{display:none!important}#status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(430px,90%);text-align:center;padding:22px;z-index:10}#status p{font-size:14px;line-height:1.5}#status a,#credits a{color:#a7e3ff}#progress{width:100%;accent-color:#5bd7ff}#credits{position:absolute;right:12px;top:90px;max-width:min(360px,calc(100% - 24px));padding:18px;z-index:9;font-size:13px;line-height:1.6}#credits button{float:right}#notice{position:absolute;bottom:15px;right:15px;max-width:230px;font-size:11px;color:#d9ebf6;background:#173248bc;border-radius:10px;padding:7px 10px;pointer-events:none}#fallback{max-width:100%;height:auto;border-radius:10px}
 @media(max-width:600px){#brand{font-size:19px;padding:9px 12px}#title{font-size:11px;padding:8px}#badge{display:none}#tools{top:68px;right:8px;gap:5px}#tools button{height:41px;width:41px;font-size:21px}#catalog{left:8px;bottom:8px;width:calc(100% - 16px);padding:7px}.card span{font-size:11px;padding:5px 2px}#cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.card{flex:0 0 42%;scroll-snap-align:start}#catalog h2{font-size:14px}#notice{display:none}}
 </style></head><body>
-<div id="top"><div class="glass" id="brand">🏙️ My City</div><div class="glass" id="title">Речной квартал · 07</div><div id="badge">Визуальный тест · ТЗ 2.199</div></div>
+<div id="top"><div class="glass" id="brand">🏙️ My City</div><div class="glass" id="title">Речной квартал · 07.1</div><div id="badge">Визуальный тест · ТЗ 2.200</div></div>
 <div id="tools"><button id="overview" title="Общий вид" aria-label="Общий вид">🏞️</button><button id="street" title="Приблизить к улице" aria-label="Приблизить к улице">👁️</button><button id="river" title="Набережная" aria-label="Набережная">🌊</button><button id="plus" aria-label="Приблизить">＋</button><button id="minus" aria-label="Отдалить">−</button><button id="info" aria-label="Информация">ⓘ</button></div>
 <div id="catalog" class="glass"><h2><span>🏡 Жилой квартал</span><button id="toggle" aria-expanded="true">Свернуть</button></h2><div id="cards"><button class="card" data-house="0"><img alt="" id="thumb0"><span>Дом с верандой</span></button><button class="card" data-house="1"><img alt="" id="thumb1"><span>Коттедж</span></button><button class="card" data-house="2"><img alt="" id="thumb2"><span>Городской дом</span></button><button class="card" data-house="3"><img alt="" id="thumb3"><span>Садовая вилла</span></button><button class="card" data-house="4"><img alt="" id="thumb4"><span>Дом с вальмовой крышей</span></button><button class="card" data-house="5"><img alt="" id="thumb5"><span>Угловой коттедж</span></button><button class="card" data-house="6"><img alt="" id="thumb6"><span>Городской дом с эркером</span></button><button class="card" data-house="7"><img alt="" id="thumb7"><span>Вилла с террасой</span></button></div></div>
-<div id="notice">Перетащите для вращения · колесо или два пальца — масштаб</div>
+<div id="notice">1 палец — карта · 2 пальца — поворот и масштаб · мышь — прежнее управление</div>
 <div class="glass hide" id="credits"><button id="closeInfo">×</button><b>Графический эксперимент</b><p>Исходные модели деревьев и транспорта — <a href="https://tevy.dev/models" target="_blank" rel="noopener">tevy (CC0)</a>. Четыре семейства жилья, восемь архитектурных вариантов, материалы и озеленение — экспериментальная геометрия My City. Старые модели сохранены в ресурсах. Текстуры — <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven (CC0)</a>. Отдельная сцена, не игровая сборка. Карточки переключают камеру; экономика, строительство, жители и интерьеры пока не подключены.</p><a href="sources.json" target="_blank">Источники файлов</a></div>
 <div class="glass" id="status"><h2>My City</h2><p id="load">Выбери режим просмотра квартала.</p><p><button id="lite" style="padding:12px;width:100%;margin-bottom:8px">Открыть 3D · лёгкий режим</button><button id="full" style="padding:12px;width:100%">Открыть 3D · высокое качество</button></p><p id="hint">Для iPhone рекомендуем лёгкий режим. Модели домов одинаковые.</p><progress id="progress" max="100" value="0"></progress><p id="err"></p></div>
 
@@ -412,6 +412,69 @@ document.getElementById('minus').onclick=()=>cam.isOrthographicCamera?view(cam.p
 document.getElementById('toggle').onclick=e=>{let hidden=document.getElementById('cards').classList.toggle('hide');e.currentTarget.textContent=hidden?'Развернуть':'Свернуть';e.currentTarget.setAttribute('aria-expanded',!hidden);};
 document.getElementById('info').onclick=()=>document.getElementById('credits').classList.toggle('hide');document.getElementById('closeInfo').onclick=()=>document.getElementById('credits').classList.add('hide');
 document.querySelectorAll('.card').forEach(el=>el.onclick=()=>houseView(+el.dataset.house));controls.addEventListener('start',()=>{desired=null;});
+// TOUCH200-01: independent touch handler, mouse/wheel remain native OrbitControls.
+const touchSurface=renderer.domElement, fingers=new Map(), touchRay=new T.Raycaster();
+const groundPlane=new T.Plane(V(0,1,0),0);
+let touchPrevious=null;
+function touchSnapshot(){
+ const list=[...fingers.values()];if(!list.length)return null;
+ if(list.length===1)return {n:1,x:list[0].x,y:list[0].y};
+ const a=list[0],b=list[1],dx=b.x-a.x,dy=b.y-a.y;
+ return {n:2,x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(12,Math.hypot(dx,dy)),angle:Math.atan2(dy,dx)};
+}
+function groundAt(x,y){
+ const r=touchSurface.getBoundingClientRect();
+ cam.updateMatrixWorld(true);
+ touchRay.setFromCamera(new T.Vector2((x-r.left)/Math.max(1,r.width)*2-1,1-(y-r.top)/Math.max(1,r.height)*2),cam);
+ return touchRay.ray.intersectPlane(groundPlane,V(0,0,0));
+}
+function moveMap(prev,next){
+ const a=groundAt(prev.x,prev.y),b=groundAt(next.x,next.y);
+ let delta;
+ if(a&&b&&a.distanceTo(b)<80){delta=a.sub(b);delta.y=0;}
+ else{
+  const right=V(1,0,0).applyQuaternion(cam.quaternion);right.y=0;right.normalize();
+  const forward=cam.getWorldDirection(V(0,0,0));forward.y=0;forward.normalize();
+  const span=cam.isOrthographicCamera?(cam.top-cam.bottom)/cam.zoom:2*cam.position.distanceTo(controls.target)*Math.tan(cam.fov*Math.PI/360)/cam.zoom;
+  const scale=span/Math.max(1,touchSurface.clientHeight);
+  delta=right.multiplyScalar((prev.x-next.x)*scale).add(forward.multiplyScalar((next.y-prev.y)*scale));
+ }
+ cam.position.add(delta);controls.target.add(delta);
+}
+function rotateZoom(prev,next){
+ const off=cam.position.clone().sub(controls.target),sphere=new T.Spherical().setFromVector3(off);
+ const twist=Math.atan2(Math.sin(next.angle-prev.angle),Math.cos(next.angle-prev.angle));
+ const dx=next.x-prev.x,dy=next.y-prev.y,ratio=T.MathUtils.clamp(next.d/prev.d,.78,1.28);
+ sphere.theta-=T.MathUtils.clamp(twist,-.24,.24)+dx*.0035;
+ sphere.phi=T.MathUtils.clamp(sphere.phi-dy*.0025,Math.max(.15,controls.minPolarAngle),controls.maxPolarAngle);
+ if(cam.isOrthographicCamera){cam.zoom=T.MathUtils.clamp(cam.zoom*Math.pow(ratio,.85),controls.minZoom,controls.maxZoom);cam.updateProjectionMatrix();}
+ else sphere.radius=T.MathUtils.clamp(sphere.radius/Math.pow(ratio,.85),controls.minDistance,controls.maxDistance);
+ cam.position.copy(controls.target).add(V(0,0,0).setFromSpherical(sphere));
+}
+function touchEvent(e){
+ if(e.pointerType!=='touch')return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(e.type==='pointerdown'){
+  desired=null;
+  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  try{touchSurface.setPointerCapture(e.pointerId);}catch(_){}
+  touchPrevious=touchSnapshot();return;
+ }
+ if(e.type==='pointermove'){
+  if(!fingers.has(e.pointerId))return;
+  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});const next=touchSnapshot(),prev=touchPrevious;touchPrevious=next;
+  if(!prev||!next||prev.n!==next.n)return;
+  if(next.n===1)moveMap(prev,next);else rotateZoom(prev,next);
+  controls.update();return;
+ }
+ fingers.delete(e.pointerId);touchPrevious=touchSnapshot();
+}
+for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])touchSurface.addEventListener(type,touchEvent,{capture:true,passive:false});
+function clearTouch(){fingers.clear();touchPrevious=null;}
+window.addEventListener('blur',clearTouch);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTouch();});
+// Read-only camera state for automated touch regression tests.
+window.__MYCITY_CAMERA_STATE__=()=>({target:controls.target.toArray(),offset:cam.position.clone().sub(controls.target).toArray(),zoom:cam.zoom,touchCount:fingers.size});
+
 addEventListener('resize',()=>{fitCamera(cam,innerWidth,innerHeight);renderer.setSize(innerWidth,innerHeight);});
 function thumbs(){
  const studio=new T.Scene();studio.background=new T.Color(0xcce0db);studio.add(new T.HemisphereLight(0xfff4e3,0x879a86,2.0));const l=new T.DirectionalLight(0xffedce,2.5);l.position.set(-5,9,7);studio.add(l);

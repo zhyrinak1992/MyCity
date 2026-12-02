@@ -1,4 +1,4 @@
-name: Test quarter 07 against TZ 2.199
+name: Test quarter 07.1 touch controls against TZ 2.200
 on:
   push:
     branches: ['preview/cc0-art-test']
@@ -24,7 +24,7 @@ jobs:
           const fs=require('fs');
           (async()=>{
             const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-angle=swiftshader','--enable-webgl']});
-            const page=await browser.newPage({viewport:{width:1360,height:820}});
+            const page=await browser.newPage({viewport:{width:1360,height:820},hasTouch:true});
             const errors=[];
             page.on('pageerror',e=>errors.push(String(e)));
             page.on('console',m=>{if(m.type()==='error')errors.push(m.text()+' '+m.location().url);});
@@ -47,6 +47,30 @@ jobs:
             await page.locator('#toggle').click({timeout:90000,noWaitAfter:true});
             if(!await page.locator('#cards').isHidden())throw new Error('Catalog did not collapse');
             await page.screenshot({path:'preview-check/mobile.png',timeout:45000});
+            await page.locator('#overview').click({timeout:90000,noWaitAfter:true});
+            await page.waitForTimeout(2100);
+            const cdp=await page.context().newCDPSession(page);
+            const state=()=>page.evaluate(()=>window.__MYCITY_CAMERA_STATE__());
+            const send=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
+            const p=(id,x,y)=>({id,x,y,radiusX:2,radiusY:2});
+            const dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
+            const a=await state();
+            await send('touchStart',[p(1,130,320)]);
+            await send('touchMove',[p(1,185,357)]);
+            await send('touchEnd',[]);
+            const b=await state();
+            if(dist(a.target,b.target)<.1||dist(a.offset,b.offset)>.03||Math.abs(a.zoom-b.zoom)>.001)throw new Error('One finger must pan only: '+JSON.stringify({a,b}));
+            await send('touchStart',[p(1,120,350),p(2,240,350)]);
+            await send('touchMove',[p(1,110,310),p(2,250,390)]);
+            const c=await state();
+            if(dist(b.offset,c.offset)<.2||Math.abs(b.zoom-c.zoom)<.01||dist(b.target,c.target)>.03)throw new Error('Two fingers must rotate and zoom without pan: '+JSON.stringify({b,c}));
+            await send('touchEnd',[p(1,110,310)]);
+            const d=await state();
+            await send('touchMove',[p(1,130,325)]);
+            await send('touchEnd',[]);
+            const e=await state();
+            if(dist(d.target,e.target)<.05||dist(d.offset,e.offset)>.03||Math.abs(d.zoom-e.zoom)>.001||e.touchCount!==0)throw new Error('Transition back to one finger failed: '+JSON.stringify({d,e}));
+            console.log('Touch regression passed: pan, rotate, pinch, finger transition');
             fs.writeFileSync('preview-check/result.json',JSON.stringify({result,errors,catalogCollapse:true},null,2));
             if(errors.length)throw new Error('Browser messages: '+JSON.stringify(errors));
             await browser.close();
