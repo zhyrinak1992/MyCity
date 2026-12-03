@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>My City — Живой город v2.205</title><link rel="icon" href="data:,">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>My City — Жильё и дворы · R01</title><link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fc8e5;color:#f7fcff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #afdfff66;background:linear-gradient(155deg,#416782,#163346);border-radius:13px;box-shadow:0 3px 10px #07203544}button:hover,button:focus-visible{background:linear-gradient(155deg,#369bd0,#1d608e);outline:2px solid #a9eaff}button:disabled{opacity:.5;cursor:default}#top{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:14px;pointer-events:none}.glass{background:linear-gradient(150deg,#254a61ed,#142e42f2);border:1px solid #aedcff77;border-radius:16px;box-shadow:0 5px 24px #0e294c40}#brand{padding:10px 17px;font-size:23px;font-weight:800;letter-spacing:-.7px}#title{padding:10px 15px;font-size:13px}#badge{margin-left:auto;background:#25465de8;padding:9px 13px;border-radius:12px;font-size:12px}#tools{position:absolute;right:12px;top:88px;display:grid;gap:8px}#tools button{width:47px;height:47px;font-size:24px}#catalog{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;width:min(760px,calc(100% - 24px));padding:10px}#catalog h2{font-size:16px;display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}#catalog h2 button{height:31px;padding:0 11px}#cards{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/4);overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}.card{scroll-snap-align:start;padding:4px;background:#edf5fa;color:#173c54;overflow:hidden;text-align:left;min-width:0}.card img:not([src]){display:none}.card img{display:block;width:100%;aspect-ratio:1.75;object-fit:cover;border-radius:9px}.card span{display:block;padding:7px 5px;font-weight:650;font-size:13px}.card.selected{outline:2px solid #54d4ff;background:#bfeaff}.hide{display:none!important}#status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(430px,90%);text-align:center;padding:22px;z-index:10}#status p{font-size:14px;line-height:1.5}#status a,#credits a{color:#a7e3ff}#progress{width:100%;accent-color:#5bd7ff}#credits{position:absolute;right:12px;top:90px;max-width:min(360px,calc(100% - 24px));padding:18px;z-index:9;font-size:13px;line-height:1.6}#credits button{float:right}#notice{position:absolute;bottom:15px;right:15px;max-width:230px;font-size:11px;color:#d9ebf6;background:#173248bc;border-radius:10px;padding:7px 10px;pointer-events:none}#fallback{max-width:100%;height:auto;border-radius:10px}
 @media(max-width:600px){#brand{font-size:19px;padding:9px 12px}#title{font-size:11px;padding:8px}#badge{display:none}#tools{top:68px;right:8px;gap:5px}#tools button{height:41px;width:41px;font-size:21px}#catalog{left:8px;bottom:8px;width:calc(100% - 16px);padding:7px}.card span{font-size:11px;padding:5px 2px}#cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.card{flex:0 0 42%;scroll-snap-align:start}#catalog h2{font-size:14px}#notice{display:none}}
 #districts{position:absolute;top:76px;left:12px;max-width:calc(100% - 78px);display:flex;gap:6px;overflow-x:auto;padding:3px;scrollbar-width:thin}#districts button{white-space:nowrap;padding:9px 11px;font-size:12px;flex-shrink:0}@media(max-width:600px){#districts{top:65px;left:7px;max-width:calc(100% - 56px)}#districts button{padding:7px 9px;font-size:11px}} html,body{position:fixed;inset:0;overscroll-behavior:none;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}body{height:100dvh;width:100vw}canvas{position:absolute;inset:0;touch-action:none;overscroll-behavior:none}#cards,#districts{touch-action:pan-x;overscroll-behavior-x:contain}button{touch-action:manipulation}#tools,#catalog,#districts,#top,#notice,#credits,#status{z-index:2}#status{z-index:10}body.map-only #districts,body.map-only #catalog,body.map-only #top,body.map-only #notice,body.map-only #tools button:not(#mapOnly){display:none!important}body.map-only #tools{top:max(12px,env(safe-area-inset-top))} </style></head><body>
-<div id="top"><div class="glass" id="brand">🏙️ My City</div><div class="glass" id="title">Живой город · 2.205</div><div id="badge">Визуальный тест · ТЗ 2.205</div></div>
+<div id="top"><div class="glass" id="brand">🏙️ My City</div><div class="glass" id="title">Жильё · R01</div><div id="badge">Визуальный тест · ТЗ 2.206</div></div>
 <div id="tools"><button id="mapOnly" title="Скрыть или вернуть интерфейс" aria-label="На всю карту">⛶</button><button id="overview" title="Общий вид" aria-label="Общий вид">🏞️</button><button id="street" title="Приблизить к улице" aria-label="Приблизить к улице">👁️</button><button id="river" title="Набережная" aria-label="Набережная">🌊</button><button id="plus" aria-label="Приблизить">＋</button><button id="minus" aria-label="Отдалить">−</button><button id="info" aria-label="Информация">ⓘ</button></div>
 <div id="districts" aria-label="Районы"><button data-zone="overview">🏡 Жильё</button><button data-zone="commerce">🛍️ Торговля</button><button data-zone="industry">📦 Склады</button><button data-zone="airport">✈️ Аэропорт</button><button data-zone="runway">🛫 Обе ВПП</button></div><div id="catalog" class="glass"><h2><span>🏡 Жилой квартал</span><button id="toggle" aria-expanded="true">Свернуть</button></h2><div id="cards"><button class="card" data-house="0"><img alt="" id="thumb0"><span>Дом с верандой</span></button><button class="card" data-house="1"><img alt="" id="thumb1"><span>Коттедж</span></button><button class="card" data-house="2"><img alt="" id="thumb2"><span>Городской дом</span></button><button class="card" data-house="3"><img alt="" id="thumb3"><span>Садовая вилла</span></button><button class="card" data-house="4"><img alt="" id="thumb4"><span>Дом с вальмовой крышей</span></button><button class="card" data-house="5"><img alt="" id="thumb5"><span>Угловой коттедж</span></button><button class="card" data-house="6"><img alt="" id="thumb6"><span>Городской дом с эркером</span></button><button class="card" data-house="7"><img alt="" id="thumb7"><span>Вилла с террасой</span></button><button class="card" data-house="8"><img alt="" id="thumb8"><span>Многоквартирный дом</span></button><button class="card" data-house="9"><img alt="" id="thumb9"><span>Таунхаусы</span></button></div></div>
 <div id="notice">1 палец — карта · 2 пальца — поворот и масштаб · мышь — прежнее управление</div>
-<div class="glass hide" id="credits"><button id="closeInfo">×</button><b>Графический эксперимент</b><p>Исходные модели деревьев и транспорта — <a href="https://tevy.dev/models" target="_blank" rel="noopener">tevy (CC0)</a>. Четыре семейства жилья, восемь архитектурных вариантов, материалы и озеленение — экспериментальная геометрия My City. Старые модели сохранены в ресурсах. Текстуры — <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven (CC0)</a>. Отдельная сцена, не игровая сборка. Карточки и кнопки районов переключают камеру. В версии 08 — визуальные прототипы торговых и производственных зданий, аэропорта, пешеходов и транспорта. Движение демонстрационное; экономика, полноценные маршруты, персональные истории и интерьеры ещё не подключены.</p><a href="sources.json" target="_blank">Источники файлов</a></div>
+<div class="glass hide" id="credits"><button id="closeInfo">×</button><b>Графический эксперимент</b><p>Исходные модели деревьев и транспорта — <a href="https://tevy.dev/models" target="_blank" rel="noopener">tevy (CC0)</a>. R01: шесть позиций каталога используют три готовые текстурированные модели домов из локальных ресурсов (tevy, CC0); четыре пока сохраняют прежнюю геометрию. Дворы доработаны. Художественный результат не утверждён. Текстуры — <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven (CC0)</a>. Отдельная сцена, не игровая сборка. Карточки и кнопки районов переключают камеру. В версии 08 — визуальные прототипы торговых и производственных зданий, аэропорта, пешеходов и транспорта. Движение демонстрационное; экономика, полноценные маршруты, персональные истории и интерьеры ещё не подключены.</p><a href="sources.json" target="_blank">Источники файлов</a></div>
 <div class="glass" id="status"><h2>My City</h2><p id="load">Выбери режим просмотра квартала.</p><p><button id="lite" style="padding:12px;width:100%;margin-bottom:8px">Открыть 3D · лёгкий режим</button><button id="full" style="padding:12px;width:100%">Открыть 3D · высокое качество</button></p><p id="hint">Для iPhone рекомендуем лёгкий режим. Модели домов одинаковые.</p><progress id="progress" max="100" value="0"></progress><p id="err"></p></div>
 
 <script>
@@ -55,6 +55,12 @@ async function model(name){const result=await gltf.loadAsync('models/'+name+'.gl
 const [house,cottage,timber,tree,orchard,car,grass,asphalt,stone]=await (async()=>{const out=[];for(const name of ['house','cottage','timber','tree','orchard','car']){load.textContent='Загрузка модели: '+name;out.push(await model(name));}for(const [id,color] of [['grass',0xffffff],['asphalt',0xb7bdc2],['stone',0xded7c7]]){load.textContent='Загрузка текстуры: '+id;out.push(await mat(id,color,1,.95));}return out;})();
 // Preserve textured geometry while softening photographic surface response.
 function artMaterials(root,tint){const cache=new Map();root.traverse(o=>{if(!o.isMesh)return;const modify=m=>{if(!m)return m;if(cache.has(m))return cache.get(m);const n=m.clone();if(n.color)n.color.multiply(new T.Color(tint));if(n.normalScale)n.normalScale.multiplyScalar(.52);if('roughness' in n)n.roughness=Math.max(.72,n.roughness);if('metalness' in n)n.metalness*=.35;cache.set(m,n);return n;};o.material=Array.isArray(o.material)?o.material.map(modify):modify(o.material);});}
+// R01: use the already bundled authored textured models at their original material response.
+const residentialAssets=[house,cottage,timber].map(src=>{
+ const copy=src.clone(true),mats=new Map();
+ copy.traverse(o=>{if(!o.isMesh)return;const keep=m=>{if(!m)return m;if(!mats.has(m)){const n=m.clone();if(n.map)n.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());mats.set(m,n);}return mats.get(m);};o.material=Array.isArray(o.material)?o.material.map(keep):keep(o.material);});
+ return copy;
+});
 artMaterials(house,0xffebce);artMaterials(cottage,0xffe2cb);artMaterials(timber,0xf5eddf);artMaterials(tree,0xdaf4c2);artMaterials(orchard,0xe3f5cf);
 for(const root of [tree,orchard])root.traverse(o=>{if(!o.isMesh)return;for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m && /leaves/i.test(m.name)){m.color.set(0xc9f0a2);m.roughness=.92;m.side=T.DoubleSide;if(m.alphaTest>0)m.alphaTest=.38;}});
 // Fine lawn texture: dense short strands rather than the previous coarse path texture.
@@ -342,7 +348,19 @@ function rowHomesModel(){
  B(1.05,2.18,.16,x-.88,1.36,3.27,plain([0x486b62,0x596e89,0x80584e][i]));B(1.45,.17,.8,x-.88,2.65,3.54,trim);B(.09,h,.09,x+w/2-.08,h/2+.25,3.31,base);B(.14,.55,.09,x-.28,1.60,3.32,trim);B(1.4,.15,.65,x-.88,.17,3.65,base);
  }return mergeStatic(g);
 }
-const types=[...configs.map(makeHouse),...Array.from({length:4},(_,i)=>alternateHouse(i)),apartmentModel(),rowHomesModel()];
+const originalTypes=[...configs.map(makeHouse),...Array.from({length:4},(_,i)=>alternateHouse(i)),apartmentModel(),rowHomesModel()];
+// Keep all ten catalog entries and footprints; six positions test the three authored source meshes.
+const types=[residentialAssets[0],residentialAssets[1],residentialAssets[2],originalTypes[3],residentialAssets[0],residentialAssets[1],residentialAssets[2],originalTypes[7],originalTypes[8],originalTypes[9]];
+const authoredSlots=new Set([0,1,2,4,5,6]);
+function residentialModel(type,height){
+ const root=prepareModel(types[type],height);
+ if(authoredSlots.has(type)){
+  root.updateMatrixWorld(true);const size=new T.Box3().setFromObject(root).getSize(V(0,0,0));
+  const fit=Math.min(1,14.4/Math.max(.01,size.x),12.8/Math.max(.01,size.z));
+  root.scale.setScalar(fit);
+ }
+ return root;
+}
 // Same building families and comparable scale; varied silhouettes interleaved along the existing street.
 const lots=[[-128,8,12.0],[-104,9,10.5],[-80,4,7.8],[-59,2,9.7],[-37,0,7.8],[-17,5,9.0],[12,3,10.5],[35,6,10.3],[57,1,8.7],[80,7,10.5]];
 
@@ -352,17 +370,21 @@ const shadeCtx=shadeCanvas.getContext('2d');const shadeGradient=shadeCtx.createR
 const shadowTex=new T.CanvasTexture(shadeCanvas);const contactMat=new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});
 function contact(x,z,w,d){const m=new T.Mesh(new T.PlaneGeometry(w,d),contactMat);m.rotation.x=-Math.PI/2;m.position.set(x,.004,z);scene.add(m);}
 const plantBatches={stem:[],leaf:[],petal:[],center:[],shrub:[],blade:[]};
-const focus=[];for(let i=0;i<lots.length;i++){const [x,type,h]=lots[i],z=road(x)-18.9;const obj=place(types[type],h,x,z,0);if(!focus[type])focus[type]={x,z,h};
+const focus=[];const residentialLots=[];
+for(let i=0;i<lots.length;i++){const [x,type,h]=lots[i],z=road(x)-18.9;
+ const obj=residentialModel(type,h);obj.position.set(x,0,z);scene.add(obj);
+ residentialLots.push({obj,type,x,z});
+ if(!focus[type])focus[type]={x,z,h};
  const bounds=new T.Box3().setFromObject(obj);const sz=bounds.getSize(V(0,0,0));contact(x,z,sz.x*1.6,sz.z*1.6);
  // paved path and modest garden edges; each is in front of the actual model.
- const front=Math.min(12,Math.max(4,bounds.max.z-z));
+ const front=Math.max(2,bounds.max.z-z);
  const pathStart=z+front+.2,pathEnd=road(x)-6.3;
  if(pathEnd>pathStart)box(1.65,.075,pathEnd-pathStart,x,.055,(pathStart+pathEnd)/2,stone);
- const plotWidth=Math.min(18,Math.max(12,sz.x+3.4));
+ const plotWidth=Math.min(19,Math.max(12,sz.x+4.0));
  const lawnMat=grass.clone();lawnMat.color.set(i%2?0xf0f6e5:0xffffe9);lawnMat.map=lawnTexture.clone();lawnMat.map.repeat.set(plotWidth/5,Math.max(6,pathEnd-z+4)/5);lawnMat.map.needsUpdate=true;lawnShade(lawnMat);
  const lawn=mesh(new T.PlaneGeometry(plotWidth,Math.max(6,pathEnd-z+5)),lawnMat,x,-.027,(z+pathEnd-5)/2);lawn.rotation.x=-Math.PI/2;
- for(let j=0;j<2;j++){let sx=x+(j?1:-1)*(plotWidth/2-.6);for(let k=0;k<4;k++)shrub(sx,z+4+k*1.25,.62,i*20+j*4+k);}
- for(let j=0;j<4;j++){let fx=x-plotWidth*.38+j*plotWidth*.25; if(Math.abs(fx-x)>1.05)flowerBed(fx,Math.min(pathEnd-1,z+front+1.1),1.6,.85,i*17+j);}
+ for(let j=0;j<2;j++){let sx=x+(j?1:-1)*(plotWidth/2-.6);for(let k=0;k<4;k++){const pz=z+front+.75+k*.82;if(pz<pathEnd-.6)shrub(sx,pz,.48+(k%2)*.12,i*20+j*4+k);}}
+ for(let j=0;j<4;j++){let fx=x-plotWidth*.38+j*plotWidth*.25;const fz=Math.min(pathEnd-1,z+front+1.1);if(Math.abs(fx-x)>1.05&&fz>bounds.max.z+.45)flowerBed(fx,fz,1.35,.72,i*17+j);}
  // Defined individual front gardens, entrance gates and path paving joints.
  const frontage=pathEnd-1.0, gateWidth=2.2, fenceMat=plain(i%3===0?0xc2b7a2:0x687a67), pillarMat=plain(0xc9bca5), jointMat=plain(0xaca89b);
  const frontageGroup=new T.Group();
@@ -375,8 +397,23 @@ const focus=[];for(let i=0;i<lots.length;i++){const [x,type,h]=lots[i],z=road(x)
  }
  if(pathEnd>pathStart+.8){for(let j=0;j<Math.floor((pathEnd-pathStart)/.62);j++)box(1.63,.012,.025,x,.099,pathStart+.31+j*.62,jointMat,frontageGroup);}
  const mailbox=plain(i%2?0x526d7c:0x64785e);box(.075,.76,.075,x+1.48,.42,frontage-.32,mailbox,frontageGroup);box(.36,.24,.25,x+1.48,.87,frontage-.32,mailbox,frontageGroup);
- scene.add(mergeStatic(frontageGroup));
-
+ // Different yard uses rather than identical decorative squares.
+ const garden=new T.Group();
+ const sideX=x+(i%2?1:-1)*(plotWidth/2-1.6),yardZ=Math.min(pathEnd-2.0,bounds.max.z+2.1);
+ if(yardZ>bounds.max.z+.65){
+  if(i%3===0){ // sitting area
+   box(2.5,.07,2.4,sideX,.045,yardZ,stone,garden);
+   mesh(new T.CylinderGeometry(.56,.56,.11,20),wood,sideX,.82,yardZ,garden);
+   mesh(new T.CylinderGeometry(.065,.09,.75,12),rail,sideX,.42,yardZ,garden);
+   for(const a of [-1,1]){box(.5,.10,.46,sideX+a*.83,.45,yardZ,wood,garden);box(.10,.51,.46,sideX+a*1.06,.73,yardZ,wood,garden);for(const q of [-1,1])box(.065,.44,.065,sideX+a*.83,.23,yardZ+q*.17,rail,garden);}
+  }else if(i%3===1){ // planted borders
+   for(let j=0;j<2;j++){box(1.4,.15,.65,sideX,.08,yardZ+j*.85,wood,garden);flowerBed(sideX,yardZ+j*.85,1.20,.50,i*30+j);}
+  }else{ // bicycle parking
+   for(const a of [-1,1]){const wheel=mesh(new T.TorusGeometry(.33,.034,8,24),rail,sideX+a*.48,.36,yardZ,garden);}
+   const frame=box(.85,.055,.055,sideX,.62,yardZ,rail,garden);frame.rotation.z=.12;box(.07,.53,.07,sideX+.39,.58,yardZ,rail,garden);box(.32,.055,.11,sideX-.22,.76,yardZ,wood,garden);
+  }
+ }
+ scene.add(mergeStatic(frontageGroup));scene.add(mergeStatic(garden));
 }
 function seeded(i){const v=Math.sin(i*12.9898+78.233)*43758.5453;return v-Math.floor(v);}
 function flowerBed(x,z,w,d,seed){
@@ -702,6 +739,7 @@ function revealNearby(dt){
  for(const c of cutaways){c.shell.getWorldPosition(worldCenter);const d=Math.hypot(worldCenter.x-controls.target.x,worldCenter.z-controls.target.z);if(zoom>=c.zoom&&d<c.radius*1.5&&d<best){best=d;chosen=c;}}
  for(const c of cutaways){const want=c===chosen?1:0;c.alpha=T.MathUtils.lerp(c.alpha,want,Math.min(1,dt*7));c.shell.visible=c.alpha<.98;c.inside.visible=c.alpha>.08;for(const m of c.mats){const opaque=c.alpha<.02;if(m.transparent===opaque){m.transparent=!opaque;m.depthWrite=opaque;m.needsUpdate=true;}m.opacity=opaque?1:1-c.alpha;}}
 }
+window.__MYCITY_RESIDENTIAL_STATE__=()=>({revision:'R01',lots:residentialLots.length,authored:residentialLots.filter(x=>authoredSlots.has(x.type)).length,types:types.length});
 window.__MYCITY_AIRPORT_STATE__=()=>({flightTime,planes:paths.map(f=>({stage:f.stage,runway:f.runway,x:f.plane.position.x,y:f.plane.position.y,z:f.plane.position.z})),cutaways:cutaways.length,open:cutaways.filter(c=>c.alpha>.5).length});
 
 flushPlants();
@@ -723,7 +761,7 @@ function view(pos,target,zoom=cam.zoom,streetMode=cam.isPerspectiveCamera){
  desired={start:performance.now(),duration:Math.min(1700,Math.max(850,850+Math.abs(endSphere.theta-startSphere.theta)*250)),fromTarget:controls.target.clone(),target:target.clone(),from:startSphere,to:endSphere,fromZoom:cam.zoom,zoom:Math.max(.075,Math.min(6,zoom))};
 }
 function go(name){view(...views[name]);}
-function houseView(i){const f=focus[i];if(!f)return;view(V(f.x+44,f.h+65,f.z+54),V(f.x,f.h*.45,f.z),3.35,false);document.querySelectorAll('.card').forEach((el,k)=>el.classList.toggle('selected',k===i));}
+function houseView(i){const f=focus[i];if(!f)return;const close=Math.min(6,Math.max(3.35,(cam.isOrthographicCamera?(cam.top-cam.bottom):112)/25));view(V(f.x+26,f.h+22,f.z+32),V(f.x,f.h*.43,f.z),close,false);document.querySelectorAll('.card').forEach((el,k)=>el.classList.toggle('selected',k===i));}
 for(const name of ['overview','street','river'])document.getElementById(name).onclick=()=>go(name);document.querySelectorAll('[data-zone]').forEach(el=>el.onclick=()=>go(el.dataset.zone));
 document.getElementById('plus').onclick=()=>cam.isOrthographicCamera?view(cam.position.clone(),controls.target.clone(),cam.zoom*1.35):view(controls.target.clone().add(cam.position.clone().sub(controls.target).multiplyScalar(.72)),controls.target.clone());
 document.getElementById('minus').onclick=()=>cam.isOrthographicCamera?view(cam.position.clone(),controls.target.clone(),cam.zoom/1.35):view(controls.target.clone().add(cam.position.clone().sub(controls.target).multiplyScalar(1.35)),controls.target.clone());
@@ -800,7 +838,7 @@ function thumbs(){
  const preview=new T.OrthographicCamera(-9.8,9.8,5.7,-5.7,.1,100);
  let i=0;
  function one(){if(i>=types.length)return;if(document.hidden){setTimeout(one,300);return;}
- const oldSize=renderer.getSize(new T.Vector2()),oldRatio=renderer.getPixelRatio();const obj=prepareModel(types[i],7.6);studio.add(obj);const bounds=new T.Box3().setFromObject(obj),size=bounds.getSize(V(0,0,0));const span=Math.max(11.4,size.x*.95,size.z*.95);preview.top=span/2;preview.bottom=-span/2;preview.left=-span*300/174/2;preview.right=span*300/174/2;preview.updateProjectionMatrix();preview.position.set(13,11,16);preview.lookAt(0,3.6,0);
+ const oldSize=renderer.getSize(new T.Vector2()),oldRatio=renderer.getPixelRatio();const obj=residentialModel(i,7.6);studio.add(obj);const bounds=new T.Box3().setFromObject(obj),size=bounds.getSize(V(0,0,0));const span=Math.max(11.4,size.x*.95,size.z*.95);preview.top=span/2;preview.bottom=-span/2;preview.left=-span*300/174/2;preview.right=span*300/174/2;preview.updateProjectionMatrix();preview.position.set(13,11,16);preview.lookAt(0,3.6,0);
  try{renderer.setPixelRatio(1);renderer.setSize(300,174,false);renderer.render(studio,preview);document.getElementById('thumb'+i).src=renderer.domElement.toDataURL('image/jpeg',.88);}
  finally{studio.remove(obj);renderer.setPixelRatio(oldRatio);renderer.setSize(oldSize.x,oldSize.y,false);renderer.render(scene,cam);}
  i++;setTimeout(one,220);
