@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>My City — Живой город v2.204.1</title><link rel="icon" href="data:,">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>My City — Живой город v2.205</title><link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fc8e5;color:#f7fcff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #afdfff66;background:linear-gradient(155deg,#416782,#163346);border-radius:13px;box-shadow:0 3px 10px #07203544}button:hover,button:focus-visible{background:linear-gradient(155deg,#369bd0,#1d608e);outline:2px solid #a9eaff}button:disabled{opacity:.5;cursor:default}#top{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:14px;pointer-events:none}.glass{background:linear-gradient(150deg,#254a61ed,#142e42f2);border:1px solid #aedcff77;border-radius:16px;box-shadow:0 5px 24px #0e294c40}#brand{padding:10px 17px;font-size:23px;font-weight:800;letter-spacing:-.7px}#title{padding:10px 15px;font-size:13px}#badge{margin-left:auto;background:#25465de8;padding:9px 13px;border-radius:12px;font-size:12px}#tools{position:absolute;right:12px;top:88px;display:grid;gap:8px}#tools button{width:47px;height:47px;font-size:24px}#catalog{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;width:min(760px,calc(100% - 24px));padding:10px}#catalog h2{font-size:16px;display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}#catalog h2 button{height:31px;padding:0 11px}#cards{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/4);overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}.card{scroll-snap-align:start;padding:4px;background:#edf5fa;color:#173c54;overflow:hidden;text-align:left;min-width:0}.card img:not([src]){display:none}.card img{display:block;width:100%;aspect-ratio:1.75;object-fit:cover;border-radius:9px}.card span{display:block;padding:7px 5px;font-weight:650;font-size:13px}.card.selected{outline:2px solid #54d4ff;background:#bfeaff}.hide{display:none!important}#status{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(430px,90%);text-align:center;padding:22px;z-index:10}#status p{font-size:14px;line-height:1.5}#status a,#credits a{color:#a7e3ff}#progress{width:100%;accent-color:#5bd7ff}#credits{position:absolute;right:12px;top:90px;max-width:min(360px,calc(100% - 24px));padding:18px;z-index:9;font-size:13px;line-height:1.6}#credits button{float:right}#notice{position:absolute;bottom:15px;right:15px;max-width:230px;font-size:11px;color:#d9ebf6;background:#173248bc;border-radius:10px;padding:7px 10px;pointer-events:none}#fallback{max-width:100%;height:auto;border-radius:10px}
 @media(max-width:600px){#brand{font-size:19px;padding:9px 12px}#title{font-size:11px;padding:8px}#badge{display:none}#tools{top:68px;right:8px;gap:5px}#tools button{height:41px;width:41px;font-size:21px}#catalog{left:8px;bottom:8px;width:calc(100% - 16px);padding:7px}.card span{font-size:11px;padding:5px 2px}#cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.card{flex:0 0 42%;scroll-snap-align:start}#catalog h2{font-size:14px}#notice{display:none}}
 #districts{position:absolute;top:76px;left:12px;max-width:calc(100% - 78px);display:flex;gap:6px;overflow-x:auto;padding:3px;scrollbar-width:thin}#districts button{white-space:nowrap;padding:9px 11px;font-size:12px;flex-shrink:0}@media(max-width:600px){#districts{top:65px;left:7px;max-width:calc(100% - 56px)}#districts button{padding:7px 9px;font-size:11px}} html,body{position:fixed;inset:0;overscroll-behavior:none;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}body{height:100dvh;width:100vw}canvas{position:absolute;inset:0;touch-action:none;overscroll-behavior:none}#cards,#districts{touch-action:pan-x;overscroll-behavior-x:contain}button{touch-action:manipulation}#tools,#catalog,#districts,#top,#notice,#credits,#status{z-index:2}#status{z-index:10}body.map-only #districts,body.map-only #catalog,body.map-only #top,body.map-only #notice,body.map-only #tools button:not(#mapOnly){display:none!important}body.map-only #tools{top:max(12px,env(safe-area-inset-top))} </style></head><body>
-<div id="top"><div class="glass" id="brand">🏙️ My City</div><div class="glass" id="title">Живой город · 2.204.1</div><div id="badge">Визуальный тест · ТЗ 2.204</div></div>
+<div id="top"><div class="glass" id="brand">🏙️ My City</div><div class="glass" id="title">Живой город · 2.205</div><div id="badge">Визуальный тест · ТЗ 2.205</div></div>
 <div id="tools"><button id="mapOnly" title="Скрыть или вернуть интерфейс" aria-label="На всю карту">⛶</button><button id="overview" title="Общий вид" aria-label="Общий вид">🏞️</button><button id="street" title="Приблизить к улице" aria-label="Приблизить к улице">👁️</button><button id="river" title="Набережная" aria-label="Набережная">🌊</button><button id="plus" aria-label="Приблизить">＋</button><button id="minus" aria-label="Отдалить">−</button><button id="info" aria-label="Информация">ⓘ</button></div>
-<div id="districts" aria-label="Районы"><button data-zone="overview">🏡 Жильё</button><button data-zone="commerce">🛍️ Торговля</button><button data-zone="industry">📦 Склады</button><button data-zone="airport">✈️ Аэропорт</button><button data-zone="runway">🛫 Вся полоса</button></div><div id="catalog" class="glass"><h2><span>🏡 Жилой квартал</span><button id="toggle" aria-expanded="true">Свернуть</button></h2><div id="cards"><button class="card" data-house="0"><img alt="" id="thumb0"><span>Дом с верандой</span></button><button class="card" data-house="1"><img alt="" id="thumb1"><span>Коттедж</span></button><button class="card" data-house="2"><img alt="" id="thumb2"><span>Городской дом</span></button><button class="card" data-house="3"><img alt="" id="thumb3"><span>Садовая вилла</span></button><button class="card" data-house="4"><img alt="" id="thumb4"><span>Дом с вальмовой крышей</span></button><button class="card" data-house="5"><img alt="" id="thumb5"><span>Угловой коттедж</span></button><button class="card" data-house="6"><img alt="" id="thumb6"><span>Городской дом с эркером</span></button><button class="card" data-house="7"><img alt="" id="thumb7"><span>Вилла с террасой</span></button><button class="card" data-house="8"><img alt="" id="thumb8"><span>Многоквартирный дом</span></button><button class="card" data-house="9"><img alt="" id="thumb9"><span>Таунхаусы</span></button></div></div>
+<div id="districts" aria-label="Районы"><button data-zone="overview">🏡 Жильё</button><button data-zone="commerce">🛍️ Торговля</button><button data-zone="industry">📦 Склады</button><button data-zone="airport">✈️ Аэропорт</button><button data-zone="runway">🛫 Обе ВПП</button></div><div id="catalog" class="glass"><h2><span>🏡 Жилой квартал</span><button id="toggle" aria-expanded="true">Свернуть</button></h2><div id="cards"><button class="card" data-house="0"><img alt="" id="thumb0"><span>Дом с верандой</span></button><button class="card" data-house="1"><img alt="" id="thumb1"><span>Коттедж</span></button><button class="card" data-house="2"><img alt="" id="thumb2"><span>Городской дом</span></button><button class="card" data-house="3"><img alt="" id="thumb3"><span>Садовая вилла</span></button><button class="card" data-house="4"><img alt="" id="thumb4"><span>Дом с вальмовой крышей</span></button><button class="card" data-house="5"><img alt="" id="thumb5"><span>Угловой коттедж</span></button><button class="card" data-house="6"><img alt="" id="thumb6"><span>Городской дом с эркером</span></button><button class="card" data-house="7"><img alt="" id="thumb7"><span>Вилла с террасой</span></button><button class="card" data-house="8"><img alt="" id="thumb8"><span>Многоквартирный дом</span></button><button class="card" data-house="9"><img alt="" id="thumb9"><span>Таунхаусы</span></button></div></div>
 <div id="notice">1 палец — карта · 2 пальца — поворот и масштаб · мышь — прежнее управление</div>
 <div class="glass hide" id="credits"><button id="closeInfo">×</button><b>Графический эксперимент</b><p>Исходные модели деревьев и транспорта — <a href="https://tevy.dev/models" target="_blank" rel="noopener">tevy (CC0)</a>. Четыре семейства жилья, восемь архитектурных вариантов, материалы и озеленение — экспериментальная геометрия My City. Старые модели сохранены в ресурсах. Текстуры — <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven (CC0)</a>. Отдельная сцена, не игровая сборка. Карточки и кнопки районов переключают камеру. В версии 08 — визуальные прототипы торговых и производственных зданий, аэропорта, пешеходов и транспорта. Движение демонстрационное; экономика, полноценные маршруты, персональные истории и интерьеры ещё не подключены.</p><a href="sources.json" target="_blank">Источники файлов</a></div>
 <div class="glass" id="status"><h2>My City</h2><p id="load">Выбери режим просмотра квартала.</p><p><button id="lite" style="padding:12px;width:100%;margin-bottom:8px">Открыть 3D · лёгкий режим</button><button id="full" style="padding:12px;width:100%">Открыть 3D · высокое качество</button></p><p id="hint">Для iPhone рекомендуем лёгкий режим. Модели домов одинаковые.</p><progress id="progress" max="100" value="0"></progress><p id="err"></p></div>
@@ -479,8 +479,15 @@ label3d(terminal,'MY CITY • АЭРОПОРТ',24,1.5,0,7.4,8.1,'#426f86');A(4.
 for(const x of [-17,17]){A(3.2,2.5,10,x,3.8,-12.1,airportWhite);A(2.85,1.7,.12,x,3.9,-17.2,signGlass);A(3.5,.25,10.3,x,5.1,-12.1,roofGray);}
 A(3.2,12,3.2,27,6,1,airportWhite);A(5.4,2.8,5.4,27,13.2,1,signGlass);A(5.7,.45,5.7,27,14.8,1,airportBlue);A(.16,2,.16,27,15.95,1,metal);
 for(let i=0;i<15;i++){let x=-21.8+i*3.1;A(.13,5.6,.18,x,3.35,7.83,airportWhite);A(.13,3.6,.15,x,4.1,-7.82,airportWhite);}for(let i=0;i<5;i++){A(3.1,.42,2.4,-17.5+i*8.6,8.85,-1.7,metal);A(2.4,.15,1.8,-17.5+i*8.6,9.13,-1.7,roofGray);}for(const a of [-1,1]){A(.22,5.5,.22,a*21.5,2.75,10.2,metal);A(.22,5.5,.22,a*8.2,2.75,10.2,metal);}
+// Curved roof over the terminal entrance and a glazed central concourse.
+const canopyShape=new T.Shape();canopyShape.moveTo(-8.9,0);canopyShape.quadraticCurveTo(0,4.6,8.9,0);canopyShape.lineTo(8.9,-.22);canopyShape.quadraticCurveTo(0,4.36,-8.9,-.22);canopyShape.closePath();
+const canopyGeo=new T.ExtrudeGeometry(canopyShape,{depth:48,bevelEnabled:false,curveSegments:18});canopyGeo.rotateY(Math.PI/2);mesh(canopyGeo,airportWhite,-24,8.7,0,terminal);
+for(let i=0;i<15;i++){const x=-21+i*3;A(2.78,1.8,.12,x,1.24,7.83,signGlass);A(.13,5.2,.25,x-1.42,3.8,7.95,metal);A(2.78,.13,.20,x,2.4,7.97,metal);}
+for(const x of [-18,-9,9,18]){A(.34,3.45,.34,x,1.78,10.6,metal);A(7.7,.16,2.2,x,3.6,10.4,roofGray);}
+for(const a of [-1,1]){A(.20,6.7,14.7,a*23.1,3.8,0,airportBlue);for(let i=0;i<5;i++){A(.24,4.1,2.25,a*23.2,3.7,-5.7+i*2.7,signGlass);}}
 const term=mergeStatic(terminal);term.position.set(airportX,.08,-132);scene.add(term);
-const hangar=new T.Group();box(19,7.3,15,0,3.65,0,metal,hangar);box(19.6,.25,15.7,0,7.45,0,roofGray,hangar);box(16.2,5.7,.17,0,3.05,7.59,roofGray,hangar);label3d(hangar,'АНГАР',6,1.1,0,6.52,7.7,'#527587');const hg=mergeStatic(hangar);hg.position.set(airportX+48,.08,-141);scene.add(hg);
+const hangar=new T.Group();box(19,7.3,15,0,3.65,0,metal,hangar);box(19.6,.25,15.7,0,7.45,0,roofGray,hangar);box(16.2,5.7,.17,0,3.05,7.59,roofGray,hangar);label3d(hangar,'АНГАР',6,1.1,0,6.52,7.7,'#527587');for(let i=0;i<15;i++){box(.10,5.7,.12,-7.7+i*1.1,3.05,7.74,metal,hangar);}for(let i=0;i<6;i++)box(.12,1.6,1.8,-9.6,4.9,-5.8+i*2.2,signGlass,hangar);for(const x of [-6,0,6])box(3.2,.20,7,x,7.67,0,signGlass,hangar);
+const hg=mergeStatic(hangar);hg.position.set(airportX+48,.08,-141);scene.add(hg);
 
 
 
@@ -488,13 +495,18 @@ const hangar=new T.Group();box(19,7.3,15,0,3.65,0,metal,hangar);box(19.6,.25,15.
 function aircraft(color){
  const g=new T.Group(),body=airportWhite,blue=plain(color),dark=plain(0x445963),win=plain(0x537a91,.35);
  const fusProfile=[[0,-7.2],[.25,-7.03],[.56,-6.76],[.81,-6.32],[.95,-5.7],[.98,-4.7],[.98,3.8],[.88,4.9],[.62,5.9],[.25,6.65],[.07,6.95],[0,7.02]];
- const fus=mesh(new T.LatheGeometry(fusProfile.map(([r,y])=>new T.Vector2(r,y)),24),body,0,1.9,0,g);fus.rotation.x=Math.PI/2;
+ const fus=mesh(new T.LatheGeometry(fusProfile.map(([r,y])=>new T.Vector2(r,y)),48),body,0,1.9,0,g);fus.rotation.x=Math.PI/2;
  function wing(points,mat,y){const sh=new T.Shape();points.forEach(([x,z],i)=>i?sh.lineTo(x,-z):sh.moveTo(x,-z));sh.closePath();const geo=new T.ExtrudeGeometry(sh,{depth:.20,bevelEnabled:false});geo.rotateX(-Math.PI/2);mesh(geo,mat,0,y,0,g);}
  wing([[-.75,-2.5],[-7.4,1.1],[-7.35,1.65],[-3.4,1.45],[-.75,3.15],[.75,3.15],[3.4,1.45],[7.35,1.65],[7.4,1.1],[.75,-2.5]],body,1.43);
  wing([[-.5,5],[-3.0,5.2],[-2.8,6.7],[2.8,6.7],[3,5.2],[.5,5]],blue,2.05);
  const fin=new T.Shape();fin.moveTo(0,0);fin.lineTo(2.8,0);fin.lineTo(2.45,2.5);fin.lineTo(1.25,2.4);fin.closePath();const fgeo=new T.ExtrudeGeometry(fin,{depth:.19,bevelEnabled:false});fgeo.rotateY(-Math.PI/2);mesh(fgeo,blue,0,2.1,3.8,g);
- for(const a of [-1,1]){const e=mesh(new T.CylinderGeometry(.55,.55,2.0,12),body,a*3.3,1.03,-.35,g);e.rotation.x=Math.PI/2;const n=mesh(new T.CylinderGeometry(.42,.42,.1,12),dark,a*3.3,1.03,-1.39,g);n.rotation.x=Math.PI/2;for(let i=0;i<14;i++)box(.075,.23,.25,a*.95,2.20,-4.6+i*.61,win,g);for(const z of [-5.2,3.7]){box(.073,.86,.54,a*.94,1.98,z,blue,g);box(.078,.19,.24,a*.985,2.26,z,win,g);}box(.075,.15,9.4,a*.982,1.81,-.15,blue,g);}
- for(const a of [-1,1]){const cockpit=box(.52,.25,.045,a*.30,2.41,-6.51,win,g);cockpit.rotation.y=a*.38;cockpit.rotation.x=-.30;const winglet=box(.10,.43,.65,a*7.35,1.70,1.25,blue,g);winglet.rotation.z=a*.12;}for(const x of [-.7,.7])mesh(new T.SphereGeometry(.23,8,6),dark,x,.25,1.3,g);mesh(new T.SphereGeometry(.20,8,6),dark,0,.22,-4.5,g);
+ for(const a of [-1,1]){const engineProfile=[[.40,-1.12],[.50,-1.08],[.57,-.88],[.60,-.48],[.59,.18],[.53,.70],[.43,.95],[.34,1.02],[.34,.88],[.46,-.90],[.40,-1.12]];
+ const e=mesh(new T.LatheGeometry(engineProfile.map(v=>new T.Vector2(...v)),32),body,a*3.3,1.03,-.35,g);e.rotation.x=Math.PI/2;
+ const n=mesh(new T.CylinderGeometry(.42,.42,.055,28),dark,a*3.3,1.03,-1.39,g);n.rotation.x=Math.PI/2;
+ const hub=mesh(new T.SphereGeometry(.115,16,10),metal,a*3.3,1.03,-1.43,g);hub.scale.z=.65;
+ for(let j=0;j<12;j++){const v=j*Math.PI/6;const blade=box(.30,.052,.025,a*3.3+Math.cos(v)*.23,1.03+Math.sin(v)*.23,-1.425,metal,g);blade.rotation.z=v+.38;}
+ box(.32,.43,.83,a*3.3,1.55,-.12,body,g);for(let i=0;i<14;i++)box(.075,.23,.25,a*.95,2.20,-4.6+i*.61,win,g);for(const z of [-5.2,3.7]){box(.073,.86,.54,a*.94,1.98,z,blue,g);box(.078,.19,.24,a*.985,2.26,z,win,g);}box(.075,.15,9.4,a*.982,1.81,-.15,blue,g);}
+ for(const a of [-1,1]){const cockpit=box(.52,.25,.045,a*.30,2.41,-6.51,win,g);cockpit.rotation.y=a*.38;cockpit.rotation.x=-.30;const winglet=box(.10,.43,.65,a*7.35,1.70,1.25,blue,g);winglet.rotation.z=a*.12;}for(const x of [-.76,.76,0]){const z=x===0?-4.5:1.3;mesh(new T.CylinderGeometry(.055,.075,.65,12),metal,x,.63,z,g);for(const d of [-.12,.12]){const wheel=mesh(new T.CylinderGeometry(.22,.22,.16,18),dark,x+d,.23,z,g);wheel.rotation.z=Math.PI/2;const hub=mesh(new T.CylinderGeometry(.11,.11,.17,16),metal,x+d,.23,z,g);hub.rotation.z=Math.PI/2;}}
  return mergeStatic(g);
 }
 const planeA=aircraft(0x4788ac),planeB=aircraft(0xc77755);planeA.position.set(airportX-24,.08,-156);planeB.position.set(airportX+24,.08,-156);planeA.rotation.y=Math.PI;planeB.rotation.y=Math.PI;scene.add(planeA,planeB);
@@ -503,7 +515,7 @@ const airportOldParts=scene.children.filter(o=>!airportFirst.has(o)&&o!==planeA&
 const airportAssembly=new T.Group();scene.add(airportAssembly);
 for(const o of airportOldParts){scene.remove(o);airportAssembly.add(o);o.position.x-=airportX;o.position.z-=airportZ;}
 airportAssembly.scale.set(2.15,1.45,2.1);airportAssembly.position.set(124,.04,-280);
-const runwayX=124,runwayZ=-405;
+const runwayX=124,runwayZ=-405,runwayZ2=-565;
 // A regional-airport visual layout; not an operational aerodrome specification.
 groundPad(runwayX,runwayZ,1240,34,paved);
 for(const a of [-1,1]){
@@ -514,6 +526,22 @@ for(let i=0;i<33;i++)box(17,.018,.25,runwayX-560+i*35,.08,runwayZ,marking);
 groundPad(runwayX,-366,1170,11,asphalt);
 for(let i=0;i<30;i++)box(13,.018,.14,runwayX-545+i*37,.08,-366,plain(0xe4c64e));
 for(const x of [-420,124,670]){groundPad(x,-385,11,39,asphalt);box(.15,.018,34,x,.08,-385,plain(0xe4c64e));}
+// Second parallel runway. East-side bypass connects the two apron systems without crossing the first runway.
+groundPad(runwayX,runwayZ2,1240,34,paved);
+const rwLight=new T.MeshStandardMaterial({color:0xf5ebce,emissive:0xffe6a2,emissiveIntensity:.65,roughness:.5});
+const taxiLine=plain(0xe4c64e);
+for(const z of [runwayZ,runwayZ2]){
+ for(const a of [-1,1]){
+  if(z===runwayZ2){box(1220,.018,.22,runwayX,.08,z+a*15.3,marking);for(let i=0;i<8;i++)box(23,.018,1.0,runwayX+a*590,.08,z-10.5+i*3,marking);}
+  for(let i=0;i<26;i++)box(.18,.12,.18,runwayX-600+i*48,.12,z+a*16.1,rwLight);
+ }
+ if(z===runwayZ2)for(let i=0;i<33;i++)box(17,.018,.25,runwayX-560+i*35,.08,z,marking);
+}
+groundPad(124,-526,1170,11,asphalt);
+for(let i=0;i<30;i++)box(13,.018,.14,-421+i*37,.08,-526,taxiLine);
+groundPad(735,-526,70,11,asphalt);groundPad(735,-366,70,11,asphalt);groundPad(765,-446,11,171,asphalt);
+for(const x of [-420,124,670]){groundPad(x,-545.5,11,39,asphalt);box(.15,.018,34,x,.08,-545.5,taxiLine);}
+for(let i=0;i<15;i++)box(.14,.02,6,765,.08,-373-i*10,taxiLine);
 groundPad(124,-304,305,112,concrete);box(280,.045,12,124,.055,-347,asphalt);groundPad(124,-241,113,34,concrete);
 for(const x of [30,100,170,240]){box(.17,.018,38,x,.08,-330,plain(0xe4c64e));box(6,.018,.17,x,.08,-313,marking);}
 routeRoad(103,-184,7,101);routeRoad(103,-117,7,35);groundPad(124,-216,133,19,concrete);
@@ -521,7 +549,7 @@ for(let i=0;i<19;i++){const x=65+i*6.4;box(.10,.018,4.9,x,.08,-215,marking);}
 const longPlane=aircraft(0x3f7798);longPlane.scale.set(2.20,2.15,2.25);longPlane.position.set(160.55,.08,-290);longPlane.rotation.y=Math.PI;scene.add(longPlane);
 const regionalPlane=aircraft(0xc77755);regionalPlane.scale.set(1.75,1.72,1.8);regionalPlane.position.set(87.45,.08,-288);regionalPlane.rotation.y=Math.PI;scene.add(regionalPlane);
 // Extend land under the airport without replacing the existing river or city terrain.
-const airportGround=mesh(new T.PlaneGeometry(1450,330),plain(0x899c69,.98),124,-.035,-365);airportGround.rotation.x=-Math.PI/2;airportGround.castShadow=false;
+const airportGround=mesh(new T.PlaneGeometry(1550,445),plain(0x899c69,.98),124,-.035,-425);airportGround.rotation.x=-Math.PI/2;airportGround.castShadow=false;
 // Vehicles: shaped body profiles, glazing, wheels, distinct cargo bodies and service markings.
 function vehicle(kind,color){
  const g=new T.Group(),paint=plain(color,.45,.12),glass=plain(0x52798c,.25,.10),rubber=plain(0x293034),hub=plain(0xadb9bd),head=plain(0xfff0cc,.3),tail=plain(0xba3e3d),whiteBody=plain(0xecefe9);
@@ -595,7 +623,7 @@ window.__MYCITY_LIFE_STATE__=()=>({houses:types.length,pedestrians:people.length
 for(let i=0;i<(highQuality?6500:2400);i++){const x=-105+seeded(i*5+500)*210;const lane=seeded(i*5+501);const z=lane<.45?road(x)-7-seeded(i*5+502)*2.1:bank(x)-4.5-seeded(i*5+502)*1.65;if(lane<.45&&Math.abs(x-junctionX)<5)continue;const sc=.35+seeded(i*5+503)*.4;addPlant('blade',V(x,.005,z),V(sc,sc,sc),seeded(i*5+504)*6.28,[0x629943,0x77ae4d,0x94bb60][i%3]);}
 
 /* v2.204 preview: actual-object cutaways and a visual aircraft cycle, not Unity simulation. */
-const siteClear=(x,z)=>x>=-606&&x<=854&&z>=-530&&z<=-200;
+const siteClear=(x,z)=>x>=-651&&x<=899&&z>=-648&&z<=-200;
 for(const o of [...scene.children])if(o.userData.mycityTree&&siteClear(o.position.x,o.position.z))scene.remove(o);
 for(const [kind,items] of Object.entries(plantBatches))if(kind!=='blade')plantBatches[kind]=items.filter(v=>!siteClear(v.pos.x,v.pos.z));
 const cutaways=[],interiorFloor=plain(0xe4ddcd),interiorWall=plain(0xf1eee4),seatMat=plain(0x537a92),shelfMat=plain(0xaf9675),steelMat=plain(0x72828c),cartonMat=plain(0xb78a58),greenMat=plain(0x65845e);
@@ -645,23 +673,26 @@ for(let i=0;i<10;i++){let x=33+i*20;box(.15,.02,16,x,.10,-241,marking);}
 for(let i=0;i<3;i++){const v=vehicle(i===1?'tanker':'van',[0xe4e9e9,0xcacbc1,0xe7d2a2][i]);v.position.set(45+i*18,.1,-309);v.rotation.y=Math.PI/2;scene.add(v);}
 for(let i=0;i<4;i++){const x=-96+i*23;box(4.5,.02,.13,x,.095,-102,yellowLine);box(.13,.02,8,x+2.2,.095,-106,yellowLine);}
 const paths=[];
-function makeFlight(plane,gx,gz,offset){
+function makeFlight(plane,gx,gz,offset,runway=1){
  const points=[
  [0,gx,.08,gz],[8,gx,.08,gz],[15,gx,.08,-347],[22,124,.08,-347],[27,124,.08,-366],[51,-420,.08,-366],[56,-420,.08,-405],
  [63,-355,.08,-405],[73,-90,.08,-405],[80,210,35,-405],[90,640,150,-405],[105,765,230,-640],[124,-570,210,-750],[140,-690,95,-530],[151,-605,27,-405],[159,-420,.08,-405],[172,124,.08,-405],[177,124,.08,-366],[183,124,.08,-347],[190,gx,.08,-347],[199,gx,.08,gz],[207,gx,.08,gz]];
- paths.push({plane,points,offset,stage:'Стоянка'});
+ const second=[
+ [0,gx,.08,gz],[8,gx,.08,gz],[15,gx,.08,-347],[22,124,.08,-347],[27,124,.08,-366],[50,765,.08,-366],[65,765,.08,-526],[72,670,.08,-526],[77,670,.08,-565],
+ [83,605,.08,-565],[94,340,.08,-565],[101,40,35,-565],[111,-390,150,-565],[126,-540,230,-800],[145,690,210,-890],[161,915,95,-690],[172,855,27,-565],[180,670,.08,-565],[193,124,.08,-565],[198,124,.08,-526],[221,765,.08,-526],[236,765,.08,-366],[259,124,.08,-366],[264,124,.08,-347],[271,gx,.08,-347],[280,gx,.08,gz],[288,gx,.08,gz]];
+ paths.push({plane,points:runway===2?second:points,offset,runway,stage:'Стоянка',period:runway===2?288:207});
 }
-makeFlight(longPlane,160.55,-290,0);makeFlight(regionalPlane,87.45,-288,-207);
+makeFlight(longPlane,160.55,-290,0,1);makeFlight(regionalPlane,87.45,-288,-95,2);
 let flightTime=0;
 function advanceAircraft(dt){
  flightTime+=dt*2.2;
- for(const f of paths){const t=((flightTime+f.offset)%414+414)%414,p=f.plane,pts=f.points;
- if(t>=207){p.position.set(pts[0][1],.08,pts[0][3]);p.rotation.set(0,Math.PI,0);f.stage='Стоянка';continue;}
+ for(const f of paths){const t=((flightTime+f.offset)%470+470)%470,p=f.plane,pts=f.points;
+ if(t>=f.period){p.position.set(pts[0][1],.08,pts[0][3]);p.rotation.set(0,Math.PI,0);f.stage='Стоянка';continue;}
  let i=0;while(i<pts.length-2&&t>=pts[i+1][0])i++;const a=pts[i],b=pts[i+1],u=T.MathUtils.clamp((t-a[0])/(b[0]-a[0]),0,1);
  p.position.set(T.MathUtils.lerp(a[1],b[1],u),T.MathUtils.lerp(a[2],b[2],u),T.MathUtils.lerp(a[3],b[3],u));
  const dx=b[1]-a[1],dy=b[2]-a[2],dz=b[3]-a[3],len=Math.hypot(dx,dz);
  if(len>.1){const yaw=Math.atan2(-dx,-dz),delta=Math.atan2(Math.sin(yaw-p.rotation.y),Math.cos(yaw-p.rotation.y));p.rotation.y+=delta*Math.min(1,dt*4);p.rotation.x=T.MathUtils.lerp(p.rotation.x,Math.atan2(dy,len),Math.min(1,dt*3));}
- f.stage=t<8||t>=199?'Стоянка':t<56?'Руление':t<73?'Разгон':t<90?'Взлёт':t<140?'Полёт':t<159?'Посадка':t<172?'Пробег':'Руление';
+ f.stage=f.runway===2?(t<8||t>=280?'Стоянка':t<77?'Руление':t<94?'Разгон':t<111?'Взлёт':t<161?'Полёт':t<180?'Посадка':t<193?'Пробег':'Руление'):(t<8||t>=199?'Стоянка':t<56?'Руление':t<73?'Разгон':t<90?'Взлёт':t<140?'Полёт':t<159?'Посадка':t<172?'Пробег':'Руление');
  }
 }
 const worldCenter=new T.Vector3();
@@ -671,10 +702,10 @@ function revealNearby(dt){
  for(const c of cutaways){c.shell.getWorldPosition(worldCenter);const d=Math.hypot(worldCenter.x-controls.target.x,worldCenter.z-controls.target.z);if(zoom>=c.zoom&&d<c.radius*1.5&&d<best){best=d;chosen=c;}}
  for(const c of cutaways){const want=c===chosen?1:0;c.alpha=T.MathUtils.lerp(c.alpha,want,Math.min(1,dt*7));c.shell.visible=c.alpha<.98;c.inside.visible=c.alpha>.08;for(const m of c.mats){const opaque=c.alpha<.02;if(m.transparent===opaque){m.transparent=!opaque;m.depthWrite=opaque;m.needsUpdate=true;}m.opacity=opaque?1:1-c.alpha;}}
 }
-window.__MYCITY_AIRPORT_STATE__=()=>({flightTime,planes:paths.map(f=>({stage:f.stage,x:f.plane.position.x,y:f.plane.position.y,z:f.plane.position.z})),cutaways:cutaways.length,open:cutaways.filter(c=>c.alpha>.5).length});
+window.__MYCITY_AIRPORT_STATE__=()=>({flightTime,planes:paths.map(f=>({stage:f.stage,runway:f.runway,x:f.plane.position.x,y:f.plane.position.y,z:f.plane.position.z})),cutaways:cutaways.length,open:cutaways.filter(c=>c.alpha>.5).length});
 
 flushPlants();
-const views={overview:[V(65,105,110),V(0,2,-4),.90,false],street:[V(-15,8,road(-15)+8),V(-8,4,road(-8)-11),1,true],river:[V(65,75,bank(65)+71),V(5,2,bank(5)-5),1.45,false],commerce:[V(187,79,73),V(130,3,-8),1.45,false],industry:[V(10,95,-30),V(-51,3,-116),1.15,false],airport:[V(220,170,-160),V(124,4,-285),.49,false],runway:[V(124,1040,-180),V(124,0,-370),.075,false]};
+const views={overview:[V(65,105,110),V(0,2,-4),.90,false],street:[V(-15,8,road(-15)+8),V(-8,4,road(-8)-11),1,true],river:[V(65,75,bank(65)+71),V(5,2,bank(5)-5),1.45,false],commerce:[V(187,79,73),V(130,3,-8),1.45,false],industry:[V(10,95,-30),V(-51,3,-116),1.15,false],airport:[V(220,170,-160),V(124,4,-285),.49,false],runway:[V(124,1100,-175),V(124,0,-468),.075,false]};
 let desired=null;
 function view(pos,target,zoom=cam.zoom,streetMode=cam.isPerspectiveCamera){
  const next=streetMode?perspective:ortho;
